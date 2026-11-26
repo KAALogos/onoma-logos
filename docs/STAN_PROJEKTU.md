@@ -52,7 +52,7 @@ Wyłączone z oceny: Guillaume de Villon, François de Montcorbier, Jean Cotard 
 | T02 wszystkie zakładki (7) | PASS | PASS | PASS |
 | T03 filtry typów i przypadków | PASS | PASS | PASS |
 | T04 zestawy lekturowe/tematyczne (17) | PASS | PASS | PASS |
-| T05/T06 5 mechanik + diagnoza, odpowiedzi dobre i złe | PASS | PASS | patrz uwaga |
+| T05/T06 5 mechanik + diagnoza, odpowiedzi dobre i złe | PASS | PASS | PASS |
 | T07 równoważne apostrofy ’ ' ‘ ʼ | PASS | PASS | PASS |
 | T08 informacja zwrotna wg rodzaju błędu | PASS | PASS | PASS |
 | T09 zapis postępu, powtórka błędów | PASS | PASS | PASS |
@@ -64,7 +64,7 @@ Wyłączone z oceny: Guillaume de Villon, François de Montcorbier, Jean Cotard 
 | T16 telefon 375 / tablet 768 / komputer 1280 | PASS | PASS | PASS |
 | T17 dostępność podstawowa | PASS | PASS | PASS |
 
-Uwaga CI: pierwszy przebieg (commit `e952f70`) — 14/15; T05 nie przeszedł z powodu błędu w teście (dopasowanie podciągu przy wyborze „Hugo” klikało „Hugo’a”). Selektor poprawiono na dopasowanie dokładne i dodano deterministyczny przypadek Hugo; wynik bieżącego przebiegu CI — w zakładce Actions repozytorium.
+Uwaga CI: pierwszy przebieg (commit `e952f70`) — 14/15; T05 nie przeszedł z powodu błędu w teście (dopasowanie podciągu przy wyborze „Hugo” klikało „Hugo’a”). Selektor poprawiono na dopasowanie dokładne i dodano deterministyczny przypadek Hugo; przebieg CI dla commita `6b7cb47` (Chromium 156 z Playwright): **15/15 PASS**.
 
 Odsyłacze: Collège de France nie odpowiada klientom skryptowym w części prób (timeout), w przeglądarce otwiera się poprawnie. 404 `/favicon.ico` to automatyczne żądanie przeglądarki — aplikacja nie deklaruje ikony (nie dodawano jej, bo ikonografia jest zamrożona).
 
@@ -75,7 +75,7 @@ Dostępność — zakres sprawdzony: etykiety pól, nazwy przycisków, `lang=pl`
 - Liczba pojedyncza, pięć przypadków zależnych; brak wołacza i liczby mnogiej.
 - Jedna poprawna forma na zadanie (brak wariantów).
 - Postęp tylko w przeglądarce ucznia; brak panelu nauczyciela.
-- Wymowa orientacyjna tylko dla 54 nazwisk z banku wcześniejszego.
+- Wymowa orientacyjna tylko dla 53 ocenianych nazwisk z banku wcześniejszego.
 - Formy „zgodne z regułą” nie mają indywidualnego hasła słownikowego.
 
 ## Backlog (nie realizować bez polecenia)
