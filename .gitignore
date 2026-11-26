@@ -1,0 +1,5 @@
+zrodla_oryginalne/
+__pycache__/
+*.pyc
+test-results/
+.pytest_cache/
