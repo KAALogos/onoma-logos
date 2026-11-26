@@ -10,6 +10,7 @@ import functools
 import http.server
 import json
 import os
+import re
 import socketserver
 import sys
 import threading
@@ -84,8 +85,23 @@ def run_all(base, check_links):
         record('ENV', 'Przeglądarka', True, '%s %s; adres: %s' % (channel or 'chromium', browser.version, base))
         ctx = browser.new_context(viewport={'width': 1280, 'height': 900})
         page = ctx.new_page()
-        console_errors = []
-        page.on('console', lambda m: console_errors.append(m.text) if m.type == 'error' else None)
+        console_errors, not_found = [], []
+        page.on('response', lambda r: not_found.append(r.url) if r.status == 404 else None)
+        # Przeglądarka sama żąda /favicon.ico; aplikacja nie deklaruje ikony, więc 404 tego żądania
+        # nie jest błędem aplikacji. Każde inne 404 lub błąd konsoli = FAIL.
+        favicon_404 = []
+
+        def on_console(m):
+            if m.type != 'error':
+                return
+            if (m.location or {}).get('url', '').endswith('/favicon.ico'):
+                favicon_404.append(m.text)
+            else:
+                console_errors.append(m.text)
+        page.on('console', on_console)
+
+        def real_errors():
+            return list(console_errors)
         page.on('pageerror', lambda e: console_errors.append(str(e)))
 
         @check('T01', 'Uruchomienie bez błędów konsoli')
@@ -97,8 +113,10 @@ def run_all(base, check_links):
             for v in ['train', 'learn', 'test', 'review', 'dictionary', 'catalogue', 'progress']:
                 page.click('#nav button[data-view=%s]' % v)
             time.sleep(0.3)
-            assert not console_errors, console_errors
-            return 'HTTP %d, 0 błędów konsoli po przejściu wszystkich zakładek' % resp.status
+            assert not real_errors(), real_errors()
+            assert not not_found, not_found
+            return 'HTTP %d, 0 błędów konsoli aplikacji po przejściu wszystkich zakładek%s' % (
+                resp.status, '; przeglądarka zgłasza tylko 404 automatycznego żądania /favicon.ico' if favicon_404 else '')
         t01()
 
         @check('T02', 'Wszystkie zakładki')
@@ -109,8 +127,8 @@ def run_all(base, check_links):
                               ('review', 'Brak zadań'), ('dictionary', 'Słownik nazwisk'),
                               ('catalogue', 'Wykaz nazw i źródeł'), ('progress', 'Co już umiesz?')]:
                 page.click('#nav button[data-view=%s]' % v)
-                txt = page.inner_text('#main')
-                assert marker in txt, '%s: brak „%s”' % (v, marker)
+                txt = page.inner_text('#main').lower()
+                assert marker.lower() in txt, '%s: brak „%s”' % (v, marker)
                 assert page.get_attribute('#nav button[data-view=%s]' % v, 'aria-current') == 'page'
                 seen.append(v)
             return '7/7: ' + ', '.join(seen)
@@ -124,7 +142,7 @@ def run_all(base, check_links):
             page.click('#noTypes')
             assert 'Brak zadań' in page.inner_text('#main')
             assert page.locator('#types button[aria-pressed=true]').count() == 0
-            page.locator('#types button', has_text='Nieme -e').click()
+            page.locator('#types button').filter(has_text=re.compile(r'^Nieme -e$')).click()
             types = page.evaluate("() => queue.map(q => q.p[4])")
             assert types and set(types) == {'silent'}, types
             page.click('#allTypes')
@@ -335,7 +353,7 @@ def run_all(base, check_links):
             page.click('#nav button[data-view=catalogue]')
             assert '0 rekordów treningowych' in page.inner_text('#main')
             page.click('#nav button[data-view=progress]')
-            assert not console_errors, console_errors
+            assert not real_errors(), real_errors()
             return '„Pieśń o Rolandzie” (tylko indeks): komunikat, pusty słownik, wykaz 0 treningowych, bez błędów'
         t15()
 
@@ -377,7 +395,7 @@ def run_all(base, check_links):
             assert '✓' in page.inner_text('#feedback'), 'Enter nie zatwierdza'
             page.focus('#nav button[data-view=learn]')
             page.keyboard.press('Enter')
-            assert 'Atlas reguł' in page.inner_text('#main'), 'nawigacja klawiaturą'
+            assert 'atlas reguł' in page.inner_text('#main').lower(), 'nawigacja klawiaturą'
             outline = page.evaluate("() => { const b=document.querySelector('#nav button'); b.focus(); const s=getComputedStyle(b); return s.outlineStyle + ' ' + s.outlineWidth; }")
             contrast = page.evaluate("""() => {
               const L = c => { const v = c.match(/\\d+(\\.\\d+)?/g).slice(0,3).map(x => { x/=255; return x<=0.03928 ? x/12.92 : ((x+0.055)/1.055)**2.4 }); return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2]; };

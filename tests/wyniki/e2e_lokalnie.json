@@ -1,0 +1,92 @@
+[
+ {
+  "id": "ENV",
+  "test": "Przeglądarka",
+  "wynik": "PASS",
+  "szczegoly": "chrome 159.0.8154.13; adres: http://127.0.0.1:54398/"
+ },
+ {
+  "id": "T01",
+  "test": "Uruchomienie bez błędów konsoli",
+  "wynik": "PASS",
+  "szczegoly": "HTTP 200, 0 błędów konsoli aplikacji po przejściu wszystkich zakładek; przeglądarka zgłasza tylko 404 automatycznego żądania /favicon.ico"
+ },
+ {
+  "id": "T02",
+  "test": "Wszystkie zakładki",
+  "wynik": "PASS",
+  "szczegoly": "7/7: train, learn, test, review, dictionary, catalogue, progress"
+ },
+ {
+  "id": "T03",
+  "test": "Filtrowanie typów nazwisk i przypadków",
+  "wynik": "PASS",
+  "szczegoly": "13 przycisków typów; filtr „Nieme -e” → tylko silent; filtr Ms → tylko Ms"
+ },
+ {
+  "id": "T04",
+  "test": "Filtrowanie zestawów lekturowych i tematycznych",
+  "wynik": "PASS",
+  "szczegoly": "nazwiska w treningu wg zestawu: all=128, plague=10, goriot=15, roland=0, villon=1, skapiec=2, swietoszek=3, bovary=9, miserables=12, poetry=10, literature=24, philosophy=16, politics=17, arts=14, science=4, sport=1, general=29"
+ },
+ {
+  "id": "T05/T06",
+  "test": "Mechaniki zadań: odpowiedź poprawna i błędna (5 rodzajów + diagnoza)",
+  "wynik": "PASS",
+  "szczegoly": "tryby: write, choice, edit, apost, classify; diagnoza 10 zadań, wynik 5/10 zgodny"
+ },
+ {
+  "id": "T07",
+  "test": "Akceptowanie równoważnych zapisów apostrofu (’ ' ‘ ʼ)",
+  "wynik": "PASS",
+  "szczegoly": "Comte’a przyjęte z: U+0027, U+2018, U+02BC, U+2019; ignoruje wielkość liter i spacje"
+ },
+ {
+  "id": "T08",
+  "test": "Informacja zwrotna adekwatna do rodzaju błędu",
+  "wynik": "PASS",
+  "szczegoly": "5 typów błędu w uzupełnianiu + decyzja o apostrofie + podpowiedź"
+ },
+ {
+  "id": "T09",
+  "test": "Zapisywanie postępu i powtórka błędów",
+  "wynik": "PASS",
+  "szczegoly": "błąd collin zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
+ },
+ {
+  "id": "T10",
+  "test": "Wyszukiwarka w słowniku nazwisk",
+  "wynik": "PASS",
+  "szczegoly": "128 haseł; „gorio” → 1; brak wyniku → 0; czyszczenie → 128"
+ },
+ {
+  "id": "T11",
+  "test": "Atlas reguł",
+  "wynik": "PASS",
+  "szczegoly": "13 reguł, 128 przykładów odmiany w szczegółach, „Ćwicz ten typ” zawęża trening"
+ },
+ {
+  "id": "T12",
+  "test": "Odsyłacze do źródeł",
+  "wynik": "PASS",
+  "szczegoly": "25 unikalnych adresów w atlasie i wykazie; brak pustych i niepublicznych; dostępność sieciowa niesprawdzana w tym uruchomieniu (--links)"
+ },
+ {
+  "id": "T15",
+  "test": "Pusty wynik filtrowania",
+  "wynik": "PASS",
+  "szczegoly": "„Pieśń o Rolandzie” (tylko indeks): komunikat, pusty słownik, wykaz 0 treningowych, bez błędów"
+ },
+ {
+  "id": "T16",
+  "test": "Responsywność: telefon, tablet, komputer",
+  "wynik": "PASS",
+  "szczegoly": "telefon 375px: bez przewijania poziomego, przyciski <24px: 0; tablet 768px: bez przewijania poziomego, przyciski <24px: 0; komputer 1280px: bez przewijania poziomego, przyciski <24px: 0"
+ },
+ {
+  "id": "T17",
+  "test": "Dostępność podstawowa: klawiatura, etykiety, kontrast",
+  "wynik": "PASS",
+  "szczegoly": "pola mają etykiety, przyciski nazwy, Enter zatwierdza, nawigacja klawiaturą działa, kontrast AA dla widocznego tekstu; styl fokusu: solid 3px"
+ }
+]
