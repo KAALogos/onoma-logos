@@ -68,7 +68,7 @@ def answer(page, text):
     """Wpisuje odpowiedź (lub klika przycisk wyboru) i zatwierdza."""
     box = page.locator('#choiceBox button')
     if box.count():
-        target = box.filter(has_text=text)
+        target = box.filter(has_text=re.compile('^' + re.escape(text) + '$'))
         if target.count():
             target.first.click()
         else:
@@ -199,6 +199,16 @@ def run_all(base, check_links):
                 fb = page.inner_text('#feedback')
                 assert '✓' in fb and 'Poprawna forma' in fb, (mode, fb[:120])
                 out.append(mode)
+            # deterministycznie: nazwisko nieodmienne w trybie wyboru (opcje Hugo, Hugo’a, Hugoa…)
+            fresh(page, base)
+            set_mode(page, 'choice')
+            page.evaluate("() => { const q = people.find(p => p[0]==='hugo'); queue=[{id:'hugo-1|choice', p:q, c:cases[1], j:1, correct:q[5][1], kind:'choice'}]; idx=0; reset(); render(); }")
+            opts = page.locator('#choiceBox button').all_inner_texts()
+            assert 'Hugo' in opts and len(opts) == 4, opts
+            answer(page, [o for o in opts if o != 'Hugo'][0])
+            assert 'nie odmieniamy' in page.inner_text('#feedback')
+            answer(page, 'Hugo')
+            assert '✓' in page.inner_text('#feedback'), 'Hugo w trybie wyboru'
             fresh(page, base)
             page.click('#nav button[data-view=test]')
             n = page.evaluate('() => queue.length')
@@ -209,7 +219,7 @@ def run_all(base, check_links):
                 page.locator('.end button.primary').click()
             summary = page.inner_text('#main')
             assert 'Seria zakończona' in summary and '%d / %d' % ((n + 1) // 2, n) in summary, summary[:200]
-            return 'tryby: %s; diagnoza %d zadań, wynik %d/%d zgodny' % (', '.join(out), n, (n + 1) // 2, n)
+            return 'tryby: %s (+ Hugo w wyborze: %s); diagnoza %d zadań, wynik %d/%d zgodny' % (', '.join(out), ' / '.join(opts), n, (n + 1) // 2, n)
         t05()
 
         @check('T07', 'Akceptowanie równoważnych zapisów apostrofu (’ \' ‘ ʼ)')

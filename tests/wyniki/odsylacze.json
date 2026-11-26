@@ -18,7 +18,7 @@
  "https://wolnelektury.pl/katalog/lektura/wielki-testament.html": 200,
  "https://www.academie-francaise.fr/les-immortels/francois-marie-arouet-dit-voltaire": 200,
  "https://www.academie-francaise.fr/notre-confrere-la-fontaine-quatre-siecles-de-gloire": 200,
- "https://www.college-de-france.fr/fr/actualites/parution-freud-au-college-de-france-1885-2016": "TimeoutError",
+ "https://www.college-de-france.fr/fr/actualites/parution-freud-au-college-de-france-1885-2016": 200,
  "https://www.elysee.fr/en/french-presidency/the-presidents-of-the-republic": 200,
  "https://www.gutenberg.org/files/12246/12246-h/12246-h.htm": 503,
  "https://www.larousse.fr/encyclopedie/litterature/Fran%C3%A7ois_Villon/177833": 200,

@@ -1,0 +1,100 @@
+# ONOMA LOGOS — stan projektu
+
+**Data:** 26.11.2026 · **Wersja:** 0.2.1 · **Status odbioru:** DONE_PARTIAL (wdrożone i przetestowane; 1 zewnętrzny odsyłacz chwilowo niedostępny, warianty odmiany nieobsługiwane — patrz niżej)
+
+- Aplikacja: https://kaalogos.github.io/onoma-logos/ (HTTP 200, kod produkcji identyczny z `index.html` w `main`, SHA-256 sprawdzony 26.11.2026)
+- Repozytorium: https://github.com/KAALogos/onoma-logos (tag `v0.2` = wejście)
+
+## Bank nazw (`data/ONOMA_LOGOS_nazwiska.csv`)
+
+| | Liczba |
+| --- | ---: |
+| rekordy łącznie | 212 |
+| oceniane automatycznie | 128 (640 form przypadków zależnych) |
+| — potwierdzone źródłem | 46 |
+| — zgodne z regułą | 82 |
+| wyłączone jako niepewne (w indeksie) | 3 |
+| indeks nazw z 0.2 (imiona, przydomki, postacie, nazwiska do sprawdzenia) | 81 |
+| typy fleksyjne | 13 |
+| źródła | 25 |
+| zestawy | 8 lekturowych + 9 tematycznych (+ „Wszystkie”) |
+
+Wejście 0.2: 131 treningowych + 81 uzupełniających = 212, 655 form, 13 typów, 25 źródeł — zmierzone (`tools/build_data.py --audit-v02`), zgodne z deklaracją.
+
+## Zweryfikowane reguły
+
+RJP § 10.2.1 pkt 1–5 (wersja od 1.01.2026, odczyt z PDF), PV (Obrębska-Woźniczka), *Formy i normy* wyd. II (klucz ćwiczeń onomastycznych), poradnie UW, UŁ, NCK, Dobry słownik. Szczegóły i lista rekordów: `docs/AUDYT_NORMATYWNY.md`.
+
+## Korekty merytoryczne 0.2.1
+
+1. Courfeyrac, N.: *Courfeyraciem* → *Courfeyrakiem* (RJP pkt 2, PV, FN).
+
+Wyłączone z oceny: Guillaume de Villon, François de Montcorbier, Jean Cotard (średniowieczne miana, odmiana nierozstrzygnięta).
+
+## Nierozstrzygnięte problemy normatywne
+
+1. Dopuszczalne warianty (brak odmiany nazwiska przy odmienionym imieniu: Rimbaud, Monet, Camus, Dumas, Depardieu, Duruy) nie są przyjmowane jako poprawne — aplikacja zna jedną formę.
+2. Hugo: bank — nieodmienne (PV, FN); *Hugona* odnotowane w FN jako spotykane.
+3. Interpretacja uwagi RJP pkt 3 (pomijanie e i apostrofu w N./Ms. tylko przy zmianie tematu).
+4. Typ wymowy Bergson, Michel, Grand — wpływa tylko na zadanie „Rozpoznawanie typu”.
+5. Rieux — poza oceną (jak w 0.2).
+6. 81 rekordów indeksu bez weryfikacji fleksyjnej.
+
+## Wyniki testów (26.11.2026)
+
+**Dane** — `python -I tests/test_dane.py`: **11/11 PASS** (zgodność HTML↔CSV, schemat i kody źródeł, unikalność 212 ID, liczby, wyłączenia, regularność 640 form względem typu, apostrof U+2019, korekty z podstawą, źródła HTML↔MD, brak odsyłaczy niepublicznych, SHA-256 archiwum).
+
+**E2E** — Playwright, `tests/e2e.py`:
+
+| Test | Lokalnie (Chrome 159, serwer HTTP) | Produkcja (Chrome 159, Pages) | CI (Chromium z Playwright, ubuntu) |
+| --- | --- | --- | --- |
+| T01 start bez błędów konsoli | PASS | PASS | PASS |
+| T02 wszystkie zakładki (7) | PASS | PASS | PASS |
+| T03 filtry typów i przypadków | PASS | PASS | PASS |
+| T04 zestawy lekturowe/tematyczne (17) | PASS | PASS | PASS |
+| T05/T06 5 mechanik + diagnoza, odpowiedzi dobre i złe | PASS | PASS | patrz uwaga |
+| T07 równoważne apostrofy ’ ' ‘ ʼ | PASS | PASS | PASS |
+| T08 informacja zwrotna wg rodzaju błędu | PASS | PASS | PASS |
+| T09 zapis postępu, powtórka błędów | PASS | PASS | PASS |
+| T10 wyszukiwarka | PASS | PASS | PASS |
+| T11 atlas reguł | PASS | PASS | PASS |
+| T12 odsyłacze | PASS (bez sieci) | **FAIL**: 24/25 HTTP 200; gutenberg.org — 503 „Temporarily Down for Maintenance” | bez sieci |
+| T13, T14 zgodność HTML↔CSV, unikalne ID | PASS (testy danych) | — | PASS |
+| T15 pusty wynik filtrowania | PASS | PASS | PASS |
+| T16 telefon 375 / tablet 768 / komputer 1280 | PASS | PASS | PASS |
+| T17 dostępność podstawowa | PASS | PASS | PASS |
+
+Uwaga CI: pierwszy przebieg (commit `e952f70`) — 14/15; T05 nie przeszedł z powodu błędu w teście (dopasowanie podciągu przy wyborze „Hugo” klikało „Hugo’a”). Selektor poprawiono na dopasowanie dokładne i dodano deterministyczny przypadek Hugo; wynik bieżącego przebiegu CI — w zakładce Actions repozytorium.
+
+Odsyłacze: Collège de France nie odpowiada klientom skryptowym w części prób (timeout), w przeglądarce otwiera się poprawnie. 404 `/favicon.ico` to automatyczne żądanie przeglądarki — aplikacja nie deklaruje ikony (nie dodawano jej, bo ikonografia jest zamrożona).
+
+Dostępność — zakres sprawdzony: etykiety pól, nazwy przycisków, `lang=pl`, `aria-live`, zatwierdzanie Enterem, nawigacja klawiaturą, widoczny fokus (3 px), kontrast WCAG AA widocznego tekstu, brak przewijania poziomego, przyciski ≥ 24 px. Niesprawdzone: czytnik ekranu, pełny audyt axe/WCAG.
+
+## Ograniczenia
+
+- Liczba pojedyncza, pięć przypadków zależnych; brak wołacza i liczby mnogiej.
+- Jedna poprawna forma na zadanie (brak wariantów).
+- Postęp tylko w przeglądarce ucznia; brak panelu nauczyciela.
+- Wymowa orientacyjna tylko dla 54 nazwisk z banku wcześniejszego.
+- Formy „zgodne z regułą” nie mają indywidualnego hasła słownikowego.
+
+## Backlog (nie realizować bez polecenia)
+
+1. Pełna weryfikacja francuskiego banku (82 rekordy z reguły, 81 w indeksie, 3 wyłączone).
+2. Obsługa dopuszczalnych wariantów odmiany.
+3. Wołacz i liczba mnoga.
+4. Wymowa i transkrypcja fonetyczna.
+5. Ćwiczenia redakcyjne.
+6. Uzasadnianie poprawności przez ucznia.
+7. Rozwój adaptacyjności.
+8. Panel nauczyciela.
+9. Integracja z LingLogos.
+10. Kolejne języki.
+
+## Źródła
+
+`docs/ONOMA_LOGOS_zrodla.md` (25 pozycji). DZU i GOR to wewnętrzne opracowania szkolne — w wersji publicznej bez odsyłacza.
+
+## Ewidencja
+
+Logos Registry (`KAALogos/logos-lab`, `registry/data/snapshot.json`): rekord `github:KAALogos/onoma-logos`.
