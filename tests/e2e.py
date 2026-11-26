@@ -1,0 +1,421 @@
+"""Testy E2E ONOMA LOGOS w Playwright + Chromium.
+
+    python -I tests/e2e.py                      # lokalnie: serwer HTTP z katalogu repo
+    python -I tests/e2e.py --url https://...    # wdrożona wersja
+    python -I tests/e2e.py --links              # dodatkowo sprawdza zewnętrzne odsyłacze (sieć)
+Zmienna ONOMA_BROWSER_CHANNEL=chrome używa zainstalowanego Chrome zamiast Chromium z Playwright.
+Wynik: tabela PASS/FAIL na stdout, JSON w tests/wyniki/ (gdy podano --save), zrzuty w tests/wyniki/zrzuty/.
+"""
+import functools
+import http.server
+import json
+import os
+import socketserver
+import sys
+import threading
+import time
+import urllib.request
+
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'tests', 'wyniki')
+results = []
+
+
+def record(code, name, ok, detail=''):
+    results.append({'id': code, 'test': name, 'wynik': 'PASS' if ok else 'FAIL', 'szczegoly': detail})
+
+
+def check(code, name):
+    def deco(fn):
+        def run(*a):
+            try:
+                detail = fn(*a)
+                record(code, name, True, detail or '')
+            except Exception as e:  # noqa: BLE001 — każdy wyjątek to FAIL testu
+                record(code, name, False, '%s: %s' % (type(e).__name__, str(e)[:400]))
+        run.__name__ = fn.__name__
+        return run
+    return deco
+
+
+def serve():
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
+    handler.log_message = lambda *a: None
+    httpd = socketserver.TCPServer(('127.0.0.1', 0), handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd, 'http://127.0.0.1:%d/' % httpd.server_address[1]
+
+
+JS_SOLVE = "() => { const q = queue[idx]; return {sol: solution(q), correct: q.correct, kind: q.kind, type: q.p[4], s: q.p[3], forms: q.p[5], j: q.j, id: q.p[0]}; }"
+
+
+def fresh(page, url):
+    page.goto(url)
+    page.evaluate("() => localStorage.clear()")
+    page.reload()
+    page.wait_for_selector('#main .panel')
+
+
+def set_mode(page, mode):
+    page.select_option('#mode', mode)
+    page.wait_for_selector('#main .panel')
+
+
+def answer(page, text):
+    """Wpisuje odpowiedź (lub klika przycisk wyboru) i zatwierdza."""
+    box = page.locator('#choiceBox button')
+    if box.count():
+        target = box.filter(has_text=text)
+        if target.count():
+            target.first.click()
+        else:
+            page.fill('#ans', text)
+    else:
+        page.fill('#ans', text)
+    page.click('#answerForm button[type=submit]')
+
+
+def run_all(base, check_links):
+    with sync_playwright() as pw:
+        channel = os.environ.get('ONOMA_BROWSER_CHANNEL') or None
+        browser = pw.chromium.launch(channel=channel)
+        record('ENV', 'Przeglądarka', True, '%s %s; adres: %s' % (channel or 'chromium', browser.version, base))
+        ctx = browser.new_context(viewport={'width': 1280, 'height': 900})
+        page = ctx.new_page()
+        console_errors = []
+        page.on('console', lambda m: console_errors.append(m.text) if m.type == 'error' else None)
+        page.on('pageerror', lambda e: console_errors.append(str(e)))
+
+        @check('T01', 'Uruchomienie bez błędów konsoli')
+        def t01():
+            resp = page.goto(base)
+            assert resp.status == 200, resp.status
+            page.wait_for_selector('#main .panel')
+            assert page.title().startswith('ONOMA LOGOS'), page.title()
+            for v in ['train', 'learn', 'test', 'review', 'dictionary', 'catalogue', 'progress']:
+                page.click('#nav button[data-view=%s]' % v)
+            time.sleep(0.3)
+            assert not console_errors, console_errors
+            return 'HTTP %d, 0 błędów konsoli po przejściu wszystkich zakładek' % resp.status
+        t01()
+
+        @check('T02', 'Wszystkie zakładki')
+        def t02():
+            fresh(page, base)
+            seen = []
+            for v, marker in [('train', 'Trening'), ('learn', 'Atlas reguł'), ('test', 'Diagnoza'),
+                              ('review', 'Brak zadań'), ('dictionary', 'Słownik nazwisk'),
+                              ('catalogue', 'Wykaz nazw i źródeł'), ('progress', 'Co już umiesz?')]:
+                page.click('#nav button[data-view=%s]' % v)
+                txt = page.inner_text('#main')
+                assert marker in txt, '%s: brak „%s”' % (v, marker)
+                assert page.get_attribute('#nav button[data-view=%s]' % v, 'aria-current') == 'page'
+                seen.append(v)
+            return '7/7: ' + ', '.join(seen)
+        t02()
+
+        @check('T03', 'Filtrowanie typów nazwisk i przypadków')
+        def t03():
+            fresh(page, base)
+            n_types = page.locator('#types button').count()
+            assert n_types == 13, n_types
+            page.click('#noTypes')
+            assert 'Brak zadań' in page.inner_text('#main')
+            assert page.locator('#types button[aria-pressed=true]').count() == 0
+            page.locator('#types button', has_text='Nieme -e').click()
+            types = page.evaluate("() => queue.map(q => q.p[4])")
+            assert types and set(types) == {'silent'}, types
+            page.click('#allTypes')
+            assert page.locator('#types button[aria-pressed=true]').count() == 13
+            for c in ['D', 'C', 'B', 'N']:
+                page.locator('#caseFilters button', has_text=c + ' · ').click()
+            cases = page.evaluate("() => queue.map(q => q.c[0])")
+            assert cases and set(cases) == {'Ms'}, cases
+            page.locator('#caseFilters button', has_text='Ms · ').click()
+            assert 'Brak zadań' in page.inner_text('#main')
+            return '13 przycisków typów; filtr „Nieme -e” → tylko silent; filtr Ms → tylko Ms'
+        t03()
+
+        @check('T04', 'Filtrowanie zestawów lekturowych i tematycznych')
+        def t04():
+            fresh(page, base)
+            groups = page.evaluate("() => Object.keys(groups)")
+            out = []
+            for g in groups:
+                page.select_option('#lang', g)
+                page.wait_for_selector('#main .panel')
+                expected = page.evaluate("g => people.filter(p => g==='all' || meta[p[0]].groups.includes(g)).length", g)
+                q = page.evaluate("g => queue.every(q => g==='all' || meta[q.p[0]].groups.includes(g)) ? queue.length : -1", g)
+                assert q != -1, '%s: zadanie spoza zestawu' % g
+                if expected == 0:
+                    assert 'Brak zadań' in page.inner_text('#main'), g
+                else:
+                    assert q == min(10, expected), (g, q, expected)
+                out.append('%s=%d' % (g, expected))
+            return 'nazwiska w treningu wg zestawu: ' + ', '.join(out)
+        t04()
+
+        @check('T05/T06', 'Mechaniki zadań: odpowiedź poprawna i błędna (5 rodzajów + diagnoza)')
+        def t05():
+            out = []
+            for mode in ['write', 'choice', 'edit', 'apost', 'classify']:
+                fresh(page, base)
+                set_mode(page, mode)
+                info = page.evaluate(JS_SOLVE)
+                wrong = 'Zzz' if mode in ('write', 'edit') else None
+                if mode == 'choice':
+                    opts = page.locator('#choiceBox button').all_inner_texts()
+                    assert len(opts) >= 2 and info['sol'] in opts, opts
+                    wrong = [o for o in opts if o != info['sol']][0]
+                elif mode == 'apost':
+                    wrong = 'Nie' if info['sol'] == 'Tak' else 'Tak'
+                elif mode == 'classify':
+                    opts = page.locator('#choiceBox button').all_inner_texts()
+                    assert info['sol'] in opts, opts
+                    wrong = [o for o in opts if o != info['sol']][0]
+                answer(page, wrong)
+                assert 'Jeszcze nie.' in page.inner_text('#feedback'), (mode, 'brak informacji o błędzie')
+                answer(page, info['sol'])
+                fb = page.inner_text('#feedback')
+                assert '✓' in fb and 'Poprawna forma' in fb, (mode, fb[:120])
+                out.append(mode)
+            fresh(page, base)
+            page.click('#nav button[data-view=test]')
+            n = page.evaluate('() => queue.length')
+            for i in range(n):
+                info = page.evaluate(JS_SOLVE)
+                answer(page, info['sol'] if i % 2 == 0 else 'Zzz')
+                assert 'Odpowiedź zapisana' in page.inner_text('#feedback')
+                page.locator('.end button.primary').click()
+            summary = page.inner_text('#main')
+            assert 'Seria zakończona' in summary and '%d / %d' % ((n + 1) // 2, n) in summary, summary[:200]
+            return 'tryby: %s; diagnoza %d zadań, wynik %d/%d zgodny' % (', '.join(out), n, (n + 1) // 2, n)
+        t05()
+
+        @check('T07', 'Akceptowanie równoważnych zapisów apostrofu (’ \' ‘ ʼ)')
+        def t07():
+            fresh(page, base)
+            set_mode(page, 'write')
+            page.evaluate("() => { const q = people.find(p => p[0]==='comte'); queue=[{id:'comte-0|write', p:q, c:cases[0], j:0, correct:q[5][0], kind:'write'}]; idx=0; reset(); render(); }")
+            ok = []
+            for apo in ["'", '‘', 'ʼ', '’']:
+                page.evaluate("() => { reset(); render(); }")
+                answer(page, 'Comte%sa' % apo)
+                assert '✓' in page.inner_text('#feedback'), apo
+                ok.append('U+%04X' % ord(apo))
+            page.evaluate("() => { reset(); render(); }")
+            answer(page, '  comte’A ')
+            assert '✓' in page.inner_text('#feedback'), 'wielkość liter/spacje'
+            return 'Comte’a przyjęte z: ' + ', '.join(ok) + '; ignoruje wielkość liter i spacje'
+        t07()
+
+        @check('T08', 'Informacja zwrotna adekwatna do rodzaju błędu')
+        def t08():
+            fresh(page, base)
+            set_mode(page, 'write')
+            cases_ = [('comte', 0, 'Comte', 'pozostało w mianowniku'),
+                      ('comte', 0, 'Comtea', 'apostrofu'),
+                      ('comte', 0, 'Comcie', 'w innym przypadku'),
+                      ('hugo', 0, 'Hugona', 'nie odmieniamy'),
+                      ('chirac', 3, 'Chiracem', 'wzorzec odmiany')]
+            for pid, j, wrong, expect in cases_:
+                page.evaluate("([pid,j]) => { const q = people.find(p => p[0]===pid); queue=[{id:pid+'-'+j+'|write', p:q, c:cases[j], j, correct:q[5][j], kind:'write'}]; idx=0; reset(); render(); }", [pid, j])
+                answer(page, wrong)
+                fb = page.inner_text('#feedback')
+                assert expect in fb, (wrong, fb)
+            page.evaluate("() => { const q = people.find(p => p[0]==='comte'); queue=[{id:'comte-0|apost', p:q, c:cases[0], j:0, correct:q[5][0], kind:'apost'}]; idx=0; reset(); render(); }")
+            answer(page, 'Nie')
+            assert 'wymaga apostrofu' in page.inner_text('#feedback')
+            page.click('text=Podpowiedź')
+            assert 'Wskazówka 1' in page.inner_text('#feedback')
+            return '5 typów błędu w uzupełnianiu + decyzja o apostrofie + podpowiedź'
+        t08()
+
+        @check('T09', 'Zapisywanie postępu i powtórka błędów')
+        def t09():
+            fresh(page, base)
+            set_mode(page, 'write')
+            info = page.evaluate(JS_SOLVE)
+            page.click('text=Pokaż rozwiązanie')
+            assert 'wróci w powtórce' in page.inner_text('#feedback')
+            stored = page.evaluate("() => JSON.parse(localStorage.getItem('onoma-logos-fr-v2'))")
+            key = [k for k in stored['records'] if stored['records'][k]['needs']]
+            assert key, stored
+            page.reload()
+            page.wait_for_selector('#main .panel')
+            assert '1' in page.inner_text('#sideStats')
+            assert page.input_value('#mode') == 'write', 'tryb nie odtworzony'
+            page.click('#nav button[data-view=review]')
+            rq = page.evaluate('() => queue.map(q => q.id)')
+            assert rq == [key[0]], (rq, key)
+            answer(page, page.evaluate(JS_SOLVE)['sol'])
+            page.locator('.end button.primary').click()
+            page.click('#nav button[data-view=review]')
+            assert 'Brak zadań' in page.inner_text('#main'), 'zadanie nie zniknęło z powtórki'
+            page.click('#nav button[data-view=progress]')
+            assert 'prób' in page.inner_text('#main')
+            return 'błąd %s zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie' % info['id']
+        t09()
+
+        @check('T10', 'Wyszukiwarka w słowniku nazwisk')
+        def t10():
+            fresh(page, base)
+            page.click('#nav button[data-view=dictionary]')
+            total = page.locator('details.entry').count()
+            page.fill('#searchName', 'gorio')
+            visible = page.locator('details.entry:visible').count()
+            names = page.locator('details.entry:visible summary').all_inner_texts()
+            assert visible == 1 and names[0].startswith('Jean-Joachim Goriot'), names
+            page.fill('#searchName', 'qqqq')
+            assert page.locator('details.entry:visible').count() == 0
+            page.fill('#searchName', '')
+            assert page.locator('details.entry:visible').count() == total
+            return '%d haseł; „gorio” → 1; brak wyniku → 0; czyszczenie → %d' % (total, total)
+        t10()
+
+        @check('T11', 'Atlas reguł')
+        def t11():
+            fresh(page, base)
+            page.click('#nav button[data-view=learn]')
+            rules = page.locator('#atlasContent > .rule').count()
+            assert rules == 13, rules
+            n = page.evaluate("() => [...document.querySelectorAll('#atlasContent details summary')].map(s => +s.textContent.match(/\\((\\d+)\\)/)[1]).reduce((a,b)=>a+b,0)")
+            assert n == 128, n
+            page.locator('#atlasContent .rule').nth(2).locator('button', has_text='Ćwicz ten typ').click()
+            assert page.locator('#types button[aria-pressed=true]').count() == 1
+            assert set(page.evaluate("() => queue.map(q => q.p[4])")) == {'silent'}
+            return '13 reguł, 128 przykładów odmiany w szczegółach, „Ćwicz ten typ” zawęża trening'
+        t11()
+
+        links = {}
+
+        @check('T12', 'Odsyłacze do źródeł')
+        def t12():
+            fresh(page, base)
+            for v in ['learn', 'catalogue']:
+                page.click('#nav button[data-view=%s]' % v)
+                for a in page.locator('#main a').all():
+                    links[a.get_attribute('href')] = a.get_attribute('target')
+            bad = [h for h in links if not h or h.startswith('#') or 'docs.google.com' in h]
+            assert not bad, bad
+            no_blank = [h for h, t in links.items() if t != '_blank']
+            detail = '%d unikalnych adresów w atlasie i wykazie; brak pustych i niepublicznych' % len(links)
+            if no_blank:
+                detail += '; bez target=_blank: %d' % len(no_blank)
+            if not check_links:
+                return detail + '; dostępność sieciowa niesprawdzana w tym uruchomieniu (--links)'
+            status = {}
+            for h in sorted(links):
+                try:
+                    req = urllib.request.Request(h, headers={'User-Agent': 'Mozilla/5.0 (onoma-logos link check)'})
+                    with urllib.request.urlopen(req, timeout=25) as r:
+                        status[h] = r.status
+                except urllib.error.HTTPError as e:
+                    status[h] = e.code
+                except Exception as e:  # noqa: BLE001
+                    status[h] = type(e).__name__
+            failing = {h: s for h, s in status.items() if s != 200}
+            os.makedirs(OUT, exist_ok=True)
+            json.dump(status, open(os.path.join(OUT, 'odsylacze.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            assert not failing, '%d/%d bez HTTP 200: %s' % (len(failing), len(status), failing)
+            return detail + '; %d/%d HTTP 200' % (len(status), len(status))
+        t12()
+
+        @check('T15', 'Pusty wynik filtrowania')
+        def t15():
+            fresh(page, base)
+            page.select_option('#lang', 'roland')
+            txt = page.inner_text('#main')
+            assert 'Brak zadań w wybranym zakresie' in txt
+            page.locator('#main button', has_text='Ćwicz').click()
+            page.click('#nav button[data-view=dictionary]')
+            assert page.locator('details.entry').count() == 0
+            page.click('#nav button[data-view=catalogue]')
+            assert '0 rekordów treningowych' in page.inner_text('#main')
+            page.click('#nav button[data-view=progress]')
+            assert not console_errors, console_errors
+            return '„Pieśń o Rolandzie” (tylko indeks): komunikat, pusty słownik, wykaz 0 treningowych, bez błędów'
+        t15()
+
+        @check('T16', 'Responsywność: telefon, tablet, komputer')
+        def t16():
+            os.makedirs(os.path.join(OUT, 'zrzuty'), exist_ok=True)
+            out = []
+            for name, w, h in [('telefon', 375, 812), ('tablet', 768, 1024), ('komputer', 1280, 900)]:
+                c = browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1)
+                p = c.new_page()
+                p.goto(base)
+                p.wait_for_selector('#main .panel')
+                for v in ['train', 'learn', 'catalogue']:
+                    p.click('#nav button[data-view=%s]' % v)
+                    over = p.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+                    assert over <= 0, '%s/%s: przewijanie poziome %dpx' % (name, v, over)
+                p.click('#nav button[data-view=train]')
+                p.screenshot(path=os.path.join(OUT, 'zrzuty', '%s_%d.png' % (name, w)), full_page=True)
+                small = p.evaluate("() => [...document.querySelectorAll('button')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 24).length")
+                out.append('%s %dpx: bez przewijania poziomego, przyciski <24px: %d' % (name, w, small))
+                c.close()
+            return '; '.join(out)
+        t16()
+
+        @check('T17', 'Dostępność podstawowa: klawiatura, etykiety, kontrast')
+        def t17():
+            fresh(page, base)
+            set_mode(page, 'write')
+            unlabeled = page.evaluate("""() => [...document.querySelectorAll('input,select')].filter(e => !(e.labels && e.labels.length) && !e.getAttribute('aria-label')).map(e => e.id)""")
+            assert not unlabeled, unlabeled
+            nameless = page.evaluate("() => [...document.querySelectorAll('button')].filter(b => !b.textContent.trim() && !b.getAttribute('aria-label')).length")
+            assert nameless == 0, nameless
+            assert page.get_attribute('#main', 'aria-live') == 'polite'
+            assert page.get_attribute('html', 'lang') == 'pl'
+            page.focus('#ans')
+            info = page.evaluate(JS_SOLVE)
+            page.keyboard.type(info['sol'])
+            page.keyboard.press('Enter')
+            assert '✓' in page.inner_text('#feedback'), 'Enter nie zatwierdza'
+            page.focus('#nav button[data-view=learn]')
+            page.keyboard.press('Enter')
+            assert 'Atlas reguł' in page.inner_text('#main'), 'nawigacja klawiaturą'
+            outline = page.evaluate("() => { const b=document.querySelector('#nav button'); b.focus(); const s=getComputedStyle(b); return s.outlineStyle + ' ' + s.outlineWidth; }")
+            contrast = page.evaluate("""() => {
+              const L = c => { const v = c.match(/\\d+(\\.\\d+)?/g).slice(0,3).map(x => { x/=255; return x<=0.03928 ? x/12.92 : ((x+0.055)/1.055)**2.4 }); return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2]; };
+              const ratio = (a,b) => { const [x,y] = [L(a),L(b)].sort((p,q)=>q-p); return (x+0.05)/(y+0.05); };
+              const bg = el => { while (el) { const c = getComputedStyle(el).backgroundColor; if (c && !c.endsWith(', 0)') && c !== 'transparent') return c; el = el.parentElement; } return 'rgb(255,255,255)'; };
+              const worst = []; document.querySelectorAll('#main *, aside *, header *').forEach(el => {
+                if (!el.offsetParent || ![...el.childNodes].some(n => n.nodeType===3 && n.textContent.trim())) return;
+                const s = getComputedStyle(el); const r = ratio(s.color, bg(el)); const big = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.66 && +s.fontWeight >= 700);
+                if (r < (big ? 3 : 4.5)) worst.push(el.tagName + '.' + el.className + ' ' + r.toFixed(2) + ' „' + el.textContent.trim().slice(0,30) + '”'); });
+              return worst; }""")
+            assert not contrast, 'kontrast poniżej WCAG AA: %s' % contrast[:8]
+            return 'pola mają etykiety, przyciski nazwy, Enter zatwierdza, nawigacja klawiaturą działa, kontrast AA dla widocznego tekstu; styl fokusu: %s' % outline
+        t17()
+
+        browser.close()
+
+
+def main():
+    sys.stdout.reconfigure(encoding='utf-8')
+    url = None
+    if '--url' in sys.argv:
+        url = sys.argv[sys.argv.index('--url') + 1]
+    httpd = None
+    if not url:
+        httpd, url = serve()
+    run_all(url, '--links' in sys.argv)
+    if httpd:
+        httpd.shutdown()
+    for r in results:
+        print('%s  %-6s %s — %s' % (r['wynik'], r['id'], r['test'], r['szczegoly']))
+    failed = [r for r in results if r['wynik'] == 'FAIL']
+    print('\n%d/%d zaliczonych' % (len(results) - len(failed), len(results)))
+    if '--save' in sys.argv:
+        os.makedirs(OUT, exist_ok=True)
+        name = 'e2e_%s.json' % ('produkcja' if httpd is None else 'lokalnie')
+        json.dump(results, open(os.path.join(OUT, name), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == '__main__':
+    main()

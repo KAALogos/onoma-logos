@@ -1,0 +1,174 @@
+"""ONOMA LOGOS — generowanie bloku danych w index.html z kanonicznego CSV.
+
+Źródło kanoniczne: data/ONOMA_LOGOS_nazwiska.csv (separator ;, UTF-8 z BOM).
+Kolumna „zestawy”: etykiety rozdzielone „ | ” (etykieta „Sztuka, muzyka, film” zawiera przecinki).
+Kody źródeł: rozdzielone przecinkiem.
+W index.html trzy wiersze są generowane i NIE wolno ich edytować ręcznie:
+    const people=[...];   rekordy oceniane automatycznie (oceniane=tak)
+    const meta={...};     zestawy, źródła i status weryfikacji rekordów ocenianych
+    const pending=[...];  indeks badawczy: rekordy nieoceniane (oceniane=nie)
+Reguły (rules), zestawy (groups) i źródła (sources) pozostają w index.html.
+
+Użycie (z katalogu repozytorium):
+    python -I tools/build_data.py            # przebuduj index.html z CSV
+    python -I tools/build_data.py --check    # tylko sprawdź zgodność (kod wyjścia 1 = niezgodne)
+    python -I tools/build_data.py --audit-v02  # policz stan archiwum v0.2
+"""
+import csv
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CSV_PATH = os.path.join(ROOT, 'data', 'ONOMA_LOGOS_nazwiska.csv')
+HTML_PATH = os.path.join(ROOT, 'index.html')
+CASES = ['D', 'C', 'B', 'N', 'Ms']
+COLUMNS = ['ID', 'osoba lub postać', 'nazwisko / nazwa', 'rodzaj', 'zestawy', 'typ fleksyjny',
+           'D', 'C', 'B', 'N', 'Ms', 'źródło występowania', 'źródło fleksji', 'status',
+           'wymowa', 'oceniane', 'status_weryfikacji', 'podstawa_weryfikacji', 'korekta']
+STATUSES = {'potwierdzony_zrodlem', 'zgodny_z_regula', 'niepewny', 'indeks'}
+GENERATED = ('people', 'meta', 'pending')
+
+
+def read_html_consts(path):
+    lines = open(path, encoding='utf-8').read().split('\n')
+    out = {}
+    for i, line in enumerate(lines):
+        for name in ('rules', 'people', 'groups', 'meta', 'sources', 'pending'):
+            prefix = 'const ' + name + '='
+            if line.startswith(prefix):
+                out[name] = json.loads(line[len(prefix):].rstrip(';'))
+                out['_line_' + name] = i
+    return lines, out
+
+
+def read_csv(path=CSV_PATH):
+    with open(path, encoding='utf-8-sig', newline='') as f:
+        rows = list(csv.reader(f, delimiter=';'))
+    return rows[0], [dict(zip(rows[0], r)) for r in rows[1:]]
+
+
+def split_codes(value):
+    value = value.strip()
+    if not value or value == 'do uzupełnienia':
+        return []
+    return [c.strip() for c in value.split(',') if c.strip()]
+
+
+def generate(rows, consts):
+    """Zwraca (people, meta, pending) w formacie aplikacji."""
+    rules, groups = consts['rules'], consts['groups']
+    title_to_type = {r['title']: k for k, r in rules.items()}
+    label_to_group = {v: k for k, v in groups.items()}
+    people, meta, pending = [], {}, []
+    for r in rows:
+        group_codes = [label_to_group[g.strip()] for g in r['zestawy'].split('|') if g.strip()]
+        if r['oceniane'] == 'tak':
+            people.append([r['ID'], 'fr', r['osoba lub postać'], r['nazwisko / nazwa'],
+                           title_to_type[r['typ fleksyjny']], [r[c] for c in CASES],
+                           r['rodzaj'], group_codes[0], r['wymowa'], ''])
+            meta[r['ID']] = {'groups': group_codes, 'occ': split_codes(r['źródło występowania']),
+                             'norm': split_codes(r['źródło fleksji']), 'status': r['status']}
+        else:
+            kind = r['rodzaj'] if r['rodzaj'] not in ('m', 'f') else 'nazwisko'
+            pending.append({'name': r['osoba lub postać'], 's': r['nazwisko / nazwa'],
+                            'group': group_codes[0], 'occ': split_codes(r['źródło występowania']),
+                            'reason': r['status'], 'kind': kind})
+    return people, meta, pending
+
+
+def render_lines(people, meta, pending):
+    dump = lambda o: json.dumps(o, ensure_ascii=False)
+    return {'people': 'const people=' + dump(people) + ';',
+            'meta': 'const meta=' + dump(meta) + ';',
+            'pending': 'const pending=' + dump(pending) + ';'}
+
+
+def validate(header, rows, consts):
+    errors = []
+    if header != COLUMNS:
+        errors.append('Nagłówek CSV różni się od schematu: %r' % header)
+    ids = [r['ID'] for r in rows]
+    if any(not i for i in ids):
+        errors.append('Rekordy bez ID: %d' % sum(1 for i in ids if not i))
+    dups = sorted({i for i in ids if ids.count(i) > 1})
+    if dups:
+        errors.append('Powielone ID: %s' % ', '.join(dups))
+    titles = {r['title'] for r in consts['rules'].values()}
+    labels = set(consts['groups'].values())
+    sources = set(consts['sources'])
+    for r in rows:
+        rid = r['ID']
+        if r['oceniane'] not in ('tak', 'nie'):
+            errors.append('%s: oceniane=%r' % (rid, r['oceniane']))
+        if r['status_weryfikacji'] not in STATUSES:
+            errors.append('%s: status_weryfikacji=%r' % (rid, r['status_weryfikacji']))
+        if r['oceniane'] == 'tak':
+            if r['status_weryfikacji'] not in ('potwierdzony_zrodlem', 'zgodny_z_regula'):
+                errors.append('%s: rekord oceniany ze statusem %s' % (rid, r['status_weryfikacji']))
+            if r['typ fleksyjny'] not in titles:
+                errors.append('%s: nieznany typ %r' % (rid, r['typ fleksyjny']))
+            if any(not r[c].strip() for c in CASES):
+                errors.append('%s: brak formy przypadka' % rid)
+            if not split_codes(r['podstawa_weryfikacji']):
+                errors.append('%s: brak podstawy weryfikacji' % rid)
+        if r['status_weryfikacji'] == 'potwierdzony_zrodlem' and not split_codes(r['podstawa_weryfikacji']):
+            errors.append('%s: status źródłowy bez kodu źródła' % rid)
+        if r['korekta'].strip() and not split_codes(r['podstawa_weryfikacji']):
+            errors.append('%s: korekta bez podstawy' % rid)
+        for g in r['zestawy'].split('|'):
+            if g.strip() and g.strip() not in labels:
+                errors.append('%s: nieznany zestaw %r' % (rid, g.strip()))
+        for col in ('źródło występowania', 'źródło fleksji', 'podstawa_weryfikacji'):
+            for code in split_codes(r[col]):
+                if code not in sources:
+                    errors.append('%s: nieznany kod źródła %r w kolumnie %s' % (rid, code, col))
+    return errors
+
+
+def build(check=False):
+    header, rows = read_csv()
+    lines, consts = read_html_consts(HTML_PATH)
+    errors = validate(header, rows, consts)
+    if errors:
+        print('BŁĘDY CSV:\n  ' + '\n  '.join(errors))
+        return 1
+    new = render_lines(*generate(rows, consts))
+    changed = [n for n in GENERATED if lines[consts['_line_' + n]] != new[n]]
+    if check:
+        if changed:
+            print('NIEZGODNE: index.html ≠ CSV w blokach: ' + ', '.join(changed))
+            return 1
+        people = sum(1 for r in rows if r['oceniane'] == 'tak')
+        print('ZGODNE: index.html = CSV (%d rekordów ocenianych, %d w indeksie, razem %d)'
+              % (people, len(rows) - people, len(rows)))
+        return 0
+    for n in GENERATED:
+        lines[consts['_line_' + n]] = new[n]
+    with open(HTML_PATH, 'w', encoding='utf-8', newline='') as f:
+        f.write('\n'.join(lines))
+    print('Zapisano index.html; zmienione bloki: ' + (', '.join(changed) or 'brak'))
+    return 0
+
+
+def audit_v02():
+    base = os.path.join(ROOT, 'archiwum', 'v0.2')
+    _, c = read_html_consts(os.path.join(base, 'ONOMA_LOGOS_FR_02.html'))
+    with open(os.path.join(base, 'ONOMA_LOGOS_nazwiska.csv'), encoding='utf-8-sig', newline='') as f:
+        rows = list(csv.reader(f, delimiter=';'))[1:]
+    people = c['people']
+    print('rekordy treningowe:', len(people))
+    print('rekordy uzupełniające:', len(c['pending']))
+    print('łącznie (HTML):', len(people) + len(c['pending']), '| wiersze CSV:', len(rows))
+    print('formy przypadków zależnych:', sum(len(p[5]) for p in people))
+    print('typy:', len(c['rules']), '| źródła:', len(c['sources']), '| zestawy:', len(c['groups']))
+    ids = [p[0] for p in people]
+    print('powielone ID treningowe:', len(ids) - len(set(ids)), '| CSV bez ID:', sum(1 for r in rows if not r[0]))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    if '--audit-v02' in sys.argv:
+        sys.exit(audit_v02())
+    sys.exit(build(check='--check' in sys.argv))
