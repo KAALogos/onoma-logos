@@ -1,5 +1,15 @@
 # Zmiany
 
+## 0.2.3 — 27.11.2026
+
+Poprawki obsługi i zadań (polecenia Adama z 27.11.2026). Dane bez zmian.
+
+- **Poprawianie błędu:** błędna forma to zwykle właściwy przypadek z błędem zapisu (np. *Rambert’owi*, *Comteowi*, *Chirac’iem*, *Comte’ie*); błędna końcówka (forma innego przypadku) tylko w ok. 15% zadań. Wybór stały dla zadania. Wcześniej forma łączyła zły przypadek ze zbędnym apostrofem (*Przyglądam się Rambert’a*).
+- **Enter:** po zatwierdzeniu odpowiedzi Enterem fokus przechodzi na „Następne →”, więc drugi Enter otwiera kolejne zadanie (kursor wraca do pola odpowiedzi).
+- **Wstecz:** przycisk „← Wstecz” pokazuje poprzednie zadania (odpowiedź ucznia, poprawna forma i typ; w diagnozie tylko odpowiedź), z powrotem do bieżącego zadania.
+- **Płeć osoby:** przy imieniu i nazwisku przycisk „pokaż płeć” (po najechaniu podpowiedź, po kliknięciu napis *kobieta* / *mężczyzna*); dane z kolumny `rodzaj` banku.
+- **Rozpoznawanie typu:** krótsze polecenie („Do którego typu należy to nazwisko?”), zasada pierwszeństwa w jednym zdaniu pod spodem, pierwsza podpowiedź podaje płeć, człon de i wymowę. Usunięto z poleceń słowo „atlas” (zakładka nazywa się „Poznaj reguły”).
+
 ## 0.2.2 — 27.11.2026
 
 Nowa szata graficzna i poprawka informacji zwrotnej (polecenie Adama z 27.11.2026). Układ, mechaniki, ścieżki, filtry i dane bez zmian.

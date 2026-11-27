@@ -123,7 +123,7 @@ def run_all(base, check_links):
         def t02():
             fresh(page, base)
             seen = []
-            for v, marker in [('train', 'Trening'), ('learn', 'Atlas reguł'), ('test', 'Diagnoza'),
+            for v, marker in [('train', 'Trening'), ('learn', 'Poznaj reguły'), ('test', 'Diagnoza'),
                               ('review', 'Brak zadań'), ('dictionary', 'Słownik nazwisk'),
                               ('catalogue', 'Wykaz nazw i źródeł'), ('progress', 'Co już umiesz?')]:
                 page.click('#nav button[data-view=%s]' % v)
@@ -260,7 +260,37 @@ def run_all(base, check_links):
             assert 'wymaga apostrofu' in page.inner_text('#feedback')
             page.click('text=Podpowiedź')
             assert 'Wskazówka 1' in page.inner_text('#feedback')
-            return '6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź'
+            # Poprawianie błędu: właściwy przypadek z błędem zapisu; błędna końcówka rzadziej
+            stat = page.evaluate("""() => { const r = people.flatMap(p => cases.map((c,j) => { const q = {id:p[0]+'-'+j+'|edit', p, c, j, correct:p[5][j], kind:'edit'}; const w = wrongForm(q); return {w, c:p[5][j], end:p[5].some(f => norm(f)===norm(w))}; }));
+                return {n:r.length, same:r.filter(x => norm(x.w)===norm(x.c)).length, end:r.filter(x => x.end).length}; }""")
+            assert stat['same'] == 0, stat
+            assert 0.05 <= stat['end'] / stat['n'] <= 0.30, stat
+            page.evaluate("() => { const q = people.find(p => p[0]==='rambert'); queue=[{id:'rambert-1', p:q, c:cases[1], j:1, correct:q[5][1], kind:'edit'}]; idx=0; reset(); render(); }")
+            assert 'Rambert’owi' in page.inner_text('.question'), page.inner_text('.question')
+            # Enter zatwierdza, drugi Enter przechodzi dalej
+            page.evaluate("() => { const ps = ['comte','rambert'].map(id => people.find(p => p[0]===id)); queue = ps.map(q => ({id:q[0]+'-3|write', p:q, c:cases[3], j:3, correct:q[5][3], kind:'write'})); idx=0; reset(); render(); }")
+            page.fill('#ans', 'Comte’em'); page.press('#ans', 'Enter')
+            assert page.evaluate("() => document.activeElement.id") == 'nextBtn'
+            page.keyboard.press('Enter')
+            assert page.evaluate("() => idx") == 1 and page.evaluate("() => document.activeElement.id") == 'ans'
+            # Wstecz: podgląd poprzedniego zadania i powrót
+            page.click('#backBtn')
+            pv = page.inner_text('#main').lower()
+            assert 'podgląd' in pv and 'comte’em' in pv and 'mężczyzna' in pv, pv
+            page.keyboard.press('Enter')
+            assert 'podgląd' not in page.inner_text('#main').lower() and page.evaluate("() => idx") == 1
+            # płeć na kliknięcie (title na najechanie)
+            sx = page.locator('h2 .sex')
+            assert sx.get_attribute('title') == 'mężczyzna' and 'pokaż płeć' in sx.inner_text()
+            sx.click()
+            assert 'mężczyzna' in sx.inner_text()
+            page.evaluate("() => { const q = people.find(p => p[0]==='duras'); queue=[{id:'duras-1|classify', p:q, c:cases[1], j:1, correct:q[5][1], kind:'classify'}]; idx=0; reset(); render(); }")
+            assert page.locator('h2 .sex').get_attribute('title') == 'kobieta'
+            assert 'atlas' not in page.inner_text('#main').lower()
+            page.click('text=Podpowiedź')
+            assert 'To kobieta.' in page.inner_text('#feedback')
+            edit_info = '; poprawianie błędu: %d zadań, błędna końcówka %d (%.0f%%), reszta błąd zapisu; Enter → Następne; Wstecz z podglądem; płeć na kliknięcie' % (stat['n'], stat['end'], 100*stat['end']/stat['n'])
+            return '6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź' + edit_info
         t08()
 
         @check('T09', 'Zapisywanie postępu i powtórka błędów')
@@ -407,7 +437,7 @@ def run_all(base, check_links):
             assert '✓' in page.inner_text('#feedback'), 'Enter nie zatwierdza'
             page.focus('#nav button[data-view=learn]')
             page.keyboard.press('Enter')
-            assert 'atlas reguł' in page.inner_text('#main').lower(), 'nawigacja klawiaturą'
+            assert 'poznaj reguły' in page.inner_text('#main').lower(), 'nawigacja klawiaturą'
             outline = page.evaluate("() => { const b=document.querySelector('#nav button'); b.focus(); const s=getComputedStyle(b); return s.outlineStyle + ' ' + s.outlineWidth; }")
             contrast = page.evaluate("""() => {
               const L = c => { const v = c.match(/\\d+(\\.\\d+)?/g).slice(0,3).map(x => { x/=255; return x<=0.03928 ? x/12.92 : ((x+0.055)/1.055)**2.4 }); return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2]; };
