@@ -40,6 +40,10 @@ Wyłączone z oceny: Guillaume de Villon, François de Montcorbier, Jean Cotard 
 5. Rieux — poza oceną (jak w 0.2).
 6. 81 rekordów indeksu bez weryfikacji fleksyjnej.
 
+## Wersja 0.2.3 — wdrożenie 27.11.2026
+
+Commit `de3c7c3`. Testy danych 11/11; E2E lokalnie 15/15 (T08 obejmuje poprawianie błędu na 640 zadaniach, Enter → Następne, Wstecz, płeć); CI 15/15; produkcja 15/15, kod identyczny z `main`. Kontrast AA sprawdzony na 4 nowych ekranach × 2 szerokości.
+
 ## Wersja 0.2.2 — wdrożenie 27.11.2026
 
 Commit `35e0bd8`: białe tło, tekst czarny, nagłówki Bleu France, akcenty Rouge Marianne, krój Spectral (OFL, `fonts/`); komunikat „Wpisz samo nazwisko” przy wpisaniu imienia i nazwiska. Wyniki: testy danych 11/11; E2E lokalnie 15/15; CI 15/15; produkcja (Pages, kod identyczny z `main`, czcionka HTTP 200) 15/15 bez kontroli sieciowej odsyłaczy. Kontrast WCAG AA sprawdzony na 5 ekranach × 2 szerokości.
