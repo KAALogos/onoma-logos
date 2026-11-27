@@ -13,7 +13,7 @@ Patrz `docs/STAN_PROJEKTU.md` (tylko sprawdzone dane, wyniki testów).
 ## Decyzje zamrożone (polecenie Adama, 26.11.2026)
 
 - nazwa ONOMA LOGOS; ikonografia i układ interfejsu;
-- szata graficzna 0.2.2 (polecenie Adama, 27.11.2026): barwy narodowe Francji (Bleu France `#000091`, biel, Rouge Marianne `#E1000F`), krój Spectral w nagłówkach;
+- szata graficzna 0.2.2 (polecenie Adama, 27.11.2026): białe tło, tekst czarny, nagłówki Bleu France `#000091`, akcenty Rouge Marianne `#E1000F`, krój Spectral w nagłówkach;
 - istniejące mechaniki dydaktyczne i sposób prezentowania informacji zwrotnej;
 - trzy ścieżki odbiorców; klikalne filtry typów; filtry przypadków i zestawów lekturowych;
 - zakres językowy: wyłącznie francuski;
