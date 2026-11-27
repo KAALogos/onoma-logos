@@ -41,3 +41,5 @@ Workflow `.github/workflows/testy.yml` uruchamia oba zestawy przy każdym pushu.
 ## Prawa
 
 Kod i opracowanie: Logos (KAALogos). Repozytorium nie zawiera skanów, e-booków ani fragmentów książek chronionych prawem autorskim; *Formy i normy* (PWN) są przywołane bibliograficznie jako inspiracja metodyczna i źródło weryfikacji.
+
+Krój Spectral (© The Spectral Project Authors, Production Type) — SIL Open Font License 1.1, `fonts/OFL-Spectral.txt`.

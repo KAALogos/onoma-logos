@@ -1,5 +1,13 @@
 # Zmiany
 
+## 0.2.2 — 27.11.2026
+
+Nowa szata graficzna i poprawka informacji zwrotnej (polecenie Adama z 27.11.2026). Układ, mechaniki, ścieżki, filtry i dane bez zmian.
+
+- **Barwy narodowe Francji:** tło Bleu France `#000091`, tekst biały, akcenty Rouge Marianne `#E1000F` (wartości z pakietu DSFR `@gouvfr/dsfr` 1.12.1); pod nagłówkiem pas biało-czerwony. Kontrast WCAG AA sprawdzony na pięciu ekranach (komputer i telefon).
+- **Krój:** nagłówki i zdania ćwiczeń w Spectral (Production Type; drugi krój systemu DSFR), pliki w `fonts/` (licencja SIL OFL 1.1, `fonts/OFL-Spectral.txt`). Krój Marianne nie jest użyty — jego licencja zabrania użycia poza stronami państwa francuskiego.
+- **Poprawka:** wpisanie imienia i nazwiska (np. „Marguerite Duras”) dawało mylący komunikat „Tutaj nazwiska nie odmieniamy”. Teraz: „Wpisz samo nazwisko, bez imienia — imię jest już podane nad zdaniem.” Test T08 obejmuje ten przypadek.
+
 ## 0.2.1 — 26.11.2026
 
 Publikacja, uporządkowanie i audyt wersji 0.2. Interfejs, mechaniki, informacja zwrotna, ścieżki, filtry i zakres językowy bez zmian.

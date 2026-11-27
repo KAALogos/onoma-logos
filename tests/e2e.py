@@ -247,7 +247,9 @@ def run_all(base, check_links):
                       ('comte', 0, 'Comtea', 'apostrofu'),
                       ('comte', 0, 'Comcie', 'w innym przypadku'),
                       ('hugo', 0, 'Hugona', 'nie odmieniamy'),
-                      ('chirac', 3, 'Chiracem', 'wzorzec odmiany')]
+                      ('chirac', 3, 'Chiracem', 'wzorzec odmiany'),
+                      ('duras', 3, 'Marguerite Duras', 'samo nazwisko'),
+                      ('comte', 3, 'Auguste Comte’em', 'samo nazwisko')]
             for pid, j, wrong, expect in cases_:
                 page.evaluate("([pid,j]) => { const q = people.find(p => p[0]===pid); queue=[{id:pid+'-'+j+'|write', p:q, c:cases[j], j, correct:q[5][j], kind:'write'}]; idx=0; reset(); render(); }", [pid, j])
                 answer(page, wrong)
@@ -258,7 +260,7 @@ def run_all(base, check_links):
             assert 'wymaga apostrofu' in page.inner_text('#feedback')
             page.click('text=Podpowiedź')
             assert 'Wskazówka 1' in page.inner_text('#feedback')
-            return '5 typów błędu w uzupełnianiu + decyzja o apostrofie + podpowiedź'
+            return '6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź'
         t08()
 
         @check('T09', 'Zapisywanie postępu i powtórka błędów')

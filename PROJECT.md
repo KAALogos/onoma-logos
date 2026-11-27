@@ -4,7 +4,7 @@
 **Cel końcowy:** publiczna aplikacja do nauki odmiany nazwisk obcych w polszczyźnie; obecnie nazwiska francuskie, z architekturą danych pozwalającą dodać kolejne języki.
 **Odbiorcy:** uczniowie szkół podstawowych, licealiści, dorośli; nauczyciele jako prowadzący.
 **Właściciel stanu:** repozytorium `KAALogos/onoma-logos` (`docs/STAN_PROJEKTU.md`).
-**Data aktualizacji:** 2026-11-26
+**Data aktualizacji:** 2026-11-27
 
 ## Aktualny stan
 
@@ -12,7 +12,8 @@ Patrz `docs/STAN_PROJEKTU.md` (tylko sprawdzone dane, wyniki testów).
 
 ## Decyzje zamrożone (polecenie Adama, 26.11.2026)
 
-- nazwa ONOMA LOGOS; stylistyka, kolorystyka, ikonografia i układ interfejsu;
+- nazwa ONOMA LOGOS; ikonografia i układ interfejsu;
+- szata graficzna 0.2.2 (polecenie Adama, 27.11.2026): barwy narodowe Francji (Bleu France `#000091`, biel, Rouge Marianne `#E1000F`), krój Spectral w nagłówkach;
 - istniejące mechaniki dydaktyczne i sposób prezentowania informacji zwrotnej;
 - trzy ścieżki odbiorców; klikalne filtry typów; filtry przypadków i zestawów lekturowych;
 - zakres językowy: wyłącznie francuski;
