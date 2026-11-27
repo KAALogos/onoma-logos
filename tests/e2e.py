@@ -240,14 +240,15 @@ def run_all(base, check_links):
             res = page.evaluate("""() => { const t = (id, j, a) => { const p = people.find(x => x[0]===id); const r = accept({id:id+'-'+j, p, c:cases[j], j, correct:p[5][j], kind:'write'}, a); return [id, a, r.ok, r.note || '']; };
                 return [t('balzac',3,'Balzakiem'), t('balzac',3,'de Balzakiem'), t('gaulle',0,'Gaulle’a'), t('merimee',0,'Merimeego'), t('valery',0,'Valery’ego'),
                         t('moliere',0,'Moliera'), t('moliere',0,'Moliere’a'), t('moliere',4,'Molierze'), t('ronsard',0,'Ronsarda'),
-                        t('balzac',3,'Balzaca'), t('merimee',0,'Merimee’go'), t('chirac',3,'Chiracem'), t('moliere',0,'Molierea')]; }""")
-            exp = [True, True, True, True, True, True, True, True, True, False, False, False, False]
+                        t('balzac',0,'Balzaka'), t('balzac',4,'de Balzaku'), t('balzac',3,'Balzaca'), t('merimee',0,'Merimee’go'), t('chirac',3,'Chiracem'), t('moliere',0,'Molierea')]; }""")
+            exp = [True, True, True, True, True, True, True, True, True, True, True, False, False, False, False]
             assert [r[2] for r in res] == exp, res
             notes = {r[0]+':'+r[1]: r[3] for r in res}
             assert 'bez de też poprawnie' in notes['balzac:Balzakiem'] and notes['balzac:de Balzakiem'] == ''
             assert 'zachowuje się cząstkę de' in notes['gaulle:Gaulle’a']
             assert 'francuskie znaki' in notes['merimee:Merimeego'] and 'francuskie znaki' in notes['moliere:Moliere’a']
             assert 'spolszczona pisownia' in notes['moliere:Moliera']
+            assert 'spolszczona pisownia' in notes['balzac:Balzaka'] and 'spolszczona pisownia' in notes['balzac:de Balzaku']
             fresh(page, base)
             set_mode(page, 'write')
             page.evaluate("() => { const q = people.find(p => p[0]==='balzac'); queue=[{id:'balzac-3|write', p:q, c:cases[3], j:3, correct:q[5][3], kind:'write'}]; idx=0; reset(); render(); }")

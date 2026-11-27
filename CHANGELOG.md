@@ -6,6 +6,7 @@ Ocenianie odpowiedzi (polecenie Adama z 27.11.2026).
 
 - Przyjmowane są formy **bez cząstki *de*** (*z Balzakiem*) i **bez francuskich znaków** (*Merimeego*, *Moliere’a*), z dopiskiem o formie wzorcowej; dla *de Gaulle’a* dopisek, że *de* zwykle się zachowuje.
 - **Wariant *Molier*:** nowa kolumna `warianty` w CSV (pięć form D–Ms); *Moliera* poświadczone w FN, pozostałe przypadki z reguły. `tools/build_data.py` przenosi warianty do aplikacji i sprawdza ich liczbę.
+- **Wariant *Balzak*:** *Balzaka, Balzakowi, Balzaka, Balzakiem, Balzaku* (FN: „Czytam Balzaka”; reszta z reguły).
 - Diagnoza błędu (mianownik, apostrof, inny przypadek) pomija różnice w *de* i znakach francuskich.
 - Podstawy i zakres: `docs/AUDYT_NORMATYWNY.md` § 6a. Test T07 obejmuje 13 przypadków, w tym formy nadal odrzucane.
 

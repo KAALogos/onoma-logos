@@ -86,8 +86,9 @@ Bank podaje jedną formę wzorcową; aplikacja przyjmuje też poniższe zapisy i
 | bez cząstki *de* (10 rekordów: de Gaulle, de Balzac, de Rastignac, de Restaud ×2, de La Fontaine, de Ronsard, de Nucingen, de Beauséant, de Beauvoir) | *z Balzakiem* | FN: „Czytam Balzaka” (przykład bez *de*); zwyczaj pomijania *de* przy samym nazwisku — konwencja francuska, w źródłach Logosu niepotwierdzona osobnym hasłem | „bez de też poprawnie…”; dla *de Gaulle’a*: „przy tym nazwisku zwykle zachowuje się cząstkę de” |
 | bez francuskich znaków (7 rekordów: Valéry, Littré, Mérimée, de Beauséant, Thénardier ×2, Molière) | *Merimeego*, *Moliere’a* | aplikacja ćwiczy odmianę, nie pisownię francuską; norma zapisu zachowuje znaki | „w starannym zapisie zachowujemy francuskie znaki: …” |
 | wariant spolszczony *Molier* (kolumna `warianty`) | *Moliera, Molierowi, Moliera, Molierem, Molierze* | FN: „ojczyzna Moliera” (D.); pozostałe przypadki z reguły dla spółgłoski wymawianej (RJP pkt 2) | „to spolszczona pisownia, poprawna obok formy w pisowni francuskiej” |
+| wariant spolszczony *Balzak* (kolumna `warianty`, decyzja Adama 27.11.2026) | *Balzaka, Balzakowi, Balzaka, Balzakiem, Balzaku* (także z *de*) | FN: „Czytam Balzaka” (D.); pozostałe przypadki z reguły (RJP pkt 2) | jak wyżej; *Balzakiem* = forma wzorcowa bez *de*, dopisek o *de* |
 
-Błędne końcówki pozostają błędami także bez *de* i bez znaków (np. *Balzaca* w N., *Merimee’go*); diagnoza błędu porównuje formy z pominięciem *de* i znaków francuskich. Spolszczenie *Balzak* (*Balzaka*) występuje w FN, ale nie zostało dodane jako wariant — wymaga decyzji.
+Błędne końcówki pozostają błędami także bez *de* i bez znaków (np. *Balzaca* w N., *Merimee’go*); diagnoza błędu porównuje formy z pominięciem *de* i znaków francuskich.
 
 ## 7. Nierozstrzygnięte problemy normatywne
 

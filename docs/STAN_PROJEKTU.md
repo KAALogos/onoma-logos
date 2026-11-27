@@ -33,7 +33,7 @@ Wyłączone z oceny: Guillaume de Villon, François de Montcorbier, Jean Cotard 
 
 ## Nierozstrzygnięte problemy normatywne
 
-1. Dopuszczalne warianty (brak odmiany nazwiska przy odmienionym imieniu: Rimbaud, Monet, Camus, Dumas, Depardieu, Duruy) nie są przyjmowane jako poprawne — aplikacja zna jedną formę. Od 0.2.4 przyjmowane są natomiast formy bez cząstki *de*, bez francuskich znaków oraz wariant *Moliera* (`docs/AUDYT_NORMATYWNY.md` § 6a).
+1. Dopuszczalne warianty (brak odmiany nazwiska przy odmienionym imieniu: Rimbaud, Monet, Camus, Dumas, Depardieu, Duruy) nie są przyjmowane jako poprawne — aplikacja zna jedną formę. Od 0.2.4 przyjmowane są natomiast formy bez cząstki *de*, bez francuskich znaków oraz warianty *Moliera*, *Balzaka* (`docs/AUDYT_NORMATYWNY.md` § 6a).
 2. Hugo: bank — nieodmienne (PV, FN); *Hugona* odnotowane w FN jako spotykane.
 3. Interpretacja uwagi RJP pkt 3 (pomijanie e i apostrofu w N./Ms. tylko przy zmianie tematu).
 4. Typ wymowy Bergson, Michel, Grand — wpływa tylko na zadanie „Rozpoznawanie typu”.
@@ -81,7 +81,7 @@ Dostępność — zakres sprawdzony: etykiety pól, nazwy przycisków, `lang=pl`
 ## Ograniczenia
 
 - Liczba pojedyncza, pięć przypadków zależnych; brak wołacza i liczby mnogiej.
-- Jedna forma wzorcowa na zadanie; jako poprawne przyjmowane też zapisy bez *de*, bez francuskich znaków i wariant *Moliera* (z dopiskiem). Pozostałe warianty (np. nieodmienne nazwisko przy odmienionym imieniu, *Balzaka*) — nieobsługiwane.
+- Jedna forma wzorcowa na zadanie; jako poprawne przyjmowane też zapisy bez *de*, bez francuskich znaków i warianty *Moliera*, *Balzaka* (z dopiskiem). Pozostałe warianty (np. nieodmienne nazwisko przy odmienionym imieniu) — nieobsługiwane.
 - Postęp tylko w przeglądarce ucznia; brak panelu nauczyciela.
 - Wymowa orientacyjna tylko dla 53 ocenianych nazwisk z banku wcześniejszego.
 - Formy „zgodne z regułą” nie mają indywidualnego hasła słownikowego.
