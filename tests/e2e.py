@@ -236,6 +236,25 @@ def run_all(base, check_links):
             page.evaluate("() => { reset(); render(); }")
             answer(page, '  comte’A ')
             assert '✓' in page.inner_text('#feedback'), 'wielkość liter/spacje'
+            # cząstka de, francuskie znaki, wariant spolszczony
+            res = page.evaluate("""() => { const t = (id, j, a) => { const p = people.find(x => x[0]===id); const r = accept({id:id+'-'+j, p, c:cases[j], j, correct:p[5][j], kind:'write'}, a); return [id, a, r.ok, r.note || '']; };
+                return [t('balzac',3,'Balzakiem'), t('balzac',3,'de Balzakiem'), t('gaulle',0,'Gaulle’a'), t('merimee',0,'Merimeego'), t('valery',0,'Valery’ego'),
+                        t('moliere',0,'Moliera'), t('moliere',0,'Moliere’a'), t('moliere',4,'Molierze'), t('ronsard',0,'Ronsarda'),
+                        t('balzac',3,'Balzaca'), t('merimee',0,'Merimee’go'), t('chirac',3,'Chiracem'), t('moliere',0,'Molierea')]; }""")
+            exp = [True, True, True, True, True, True, True, True, True, False, False, False, False]
+            assert [r[2] for r in res] == exp, res
+            notes = {r[0]+':'+r[1]: r[3] for r in res}
+            assert 'bez de też poprawnie' in notes['balzac:Balzakiem'] and notes['balzac:de Balzakiem'] == ''
+            assert 'zachowuje się cząstkę de' in notes['gaulle:Gaulle’a']
+            assert 'francuskie znaki' in notes['merimee:Merimeego'] and 'francuskie znaki' in notes['moliere:Moliere’a']
+            assert 'spolszczona pisownia' in notes['moliere:Moliera']
+            fresh(page, base)
+            set_mode(page, 'write')
+            page.evaluate("() => { const q = people.find(p => p[0]==='balzac'); queue=[{id:'balzac-3|write', p:q, c:cases[3], j:3, correct:q[5][3], kind:'write'}]; idx=0; reset(); render(); }")
+            answer(page, 'Balzakiem')
+            fb = page.inner_text('#feedback')
+            assert '✓' in fb and 'bez de też poprawnie' in fb, fb
+            ok.append('bez de / bez francuskich znaków / Moliera — z dopiskiem; złe końcówki nadal odrzucane')
             return 'Comte’a przyjęte z: ' + ', '.join(ok) + '; ignoruje wielkość liter i spacje'
         t07()
 

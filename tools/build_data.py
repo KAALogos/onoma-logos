@@ -25,7 +25,7 @@ HTML_PATH = os.path.join(ROOT, 'index.html')
 CASES = ['D', 'C', 'B', 'N', 'Ms']
 COLUMNS = ['ID', 'osoba lub postać', 'nazwisko / nazwa', 'rodzaj', 'zestawy', 'typ fleksyjny',
            'D', 'C', 'B', 'N', 'Ms', 'źródło występowania', 'źródło fleksji', 'status',
-           'wymowa', 'oceniane', 'status_weryfikacji', 'podstawa_weryfikacji', 'korekta']
+           'wymowa', 'oceniane', 'status_weryfikacji', 'podstawa_weryfikacji', 'korekta', 'warianty']
 STATUSES = {'potwierdzony_zrodlem', 'zgodny_z_regula', 'niepewny', 'indeks'}
 GENERATED = ('people', 'meta', 'pending')
 
@@ -55,6 +55,12 @@ def split_codes(value):
     return [c.strip() for c in value.split(',') if c.strip()]
 
 
+def split_variants(value):
+    """Warianty poprawne: pięć form (D, C, B, N, Ms) rozdzielonych ' | ' albo pusto."""
+    forms = [f.strip() for f in value.split('|')] if value.strip() else []
+    return forms if forms else ''
+
+
 def generate(rows, consts):
     """Zwraca (people, meta, pending) w formacie aplikacji."""
     rules, groups = consts['rules'], consts['groups']
@@ -66,7 +72,7 @@ def generate(rows, consts):
         if r['oceniane'] == 'tak':
             people.append([r['ID'], 'fr', r['osoba lub postać'], r['nazwisko / nazwa'],
                            title_to_type[r['typ fleksyjny']], [r[c] for c in CASES],
-                           r['rodzaj'], group_codes[0], r['wymowa'], ''])
+                           r['rodzaj'], group_codes[0], r['wymowa'], split_variants(r['warianty'])])
             meta[r['ID']] = {'groups': group_codes, 'occ': split_codes(r['źródło występowania']),
                              'norm': split_codes(r['źródło fleksji']), 'status': r['status']}
         else:
@@ -114,6 +120,8 @@ def validate(header, rows, consts):
                 errors.append('%s: brak podstawy weryfikacji' % rid)
         if r['status_weryfikacji'] == 'potwierdzony_zrodlem' and not split_codes(r['podstawa_weryfikacji']):
             errors.append('%s: status źródłowy bez kodu źródła' % rid)
+        if r['warianty'].strip() and len(split_variants(r['warianty'])) != len(CASES):
+            errors.append('%s: warianty muszą mieć %d form' % (rid, len(CASES)))
         if r['korekta'].strip() and not split_codes(r['podstawa_weryfikacji']):
             errors.append('%s: korekta bez podstawy' % rid)
         for g in r['zestawy'].split('|'):

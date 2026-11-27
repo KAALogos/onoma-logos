@@ -3,7 +3,7 @@
   "id": "ENV",
   "test": "Przeglądarka",
   "wynik": "PASS",
-  "szczegoly": "chrome 159.0.8154.13; adres: http://127.0.0.1:58408/"
+  "szczegoly": "chrome 159.0.8154.13; adres: http://127.0.0.1:63889/"
  },
  {
   "id": "T01",
@@ -33,13 +33,13 @@
   "id": "T05/T06",
   "test": "Mechaniki zadań: odpowiedź poprawna i błędna (5 rodzajów + diagnoza)",
   "wynik": "PASS",
-  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugo’a / Hugoego / Hugo / Hugoa); diagnoza 10 zadań, wynik 5/10 zgodny"
+  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugo’a / Hugoego / Hugoa / Hugo); diagnoza 10 zadań, wynik 5/10 zgodny"
  },
  {
   "id": "T07",
   "test": "Akceptowanie równoważnych zapisów apostrofu (’ ' ‘ ʼ)",
   "wynik": "PASS",
-  "szczegoly": "Comte’a przyjęte z: U+0027, U+2018, U+02BC, U+2019; ignoruje wielkość liter i spacje"
+  "szczegoly": "Comte’a przyjęte z: U+0027, U+2018, U+02BC, U+2019, bez de / bez francuskich znaków / Moliera — z dopiskiem; złe końcówki nadal odrzucane; ignoruje wielkość liter i spacje"
  },
  {
   "id": "T08",
@@ -51,7 +51,7 @@
   "id": "T09",
   "test": "Zapisywanie postępu i powtórka błędów",
   "wynik": "PASS",
-  "szczegoly": "błąd carnot zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
+  "szczegoly": "błąd proust zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
  },
  {
   "id": "T10",

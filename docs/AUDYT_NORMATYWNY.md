@@ -77,6 +77,18 @@ Pozostają w indeksie badawczym (wykaz „Indeks nazw poza treningiem”) i w CS
 | nieodmienne | -o, -au, -ou, -oi, -oix, -ois (PV, ROY, FN) |
 | warianty | patrz niżej — aplikacja przyjmuje jedną formę |
 
+## 6a. Formy przyjmowane obok formy z banku (0.2.4, 27.11.2026)
+
+Bank podaje jedną formę wzorcową; aplikacja przyjmuje też poniższe zapisy i pokazuje dopisek z formą wzorcową. Dotyczy zadań z wpisywaniem, wyborem i poprawianiem (nie decyzji o apostrofie ani rozpoznawania typu).
+
+| Zapis | Przykład | Podstawa | Dopisek |
+| --- | --- | --- | --- |
+| bez cząstki *de* (10 rekordów: de Gaulle, de Balzac, de Rastignac, de Restaud ×2, de La Fontaine, de Ronsard, de Nucingen, de Beauséant, de Beauvoir) | *z Balzakiem* | FN: „Czytam Balzaka” (przykład bez *de*); zwyczaj pomijania *de* przy samym nazwisku — konwencja francuska, w źródłach Logosu niepotwierdzona osobnym hasłem | „bez de też poprawnie…”; dla *de Gaulle’a*: „przy tym nazwisku zwykle zachowuje się cząstkę de” |
+| bez francuskich znaków (7 rekordów: Valéry, Littré, Mérimée, de Beauséant, Thénardier ×2, Molière) | *Merimeego*, *Moliere’a* | aplikacja ćwiczy odmianę, nie pisownię francuską; norma zapisu zachowuje znaki | „w starannym zapisie zachowujemy francuskie znaki: …” |
+| wariant spolszczony *Molier* (kolumna `warianty`) | *Moliera, Molierowi, Moliera, Molierem, Molierze* | FN: „ojczyzna Moliera” (D.); pozostałe przypadki z reguły dla spółgłoski wymawianej (RJP pkt 2) | „to spolszczona pisownia, poprawna obok formy w pisowni francuskiej” |
+
+Błędne końcówki pozostają błędami także bez *de* i bez znaków (np. *Balzaca* w N., *Merimee’go*); diagnoza błędu porównuje formy z pominięciem *de* i znaków francuskich. Spolszczenie *Balzak* (*Balzaka*) występuje w FN, ale nie zostało dodane jako wariant — wymaga decyzji.
+
 ## 7. Nierozstrzygnięte problemy normatywne
 
 1. **Warianty dopuszczalne nie są przyjmowane.** Źródła dopuszczają brak odmiany nazwiska przy odmienionym imieniu dla części nazwisk oksytonicznych (PV: Rimbaud, Monet, Camus, Dumas; FN: *Gérard Depardieu/Depardieugo, Richelieum/Richelieu*) oraz brak odmiany Duruy (PV). Aplikacja ćwiczy samo nazwisko i przyjmuje tylko formę odmienioną. Rozwiązanie wymaga mechanizmu wariantów — poza zakresem 0.2.1.
