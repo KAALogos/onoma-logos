@@ -1,6 +1,6 @@
 # ONOMA LOGOS — stan projektu
 
-**Data:** 27.11.2026 · **Wersja:** 0.2.4 (przyjmowanie form bez de, bez francuskich znaków i wariantu Moliera; 0.2.3: Wstecz, Enter → Następne, płeć na kliknięcie, nowe błędne formy w poprawianiu, prostsze rozpoznawanie typu; wcześniej 0.2.2: szata w barwach Francji, poprawka komunikatu przy wpisaniu imienia i nazwiska — `CHANGELOG.md`) · **Status odbioru:** DONE_PARTIAL (wdrożone i przetestowane; 1 zewnętrzny odsyłacz chwilowo niedostępny, warianty odmiany nieobsługiwane — patrz niżej)
+**Data:** 27.11.2026 · **Wersja:** 0.2.5 (ścieżki SP/LO/dorosły różnią się rodzajem zadań i podpowiedziami; 0.2.4: przyjmowanie form bez de, bez francuskich znaków i wariantu Moliera; 0.2.3: Wstecz, Enter → Następne, płeć na kliknięcie, nowe błędne formy w poprawianiu, prostsze rozpoznawanie typu; wcześniej 0.2.2: szata w barwach Francji, poprawka komunikatu przy wpisaniu imienia i nazwiska — `CHANGELOG.md`) · **Status odbioru:** DONE_PARTIAL (wdrożone i przetestowane; 1 zewnętrzny odsyłacz chwilowo niedostępny, warianty odmiany nieobsługiwane — patrz niżej)
 
 - Aplikacja: https://kaalogos.github.io/onoma-logos/ (HTTP 200, kod produkcji identyczny z `index.html` w `main`, SHA-256 sprawdzony 26.11.2026)
 - Repozytorium: https://github.com/KAALogos/onoma-logos (tag `v0.2` = wejście)

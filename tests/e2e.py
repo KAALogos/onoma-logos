@@ -153,7 +153,20 @@ def run_all(base, check_links):
             assert cases and set(cases) == {'Ms'}, cases
             page.locator('#caseFilters button', has_text='Ms · ').click()
             assert 'Brak zadań' in page.inner_text('#main')
-            return '13 przycisków typów; filtr „Nieme -e” → tylko silent; filtr Ms → tylko Ms'
+            # ścieżki odbiorców
+            fresh(page, base)
+            lv = {}
+            for level in ['sp', 'lo', 'adult']:
+                page.select_option('#level', level)
+                page.wait_for_selector('#main .panel')
+                info = page.evaluate("() => ({n: queue.length, kinds: [...new Set(queue.map(q => q.kind))].sort(), label: document.querySelector('#main .panel p.muted').textContent, info: document.getElementById('levelInfo').textContent})")
+                assert info['info'], level
+                lv[level] = info
+            assert lv['sp']['n'] == 5 and set(lv['sp']['kinds']) <= {'write', 'choice'} and ('?' in lv['sp']['label']), lv['sp']
+            assert lv['lo']['n'] == 10 and len(lv['lo']['kinds']) == 5 and 'Przypadek:' in lv['lo']['label'], lv['lo']
+            assert lv['adult']['n'] == 10 and 'choice' not in lv['adult']['kinds'] and 'Przypadek:' not in lv['adult']['label'], lv['adult']
+            page.select_option('#level', 'lo')
+            return '13 przycisków typów; filtr „Nieme -e” → tylko silent; filtr Ms → tylko Ms; ścieżki: SP 5 zadań (wpisywanie/wybór, pytanie pomocnicze), LO 10 (5 rodzajów), dorosły 10 (bez wyboru, przypadek ze zdania)'
         t03()
 
         @check('T04', 'Filtrowanie zestawów lekturowych i tematycznych')

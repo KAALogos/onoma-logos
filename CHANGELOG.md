@@ -1,5 +1,14 @@
 # Zmiany
 
+## 0.2.5 — 28.11.2026
+
+Ścieżki odbiorców (zgłoszenie Adama: „ścieżki nie działają”). W 0.2 wybór ścieżki zmieniał tylko długość serii (SP: 5) i jedno zdanie polecenia; liceum i dorosły były praktycznie takie same, a SP dostawała trudne zadania z apostrofem, poprawianiem i typami.
+
+- **Szkoła podstawowa:** 5 zadań; w ćwiczeniach mieszanych tylko wpisywanie (z listą form) i wybór; przy przypadku pytanie pomocnicze (*komu? czemu?*).
+- **Liceum:** 10 zadań, wszystkie pięć rodzajów ćwiczeń (bez zmian).
+- **Dorosły:** 10 zadań bez wyboru z listy (wpisywanie, poprawianie, apostrof, typ); nazwa przypadku ukryta — trzeba ją rozpoznać ze zdania, pierwsza podpowiedź ją podaje.
+- Pod listą „Ścieżka” opis wybranej ścieżki. Wybór konkretnego rodzaju ćwiczeń działa jak dotąd na każdej ścieżce. Test T03 sprawdza różnice.
+
 ## 0.2.4 — 27.11.2026
 
 Ocenianie odpowiedzi (polecenie Adama z 27.11.2026).
