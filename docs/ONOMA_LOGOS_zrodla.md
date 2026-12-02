@@ -27,6 +27,20 @@
 - **VILBIO — Kontekst:** [Larousse — François Villon, biografia](https://www.larousse.fr/encyclopedie/litterature/Fran%C3%A7ois_Villon/177833)
 - **MISPL — Tekst:** [Nędznicy — tom V, polski przekład historyczny](https://pl.wikisource.org/wiki/N%C4%99dznicy/Tom_V/ca%C5%82o%C5%9B%C4%87)
 - **MOL — Słownik:** [Dobry słownik — Molière, formy fleksyjne](https://dobryslownik.pl/slowo/Moli%C3%A8re/220766/)
+- **NCKS — Poradnia:** [NCK — Odmieniamy nazwiska: pan i pani Smith](https://nck.pl/projekty-kulturalne/projekty/ojczysty-dodaj-do-ulubionych/ciekawostki-jezykowe/odmieniamy-nazwiska-pan-i-pani-smith)
+- **WOL — Fleksja (postulat):** [E. Wolańska, A. Wolański, O konieczności reformy zapisu odmiany niektórych typów angielskich nazw własnych osobowych, Poradnik Językowy 3/2025 — opis uzusu i postulat zmiany zapisu, nie kodyfikacja](https://bibliotekanauki.pl/articles/59974121.pdf)
+- **ORW84 — Tekst:** George Orwell — Rok 1984 (lektura; wykaz postaci)
+- **DICKW — Tekst:** [Charles Dickens — A Christmas Carol, tekst angielski](https://www.gutenberg.org/ebooks/46)
+- **SHMAK — Tekst:** [William Shakespeare — Macbeth, tekst angielski](https://www.gutenberg.org/ebooks/1533)
+- **SHHAM — Tekst:** [William Shakespeare — Hamlet, tekst angielski](https://www.gutenberg.org/ebooks/1524)
+- **SHRJ — Tekst:** [William Shakespeare — Romeo and Juliet, tekst angielski](https://www.gutenberg.org/ebooks/1513)
+- **BURN — Tekst:** [Frances Hodgson Burnett — The Secret Garden, tekst angielski](https://www.gutenberg.org/ebooks/113)
+- **MONT — Tekst:** [Lucy Maud Montgomery — Anne of Green Gables, tekst angielski](https://www.gutenberg.org/ebooks/45)
+- **HP — Tekst:** J.K. Rowling — Harry Potter (cykl powieści; wykaz postaci)
+- **TOLH — Tekst:** J.R.R. Tolkien — Hobbit (lektura; wykaz postaci)
+- **LEWN — Tekst:** C.S. Lewis — Opowieści z Narnii (wykaz postaci)
+
+Od wersji 0.3.0 (01.12.2026) wykaz obejmuje też nazwiska anglojęzyczne. Dla nich FN to rozdział 5 i jego klucz (numery ćwiczeń podane w kolumnie `status`); RJP § 10.2.1 pkt 1–4 obejmuje nazwiska francuskie i angielskie. WOL opisuje uzus i postuluje zmianę zapisu — nie jest kodyfikacją.
 
 Rekordy bez źródła występowania oznaczono w wykazie jako „do uzupełnienia”. W wersji 0.2.1 (26.11.2026) odczytano bezpośrednio klucz ćwiczeń onomastycznych Form i norm (wyd. II); formy z niego potwierdzają m.in. Descartes’a / o Descarcie. W źródłach Logosu nie ma nowszego wydania niż II.
 

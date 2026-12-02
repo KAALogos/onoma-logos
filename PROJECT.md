@@ -1,10 +1,10 @@
 # PROJECT — ONOMA LOGOS
 
 **ID:** `onoma-logos`
-**Cel końcowy:** publiczna aplikacja do nauki odmiany nazwisk obcych w polszczyźnie; obecnie nazwiska francuskie, z architekturą danych pozwalającą dodać kolejne języki.
+**Cel końcowy:** publiczna aplikacja do nauki odmiany nazwisk obcych w polszczyźnie; obecnie nazwiska francuskie i anglojęzyczne (od 0.3.0), z architekturą danych pozwalającą dodać kolejne języki.
 **Odbiorcy:** uczniowie szkół podstawowych, licealiści, dorośli; nauczyciele jako prowadzący.
 **Właściciel stanu:** repozytorium `KAALogos/onoma-logos` (`docs/STAN_PROJEKTU.md`).
-**Data aktualizacji:** 2026-11-27
+**Data aktualizacji:** 2026-12-01
 
 ## Aktualny stan
 
@@ -16,7 +16,7 @@ Patrz `docs/STAN_PROJEKTU.md` (tylko sprawdzone dane, wyniki testów).
 - szata graficzna 0.2.2 (polecenie Adama, 27.11.2026): białe tło, tekst czarny, nagłówki Bleu France `#000091`, akcenty Rouge Marianne `#E1000F`, krój Spectral w nagłówkach;
 - istniejące mechaniki dydaktyczne i sposób prezentowania informacji zwrotnej;
 - trzy ścieżki odbiorców; klikalne filtry typów; filtry przypadków i zestawów lekturowych;
-- zakres językowy: wyłącznie francuski;
+- zakres językowy: francuski; od 0.3.0 także nazwiska anglojęzyczne (paczka Adama z 1.12.2026: rozszerzenie bez regresji części francuskiej);
 - istniejące rekordy — zmiany tylko jako udokumentowane korekty; odsyłacze do źródeł.
 
 ## Zasoby źródłowe
@@ -31,7 +31,7 @@ Patrz `docs/STAN_PROJEKTU.md` (tylko sprawdzone dane, wyniki testów).
 
 ## Granice
 
-- W zakresie: utrzymanie i weryfikacja francuskiego banku, poprawki błędów, testy.
+- W zakresie: utrzymanie i weryfikacja banków francuskiego i angielskiego, poprawki błędów, testy.
 - Poza zakresem bez polecenia: przeprojektowanie interfejsu, nowe mechaniki, nowe języki, backlog z `docs/STAN_PROJEKTU.md`.
 - Bez osobnej zgody nie wolno: publikować materiałów chronionych prawem autorskim, danych uczniów, odsyłaczy do dokumentów wewnętrznych.
 

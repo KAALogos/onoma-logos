@@ -1,5 +1,16 @@
 # Zmiany
 
+## 0.3.0 — 01.12.2026 (lokalnie, nieopublikowane)
+
+Moduł nazwisk anglojęzycznych (paczka Adama z 1.12.2026). Część francuska bez zmian — potwierdzone sumami SHA-256 danych (test „Regresja FR”).
+
+- **Przełącznik „Język nazwisk”** (francuskie / angielskie): zestawy, typy fleksyjne, słownik, wykaz, reguły, mapa kompetencji i postęp liczone osobno dla każdego języka; wybór zapamiętany w przeglądarce.
+- **Bank angielski:** 248 rekordów — 214 ocenianych (1070 form), 34 poza oceną w indeksie; 8 typów (spółgłoska, -ay/-ey/-oy, nieme -e, -y po spółgłosce, -ie/-ee/-e = i, -a, nieodmienne, nazwiska kobiet); 15 zestawów (Rok 1984, Opowieść wigilijna, Szekspir, Tajemniczy ogród, Ania z Zielonego Wzgórza, Harry Potter, Hobbit i Narnia oraz tematyczne).
+- **Źródła:** RJP § 10.2.1 pkt 1–4; Formy i normy, rozdz. 5 i klucz (52 rekordy z formą potwierdzoną, numery ćwiczeń w kolumnie `status`); NCK (Smith: o Smicie / o Smisie); Wolańscy 2025 jako opis uzusu i postulat. Audyt: `docs/AUDYT_NORMATYWNY_EN.md`.
+- **Warianty:** o Smisie, o Hendriksie, Szekspir, Waszyngton; dopisek rozróżnia wariant pojedynczej formy od pisowni spolszczonej.
+- **CSV:** nowa kolumna `jezyk` (`fr` dla 212 dotychczasowych wierszy, bez zmiany pozostałych pól); `tools/build_data.py` mapuje typy i zestawy w obrębie języka, `--dodaj-jezyk` dodaje kolumnę.
+- **Testy:** test danych „Regresja FR” (SHA-256 people/meta/pending/rules/groups z 0.2.5) i „Bank angielski”; reguły form angielskich w teście regularności; E2E T04 dla zestawów obu języków, nowy T18 (moduł angielski).
+
 ## 0.2.5 — 28.11.2026
 
 Ścieżki odbiorców (zgłoszenie Adama: „ścieżki nie działają”). W 0.2 wybór ścieżki zmieniał tylko długość serii (SP: 5) i jedno zdanie polecenia; liceum i dorosły były praktycznie takie same, a SP dostawała trudne zadania z apostrofem, poprawianiem i typami.

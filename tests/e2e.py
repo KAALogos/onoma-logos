@@ -172,20 +172,26 @@ def run_all(base, check_links):
         @check('T04', 'Filtrowanie zestawów lekturowych i tematycznych')
         def t04():
             fresh(page, base)
-            groups = page.evaluate("() => Object.keys(groups)")
             out = []
-            for g in groups:
+            for jl in ('fr', 'en'):
+              page.select_option('#jezyk', jl)
+              page.wait_for_selector('#main .panel')
+              groups = page.evaluate("jl => Object.keys(groups).filter(k => ofLang(k) === jl)", jl)
+              opts = page.evaluate("() => [...document.querySelectorAll('#lang option')].map(o => o.value)")
+              assert opts == groups, (jl, opts)
+              for g in groups:
                 page.select_option('#lang', g)
                 page.wait_for_selector('#main .panel')
-                expected = page.evaluate("g => people.filter(p => g==='all' || meta[p[0]].groups.includes(g)).length", g)
-                q = page.evaluate("g => queue.every(q => g==='all' || meta[q.p[0]].groups.includes(g)) ? queue.length : -1", g)
-                assert q != -1, '%s: zadanie spoza zestawu' % g
+                expected = page.evaluate("([g, jl]) => people.filter(p => p[1] === jl && (isAll(g) || meta[p[0]].groups.includes(g))).length", [g, jl])
+                q = page.evaluate("([g, jl]) => queue.every(q => q.p[1] === jl && (isAll(g) || meta[q.p[0]].groups.includes(g))) ? queue.length : -1", [g, jl])
+                assert q != -1, '%s: zadanie spoza zestawu lub języka' % g
                 if expected == 0:
                     assert 'Brak zadań' in page.inner_text('#main'), g
                 else:
                     assert q == min(10, expected), (g, q, expected)
                 out.append('%s=%d' % (g, expected))
-            return 'nazwiska w treningu wg zestawu: ' + ', '.join(out)
+            page.select_option('#jezyk', 'fr')
+            return 'nazwiska w treningu wg zestawu (FR i EN): ' + ', '.join(out)
         t04()
 
         @check('T05/T06', 'Mechaniki zadań: odpowiedź poprawna i błędna (5 rodzajów + diagnoza)')
@@ -484,6 +490,71 @@ def run_all(base, check_links):
             assert not contrast, 'kontrast poniżej WCAG AA: %s' % contrast[:8]
             return 'pola mają etykiety, przyciski nazwy, Enter zatwierdza, nawigacja klawiaturą działa, kontrast AA dla widocznego tekstu; styl fokusu: %s' % outline
         t17()
+
+        @check('T18', 'Moduł angielski: przełącznik języka, typy, odpowiedzi, warianty, odrębny postęp, brak mieszania')
+        def t18():
+            fresh(page, base)
+            fr_types = page.locator('#types button').count()
+            page.select_option('#jezyk', 'en')
+            page.wait_for_selector('#main .panel')
+            assert 'ANGIELSKI' in page.inner_text('#kicker').upper()
+            assert 'angielskie' in page.title()
+            n_types = page.locator('#types button').count()
+            assert n_types == 8 and fr_types == 13, (n_types, fr_types)
+            assert page.evaluate("() => queue.length > 0 && queue.every(q => q.p[1] === 'en')")
+            # odpowiedzi: apostrof prosty i typograficzny, warianty, nieodmienne nazwisko kobiety
+            res = page.evaluate("""() => { const t = (id, j, a) => { const p = people.find(x => x[0]===id); const r = accept({id:id+'-'+j, p, c:cases[j], j, correct:p[5][j], kind:'write'}, a); return [id, a, r.ok, r.note || '']; };
+                return [t('en_kennedy',0,"Kennedy'ego"), t('en_kennedy',0,'Kennedy’ego'), t('en_kennedy',3,'Kennedym'), t('en_kennedy',0,'Kennedyego'),
+                        t('en_moore',4,'Moorze'), t('en_moore',4,'Moore’ie'), t('en_joyce',4,'Joysie'), t('en_smith',4,'Smicie'), t('en_smith',4,'Smisie'),
+                        t('en_shakespeare',0,'Szekspira'), t('en_washington',4,'Waszyngtonie'), t('en_austen',1,'Austen'), t('en_austen',1,'Austenowi'),
+                        t('en_disney',4,'Disneyu'), t('en_mccartney',4,'McCartneyu'), t('en_bronte',0,'Bronte')]; }""")
+            exp = [True, True, True, False, True, False, True, True, True, True, True, True, False, True, True, True]
+            assert [r[2] for r in res] == exp, res
+            notes = {r[0] + ':' + r[1]: r[3] for r in res}
+            assert 'spolszczona' in notes['en_shakespeare:Szekspira'] and 'oryginalnej' in notes['en_shakespeare:Szekspira']
+            assert 'oryginalne znaki' in notes['en_bronte:Bronte']
+            assert 'wariant poprawny' in notes['en_smith:Smisie'] and 'spolszczona' not in notes['en_smith:Smisie'], notes['en_smith:Smisie']
+            # informacja zwrotna i rozpoznawanie typu tylko z typów angielskich
+            set_mode(page, 'write')
+            page.evaluate("() => { const q = people.find(p => p[0]==='en_austen'); queue=[{id:'en_austen-1|write', p:q, c:cases[1], j:1, correct:q[5][1], kind:'write'}]; idx=0; reset(); render(); }")
+            answer(page, 'Austenowi')
+            assert 'nie odmieniamy' in page.inner_text('#feedback')
+            page.evaluate("() => { const q = people.find(p => p[0]==='en_hume'); queue=[{id:'en_hume-0|classify', p:q, c:cases[0], j:0, correct:q[5][0], kind:'classify'}]; idx=0; reset(); render(); }")
+            opts = page.locator('#choiceBox button').all_inner_texts()
+            en_titles = page.evaluate("() => Object.entries(rules).filter(([k]) => k.startsWith('en_')).map(([,r]) => r.title)")
+            assert len(opts) == 4 and all(o in en_titles for o in opts) and 'Nieme -e' in opts, opts
+            assert not re.search(r'de', page.inner_text('.tip')), page.inner_text('.tip')
+            # odrębny postęp
+            page.evaluate("() => { const q = people.find(p => p[0]==='en_potter'); queue=[{id:'en_potter-4|write', p:q, c:cases[4], j:4, correct:q[5][4], kind:'write'}]; idx=0; reset(); render(); }")
+            answer(page, 'Potterze')
+            assert '✓' in page.inner_text('#feedback')
+            stored = page.evaluate("() => Object.keys(JSON.parse(localStorage.getItem('onoma-logos-fr-v2')).records)")
+            assert stored and all(k.startswith('en_') for k in stored), stored
+            en_stat = page.inner_text('#sideStats .stat')
+            page.select_option('#jezyk', 'fr')
+            page.wait_for_selector('#main .panel')
+            fr_stat = page.inner_text('#sideStats .stat')
+            assert en_stat == '1' and fr_stat == '0', (en_stat, fr_stat)
+            assert page.evaluate("() => queue.every(q => q.p[1] === 'fr')")
+            # słownik, wykaz i reguły w wybranym języku
+            page.select_option('#jezyk', 'en')
+            page.click('nav button[data-view=dictionary]')
+            page.fill('#searchName', 'potter')
+            vis = page.locator('details.entry:visible summary').all_inner_texts()
+            assert vis == ['Harry Potter · Spółgłoska na końcu'], vis
+            page.click('nav button[data-view=catalogue]')
+            cat = page.inner_text('#main')
+            assert 'O’Brien' in cat and 'Goriot' not in cat, 'wykaz miesza języki'
+            page.click('nav button[data-view=learn]')
+            assert page.locator('#atlasContent > .rule').count() == 8
+            assert 'angielskie' in page.inner_text('#main h2')
+            page.reload()
+            page.wait_for_selector('#main .panel')
+            assert page.evaluate("() => JL()") == 'en', 'wybór języka nie przetrwał przeładowania'
+            page.select_option('#jezyk', 'fr')
+            n_en = page.evaluate("() => people.filter(p => p[1]==='en').length")
+            return 'EN: 8 typów, %d nazwisk ocenianych; apostrof prosty i typograficzny, warianty Smisie/Szekspira/Waszyngtonie, kobiety bez odmiany; postęp EN=1, FR=0; słownik/wykaz/reguły bez mieszania' % n_en
+        t18()
 
         browser.close()
 

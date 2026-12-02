@@ -3,7 +3,7 @@
   "id": "ENV",
   "test": "Przeglądarka",
   "wynik": "PASS",
-  "szczegoly": "chrome 159.0.8154.13; adres: http://127.0.0.1:61602/"
+  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:58098/"
  },
  {
   "id": "T01",
@@ -27,7 +27,7 @@
   "id": "T04",
   "test": "Filtrowanie zestawów lekturowych i tematycznych",
   "wynik": "PASS",
-  "szczegoly": "nazwiska w treningu wg zestawu: all=128, plague=10, goriot=15, roland=0, villon=1, skapiec=2, swietoszek=3, bovary=9, miserables=12, poetry=10, literature=24, philosophy=16, politics=17, arts=14, science=4, sport=1, general=29"
+  "szczegoly": "nazwiska w treningu wg zestawu (FR i EN): all=128, plague=10, goriot=15, roland=0, villon=1, skapiec=2, swietoszek=3, bovary=9, miserables=12, poetry=10, literature=24, philosophy=16, politics=17, arts=14, science=4, sport=1, general=29, en_all=214, en_1984=9, en_carol=4, en_shakespeare=1, en_garden=6, en_anne=5, en_potter=14, en_hobbit=5, en_writers=52, en_philo=16, en_uk=13, en_us=24, en_science=18, en_culture=34, en_sport=13, en_other=9"
  },
  {
   "id": "T05/T06",
@@ -45,13 +45,13 @@
   "id": "T08",
   "test": "Informacja zwrotna adekwatna do rodzaju błędu",
   "wynik": "PASS",
-  "szczegoly": "6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź; poprawianie błędu: 640 zadań, błędna końcówka 96 (15%), reszta błąd zapisu; Enter → Następne; Wstecz z podglądem; płeć na kliknięcie"
+  "szczegoly": "6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź; poprawianie błędu: 1710 zadań, błędna końcówka 287 (17%), reszta błąd zapisu; Enter → Następne; Wstecz z podglądem; płeć na kliknięcie"
  },
  {
   "id": "T09",
   "test": "Zapisywanie postępu i powtórka błędów",
   "wynik": "PASS",
-  "szczegoly": "błąd grand zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
+  "szczegoly": "błąd extra_boulanger zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
  },
  {
   "id": "T10",
@@ -88,5 +88,11 @@
   "test": "Dostępność podstawowa: klawiatura, etykiety, kontrast",
   "wynik": "PASS",
   "szczegoly": "pola mają etykiety, przyciski nazwy, Enter zatwierdza, nawigacja klawiaturą działa, kontrast AA dla widocznego tekstu; styl fokusu: solid 3px"
+ },
+ {
+  "id": "T18",
+  "test": "Moduł angielski: przełącznik języka, typy, odpowiedzi, warianty, odrębny postęp, brak mieszania",
+  "wynik": "PASS",
+  "szczegoly": "EN: 8 typów, 214 nazwisk ocenianych; apostrof prosty i typograficzny, warianty Smisie/Szekspira/Waszyngtonie, kobiety bez odmiany; postęp EN=1, FR=0; słownik/wykaz/reguły bez mieszania"
  }
 ]

@@ -1,6 +1,6 @@
 # ONOMA LOGOS
 
-Aplikacja do nauki odmiany nazwisk w języku polskim dla uczniów szkół podstawowych, licealistów i dorosłych. Wersja **0.2.1** obejmuje wyłącznie nazwiska francuskie.
+Aplikacja do nauki odmiany nazwisk w języku polskim dla uczniów szkół podstawowych, licealistów i dorosłych. Wersja **0.3.0** obejmuje nazwiska francuskie i anglojęzyczne (przełącznik „Język nazwisk”).
 
 **Aplikacja:** https://kaalogos.github.io/onoma-logos/
 
@@ -11,10 +11,11 @@ Jeden plik `index.html`, bez frameworków, serwera i zależności. Postęp uczni
 | Ścieżka | Zawartość |
 | --- | --- |
 | `index.html` | aplikacja (bloki `const people`, `meta`, `pending` są generowane — nie edytować ręcznie) |
-| `data/ONOMA_LOGOS_nazwiska.csv` | **kanoniczny bank nazw** (212 rekordów, statusy weryfikacji) |
+| `data/ONOMA_LOGOS_nazwiska.csv` | **kanoniczny bank nazw** (460 rekordów: 212 francuskich, 248 anglojęzycznych; kolumna `jezyk`) |
 | `docs/` | źródła, metodyka, audyt normatywny, stan projektu |
 | `tools/build_data.py` | CSV → `index.html`; `--check` kontroluje zgodność |
 | `tools/migracja_v021.py` | jednorazowa migracja 0.2 → 0.2.1 z zapisem decyzji audytu |
+| `tools/migracja_en.py` | bank anglojęzyczny: reguły form, potwierdzenia źródłowe, indeks (przebudowuje wiersze `jezyk=en`) |
 | `tests/` | testy danych i E2E (Playwright + Chromium) |
 | `archiwum/v0.2/` | pliki wejściowe 0.2 z manifestem SHA-256; tag git `v0.2` |
 | `PROJECT.md` | karta projektu (Logos Standards) |

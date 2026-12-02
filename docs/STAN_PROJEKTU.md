@@ -1,6 +1,6 @@
 # ONOMA LOGOS — stan projektu
 
-**Data:** 27.11.2026 · **Wersja:** 0.2.5 (ścieżki SP/LO/dorosły różnią się rodzajem zadań i podpowiedziami; 0.2.4: przyjmowanie form bez de, bez francuskich znaków i wariantu Moliera; 0.2.3: Wstecz, Enter → Następne, płeć na kliknięcie, nowe błędne formy w poprawianiu, prostsze rozpoznawanie typu; wcześniej 0.2.2: szata w barwach Francji, poprawka komunikatu przy wpisaniu imienia i nazwiska — `CHANGELOG.md`) · **Status odbioru:** DONE_PARTIAL (wdrożone i przetestowane; 1 zewnętrzny odsyłacz chwilowo niedostępny, warianty odmiany nieobsługiwane — patrz niżej)
+**Data:** 01.12.2026 · **Wersja:** 0.3.0 lokalnie — moduł angielski, nieopublikowany (`docs/AUDYT_NORMATYWNY_EN.md`); produkcja: 0.2.5 (ścieżki SP/LO/dorosły różnią się rodzajem zadań i podpowiedziami; 0.2.4: przyjmowanie form bez de, bez francuskich znaków i wariantu Moliera; 0.2.3: Wstecz, Enter → Następne, płeć na kliknięcie, nowe błędne formy w poprawianiu, prostsze rozpoznawanie typu; wcześniej 0.2.2: szata w barwach Francji, poprawka komunikatu przy wpisaniu imienia i nazwiska — `CHANGELOG.md`) · **Status odbioru:** DONE_PARTIAL (wdrożone i przetestowane; 1 zewnętrzny odsyłacz chwilowo niedostępny, warianty odmiany nieobsługiwane — patrz niżej)
 
 - Aplikacja: https://kaalogos.github.io/onoma-logos/ (HTTP 200, kod produkcji identyczny z `index.html` w `main`, SHA-256 sprawdzony 26.11.2026)
 - Repozytorium: https://github.com/KAALogos/onoma-logos (tag `v0.2` = wejście)
@@ -20,6 +20,20 @@
 | zestawy | 8 lekturowych + 9 tematycznych (+ „Wszystkie”) |
 
 Wejście 0.2: 131 treningowych + 81 uzupełniających = 212, 655 form, 13 typów, 25 źródeł — zmierzone (`tools/build_data.py --audit-v02`), zgodne z deklaracją.
+
+## Moduł angielski (0.3.0, lokalnie)
+
+| | Liczba |
+| --- | ---: |
+| rekordy anglojęzyczne | 248 |
+| oceniane automatycznie | 214 (1070 form) |
+| — potwierdzone źródłem | 52 |
+| — zgodne z regułą | 162 |
+| poza oceną: niepewne / indeks | 24 / 10 |
+| typy fleksyjne / zestawy | 8 / 15 (+ „Wszystkie angielskie”) |
+| nowe źródła | 12 (NCKS, WOL, 10 tekstowych) |
+
+Testy 01.12.2026 (lokalnie, Chrome 159): dane 13/13, E2E 16/16 (w tym T18 — moduł angielski, T04 — zestawy obu języków). CI i produkcja: nieuruchamiane (zmiany niewypchnięte). Otwarte: barwy Francji w nagłówku także w trybie angielskim; wymowa nazwisk angielskich niewypełniona; sporne typy (-ey = i, -ie, -ke, -th) — § 6 audytu.
 
 ## Zweryfikowane reguły
 
@@ -97,7 +111,7 @@ Dostępność — zakres sprawdzony: etykiety pól, nazwy przycisków, `lang=pl`
 7. Rozwój adaptacyjności.
 8. Panel nauczyciela.
 9. Integracja z LingLogos.
-10. Kolejne języki.
+10. Kolejne języki (angielski — od 0.3.0).
 
 ## Źródła
 

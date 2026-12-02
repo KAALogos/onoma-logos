@@ -25,7 +25,7 @@ HTML_PATH = os.path.join(ROOT, 'index.html')
 CASES = ['D', 'C', 'B', 'N', 'Ms']
 COLUMNS = ['ID', 'osoba lub postać', 'nazwisko / nazwa', 'rodzaj', 'zestawy', 'typ fleksyjny',
            'D', 'C', 'B', 'N', 'Ms', 'źródło występowania', 'źródło fleksji', 'status',
-           'wymowa', 'oceniane', 'status_weryfikacji', 'podstawa_weryfikacji', 'korekta', 'warianty']
+           'wymowa', 'oceniane', 'status_weryfikacji', 'podstawa_weryfikacji', 'korekta', 'warianty', 'jezyk']
 STATUSES = {'potwierdzony_zrodlem', 'zgodny_z_regula', 'niepewny', 'indeks'}
 GENERATED = ('people', 'meta', 'pending')
 
@@ -55,6 +55,14 @@ def split_codes(value):
     return [c.strip() for c in value.split(',') if c.strip()]
 
 
+LANGS = ('fr', 'en')
+
+
+def lang_of(key):
+    """Język typu fleksyjnego lub zestawu: klucze angielskie mają przedrostek en_."""
+    return 'en' if key.startswith('en_') else 'fr'
+
+
 def split_variants(value):
     """Warianty poprawne: pięć form (D, C, B, N, Ms) rozdzielonych ' | ' albo pusto."""
     forms = [f.strip() for f in value.split('|')] if value.strip() else []
@@ -64,22 +72,26 @@ def split_variants(value):
 def generate(rows, consts):
     """Zwraca (people, meta, pending) w formacie aplikacji."""
     rules, groups = consts['rules'], consts['groups']
-    title_to_type = {r['title']: k for k, r in rules.items()}
-    label_to_group = {v: k for k, v in groups.items()}
     people, meta, pending = [], {}, []
     for r in rows:
+        lang = r['jezyk']
+        title_to_type = {x['title']: k for k, x in rules.items() if lang_of(k) == lang}
+        label_to_group = {v: k for k, v in groups.items() if lang_of(k) == lang}
         group_codes = [label_to_group[g.strip()] for g in r['zestawy'].split('|') if g.strip()]
         if r['oceniane'] == 'tak':
-            people.append([r['ID'], 'fr', r['osoba lub postać'], r['nazwisko / nazwa'],
+            people.append([r['ID'], lang, r['osoba lub postać'], r['nazwisko / nazwa'],
                            title_to_type[r['typ fleksyjny']], [r[c] for c in CASES],
                            r['rodzaj'], group_codes[0], r['wymowa'], split_variants(r['warianty'])])
             meta[r['ID']] = {'groups': group_codes, 'occ': split_codes(r['źródło występowania']),
                              'norm': split_codes(r['źródło fleksji']), 'status': r['status']}
         else:
             kind = r['rodzaj'] if r['rodzaj'] not in ('m', 'f') else 'nazwisko'
-            pending.append({'name': r['osoba lub postać'], 's': r['nazwisko / nazwa'],
-                            'group': group_codes[0], 'occ': split_codes(r['źródło występowania']),
-                            'reason': r['status'], 'kind': kind})
+            item = {'name': r['osoba lub postać'], 's': r['nazwisko / nazwa'],
+                    'group': group_codes[0], 'occ': split_codes(r['źródło występowania']),
+                    'reason': r['status'], 'kind': kind}
+            if lang != 'fr':
+                item['lang'] = lang
+            pending.append(item)
     return people, meta, pending
 
 
@@ -100,11 +112,13 @@ def validate(header, rows, consts):
     dups = sorted({i for i in ids if ids.count(i) > 1})
     if dups:
         errors.append('Powielone ID: %s' % ', '.join(dups))
-    titles = {r['title'] for r in consts['rules'].values()}
-    labels = set(consts['groups'].values())
+    titles = {(lang_of(k), r['title']) for k, r in consts['rules'].items()}
+    labels = {(lang_of(k), v) for k, v in consts['groups'].items()}
     sources = set(consts['sources'])
     for r in rows:
         rid = r['ID']
+        if r['jezyk'] not in LANGS:
+            errors.append('%s: jezyk=%r' % (rid, r['jezyk']))
         if r['oceniane'] not in ('tak', 'nie'):
             errors.append('%s: oceniane=%r' % (rid, r['oceniane']))
         if r['status_weryfikacji'] not in STATUSES:
@@ -112,7 +126,7 @@ def validate(header, rows, consts):
         if r['oceniane'] == 'tak':
             if r['status_weryfikacji'] not in ('potwierdzony_zrodlem', 'zgodny_z_regula'):
                 errors.append('%s: rekord oceniany ze statusem %s' % (rid, r['status_weryfikacji']))
-            if r['typ fleksyjny'] not in titles:
+            if (r['jezyk'], r['typ fleksyjny']) not in titles:
                 errors.append('%s: nieznany typ %r' % (rid, r['typ fleksyjny']))
             if any(not r[c].strip() for c in CASES):
                 errors.append('%s: brak formy przypadka' % rid)
@@ -125,13 +139,28 @@ def validate(header, rows, consts):
         if r['korekta'].strip() and not split_codes(r['podstawa_weryfikacji']):
             errors.append('%s: korekta bez podstawy' % rid)
         for g in r['zestawy'].split('|'):
-            if g.strip() and g.strip() not in labels:
+            if g.strip() and (r['jezyk'], g.strip()) not in labels:
                 errors.append('%s: nieznany zestaw %r' % (rid, g.strip()))
         for col in ('źródło występowania', 'źródło fleksji', 'podstawa_weryfikacji'):
             for code in split_codes(r[col]):
                 if code not in sources:
                     errors.append('%s: nieznany kod źródła %r w kolumnie %s' % (rid, code, col))
     return errors
+
+
+def add_language_column():
+    """Jednorazowo: kolumna jezyk na końcu, istniejące wiersze = fr (bez zmiany pozostałych bajtów)."""
+    text = open(CSV_PATH, 'rb').read().decode('utf-8')
+    lines = text.split('\n')
+    if lines[0].rstrip('\r').endswith(';jezyk'):
+        print('Kolumna jezyk już istnieje.')
+        return 0
+    assert lines[-1] == ''
+    out = [lines[0] + ';jezyk'] + [l + ';fr' for l in lines[1:-1]] + ['']
+    with open(CSV_PATH, 'w', encoding='utf-8', newline='') as f:
+        f.write('\n'.join(out))
+    print('Dodano kolumnę jezyk (%d wierszy fr).' % (len(out) - 2))
+    return 0
 
 
 def build(check=False):
@@ -177,6 +206,8 @@ def audit_v02():
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
+    if '--dodaj-jezyk' in sys.argv:
+        sys.exit(add_language_column())
     if '--audit-v02' in sys.argv:
         sys.exit(audit_v02())
     sys.exit(build(check='--check' in sys.argv))

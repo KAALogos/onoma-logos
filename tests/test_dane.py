@@ -58,17 +58,61 @@ def _():
     return '%d unikalnych ID' % len(ids)
 
 
-@test('Liczby banku 0.2.1')
+@test('Liczby banku francuskiego (stan 0.2.1–0.2.5)')
 def _():
-    assert len(rows) == 212, len(rows)
-    assert len(people) == 128, len(people)
-    assert len(pending) == 84, len(pending)
-    assert sum(len(p[5]) for p in people) == 640
+    fr = [r for r in rows if r['jezyk'] == 'fr']
+    fp = [p for p in people if p[1] == 'fr']
+    assert len(fr) == 212, len(fr)
+    assert len(fp) == 128, len(fp)
+    assert len([p for p in pending if p.get('lang', 'fr') == 'fr']) == 84
+    assert sum(len(p[5]) for p in fp) == 640
     st = {}
-    for r in rows:
+    for r in fr:
         st[r['status_weryfikacji']] = st.get(r['status_weryfikacji'], 0) + 1
     assert st == {'potwierdzony_zrodlem': 46, 'zgodny_z_regula': 82, 'niepewny': 3, 'indeks': 81}, st
     return str(st)
+
+
+@test('Regresja FR: dane francuskie identyczne z wersją 0.2.5 (SHA-256)')
+def _():
+    import json
+    h = lambda o: hashlib.sha256(json.dumps(o, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    fr_people = [p for p in people if p[1] == 'fr']
+    fr_meta = {k: v for k, v in meta.items() if not k.startswith('en_')}
+    fr_pending = [p for p in pending if p.get('lang', 'fr') == 'fr']
+    fr_rules = {k: v for k, v in consts['rules'].items() if not k.startswith('en_')}
+    fr_groups = {k: v for k, v in consts['groups'].items() if not k.startswith('en_')}
+    base = {'people': ('9c593ba71b0a7394b050f639a29ada193f11731b9ddbdf0ae549fd418ce1e2e3', fr_people),
+            'meta': ('2f51ee0aef0b59c7fd2441c01bf66b9d866329ece6367f44c5940f7b33453e60', fr_meta),
+            'pending': ('2b8a45797e23dcce12ce00f36d52f0f91572f067ca289c15739bb8cf720c07af', fr_pending),
+            'rules': ('fb5aff5067c3e8b88c8078c8c578390ccb2f57026efa4cbddd4459a3f97013f2', fr_rules),
+            'groups': ('b07c37c5bdbed1346097e98c108cca507b176d868f1e1fed4bb0b3cb62675a01', fr_groups)}
+    for n, (sha, obj) in base.items():
+        assert h(obj) == sha, 'zmieniono dane francuskie: ' + n
+    return 'people, meta, pending, rules, groups — bez zmian'
+
+
+@test('Bank angielski: liczby, statusy, język, typy i zestawy')
+def _():
+    en = [r for r in rows if r['jezyk'] == 'en']
+    ep = [p for p in people if p[1] == 'en']
+    epend = [p for p in pending if p.get('lang') == 'en']
+    assert len(en) == len(ep) + len(epend), (len(en), len(ep), len(epend))
+    assert len(ep) >= 150, len(ep)
+    assert all(p[0].startswith('en_') and p[4].startswith('en_') for p in ep), 'ID lub typ bez przedrostka en_'
+    assert all(all(g.startswith('en_') for g in meta[p[0]]['groups']) for p in ep), 'nazwisko angielskie w zestawie francuskim'
+    assert all(not p[0].startswith('en_') and not p[4].startswith('en_') for p in people if p[1] == 'fr')
+    assert all(p['group'].startswith('en_') for p in epend)
+    st = {}
+    for r in en:
+        st[r['status_weryfikacji']] = st.get(r['status_weryfikacji'], 0) + 1
+    assert set(st) <= {'potwierdzony_zrodlem', 'zgodny_z_regula', 'niepewny', 'indeks'}, st
+    types = {}
+    for p in ep:
+        types[p[4]] = types.get(p[4], 0) + 1
+    assert set(types) == {k for k in consts['rules'] if k.startswith('en_')}, types
+    return '%d rekordów: %d ocenianych (%d form), %d poza oceną; %s' % (
+        len(en), len(ep), sum(len(p[5]) for p in ep), len(epend), st)
 
 
 @test('Rekordy niepewne nie są oceniane automatycznie, ale są w indeksie')
@@ -89,7 +133,14 @@ def _():
         s, t, f = strip(p[3]), p[4], [strip(x) for x in p[5]]
         cons = lambda: [s + 'a', s + 'owi', s + 'a', (s[:-1] + 'kiem') if s.endswith('c') else s + 'em', None]
         sil = lambda: [s + A + 'a', s + A + 'owi', s + A + 'a', s + A + 'em', None]
-        exp = {'con': cons, 'mutecon': cons, 'ay': cons, 'silent': sil, 'silent_es': sil,
+        kg = s[-1:].lower() in ('k', 'g')
+        econ = lambda: [s + 'a', s + 'owi', s + 'a', s + ('iem' if kg else 'em'), None]
+        exp = {'en_con': econ, 'en_ay': lambda: [s + 'a', s + 'owi', s + 'a', s + 'em', s + 'u'],
+               'en_silent': sil, 'en_y': lambda: [s + A + 'ego', s + A + 'emu', s + A + 'ego', s + 'm', s + 'm'],
+               'en_ie': lambda: [s + 'go', s + 'mu', s + 'go', s + 'm', s + 'm'],
+               'en_fixed': lambda: [s] * 5, 'en_female': lambda: [s] * 5,
+               'en_a': lambda: [s[:-1] + 'y', s[:-1] + 'ie', s[:-1] + 'ę', s[:-1] + 'ą', s[:-1] + 'ie'],
+               'con': cons, 'mutecon': cons, 'ay': cons, 'silent': sil, 'silent_es': sil,
                'y': lambda: [s + A + 'ego', s + A + 'emu', s + A + 'ego', s + 'm', s + 'm'],
                'ie': lambda: [s + 'go', s + 'mu', s + 'go', s + 'm', s + 'm'],
                'vowel': lambda: [s + 'go', s + 'mu', s + 'go', s + 'm', s + 'm'],
@@ -100,7 +151,7 @@ def _():
         for i, e in enumerate(exp):
             if e is not None and f[i] != e:
                 bad.append('%s %s: %s ≠ %s' % (p[0], ['D', 'C', 'B', 'N', 'Ms'][i], f[i], e))
-        if t == 'silent' and A in f[4] and not f[4].endswith(A + 'u'):
+        if t in ('silent', 'en_silent') and A in f[4] and not f[4].endswith(A + 'u'):
             bad.append('%s Ms: apostrof przy zmianie tematu' % p[0])
     assert not bad, '; '.join(bad)
 
