@@ -1,5 +1,10 @@
 # Zmiany
 
+## 0.4.1 — 04.12.2026
+
+- **Przełącznik języka w nagłówku** („Francuskie | Angielskie”; na telefonie na całą szerokość); zastępuje listę w panelu bocznym.
+- **Wyraźnie odrębny wygląd trybu angielskiego** (polecenie Adama): granatowy nagłówek z białym tytułem i pasem czerwień–biel–granat, tło w kolorze kości słoniowej, kanciaste panele z granatową belką, karty działów z czerwonym brzegiem, aktywny przycisk w pełnym granacie. Tryb francuski bez zmian.
+
 ## 0.4.0 — 04.12.2026
 
 Nawigacja i zaliczenia (decyzja Adama z 4.12.2026 po porównaniu z podglądem UX Codexa z 28.11). Dane bez zmian.

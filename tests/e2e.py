@@ -62,6 +62,11 @@ def fresh(page, url, view='train'):
         page.wait_for_selector('#main .panel')
 
 
+def set_lang(page, jl):
+    page.click('.langswitch button[data-jl=%s]' % jl)
+    page.wait_for_selector('#main .panel')
+
+
 def set_mode(page, mode):
     page.select_option('#mode', mode)
     page.wait_for_selector('#main .panel')
@@ -177,7 +182,7 @@ def run_all(base, check_links):
             fresh(page, base)
             out = []
             for jl in ('fr', 'en'):
-              page.select_option('#jezyk', jl)
+              set_lang(page, jl)
               page.wait_for_selector('#main .panel')
               groups = page.evaluate("jl => Object.keys(groups).filter(k => ofLang(k) === jl)", jl)
               opts = page.evaluate("() => [...document.querySelectorAll('#lang option')].map(o => o.value)")
@@ -193,7 +198,7 @@ def run_all(base, check_links):
                 else:
                     assert q == min(10, expected), (g, q, expected)
                 out.append('%s=%d' % (g, expected))
-            page.select_option('#jezyk', 'fr')
+            set_lang(page, 'fr')
             return 'nazwiska w treningu wg zestawu (FR i EN): ' + ', '.join(out)
         t04()
 
@@ -498,7 +503,7 @@ def run_all(base, check_links):
         def t18():
             fresh(page, base)
             fr_types = page.locator('#types button').count()
-            page.select_option('#jezyk', 'en')
+            set_lang(page, 'en')
             page.wait_for_selector('#main .panel')
             assert 'ANGIELSKI' in page.inner_text('#kicker').upper()
             assert 'angielskie' in page.title()
@@ -536,7 +541,7 @@ def run_all(base, check_links):
             stored = page.evaluate("() => Object.keys(JSON.parse(localStorage.getItem('onoma-logos-fr-v2')).records)")
             assert stored and all(k.startswith('en_') for k in stored), stored
             en_stat = page.inner_text('#sideStats .stat')
-            page.select_option('#jezyk', 'fr')
+            set_lang(page, 'fr')
             page.wait_for_selector('#main .panel')
             fr_stat = page.inner_text('#sideStats .stat')
             assert en_stat == '1' and fr_stat == '0', (en_stat, fr_stat)
@@ -544,7 +549,7 @@ def run_all(base, check_links):
             th = page.evaluate("() => [getComputedStyle(document.documentElement).getPropertyValue('--bleu').trim(), getComputedStyle(document.querySelector('h1')).fontFamily]")
             assert th[0].lower() == '#000091' and 'Spectral' in th[1], th
             # słownik, wykaz i reguły w wybranym języku
-            page.select_option('#jezyk', 'en')
+            set_lang(page, 'en')
             page.click('nav button[data-view=dictionary]')
             page.fill('#searchName', 'potter')
             vis = page.locator('details.entry:visible summary').all_inner_texts()
@@ -558,7 +563,7 @@ def run_all(base, check_links):
             page.reload()
             page.wait_for_selector('#main .panel')
             assert page.evaluate("() => JL()") == 'en', 'wybór języka nie przetrwał przeładowania'
-            page.select_option('#jezyk', 'fr')
+            set_lang(page, 'fr')
             n_en = page.evaluate("() => people.filter(p => p[1]==='en').length")
             return 'EN: 8 typów, %d nazwisk ocenianych; apostrof prosty i typograficzny, warianty Smisie/Szekspira/Waszyngtonie, kobiety bez odmiany; postęp EN=1, FR=0; słownik/wykaz/reguły bez mieszania' % n_en
         t18()
