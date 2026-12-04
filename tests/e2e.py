@@ -185,8 +185,7 @@ def run_all(base, check_links):
             for level in ['sp', 'lo', 'adult']:
                 page.select_option('#level', level)
                 page.wait_for_selector('#main .panel')
-                info = page.evaluate("() => ({n: queue.length, kinds: [...new Set(queue.map(q => q.kind))].sort(), label: document.querySelector('#main .panel p.muted').textContent, info: document.getElementById('levelInfo').textContent})")
-                assert info['info'], level
+                info = page.evaluate("() => ({n: queue.length, kinds: [...new Set(queue.map(q => q.kind))].sort(), label: document.querySelector('#main .panel p.muted').textContent})")
                 lv[level] = info
             assert lv['sp']['n'] == 5 and set(lv['sp']['kinds']) <= {'write', 'choice'} and ('?' in lv['sp']['label']), lv['sp']
             assert lv['lo']['n'] == 10 and len(lv['lo']['kinds']) == 5 and 'Przypadek:' in lv['lo']['label'], lv['lo']
@@ -260,7 +259,7 @@ def run_all(base, check_links):
             for i in range(n):
                 info = page.evaluate(JS_SOLVE)
                 answer(page, info['sol'] if i % 2 == 0 else 'Zzz')
-                assert 'Odpowiedź zapisana' in page.inner_text('#feedback')
+                assert page.evaluate("() => done") and page.inner_text('#feedback').strip() == ''
                 page.locator('.end button.primary').click()
             summary = page.inner_text('#main')
             assert 'Seria zakończona' in summary and '%d / %d' % ((n + 1) // 2, n) in summary, summary[:200]
@@ -461,7 +460,7 @@ def run_all(base, check_links):
             go(page, 'dictionary')
             assert page.locator('details.entry').count() == 0
             go(page, 'catalogue')
-            assert '0 rekordów treningowych' in page.inner_text('#main')
+            assert page.locator('#main h3:has-text("Nazwiska w treningu") + .rule').count() == 0 and 'Indeks nazw poza treningiem' in page.inner_text('#main')
             go(page, 'progress')
             assert not real_errors(), real_errors()
             return '„Pieśń o Rolandzie” (tylko indeks): komunikat, pusty słownik, wykaz 0 treningowych, bez błędów'
@@ -526,7 +525,7 @@ def run_all(base, check_links):
             fr_types = page.locator('#types button').count()
             set_lang(page, 'en')
             page.wait_for_selector('#main .panel')
-            assert 'ANGIELSKI' in page.inner_text('#kicker').upper()
+            assert page.evaluate("() => document.documentElement.dataset.lang") == 'en'
             assert 'angielskie' in page.title()
             th = page.evaluate("() => [document.documentElement.dataset.lang, getComputedStyle(document.documentElement).getPropertyValue('--bleu').trim(), getComputedStyle(document.querySelector('h1')).fontFamily]")
             assert th[0] == 'en' and th[1].lower() == '#012169' and 'Libre Baskerville' in th[2], th
@@ -603,7 +602,7 @@ def run_all(base, check_links):
             for _ in range(5):
                 sol = page.evaluate("() => solution(queue[idx])")
                 page.fill('#ans', sol); page.press('#ans', 'Enter')
-                assert 'zapisana' in page.inner_text('#feedback')
+                assert page.evaluate("() => done") and page.inner_text('#feedback').strip() == ''
                 page.keyboard.press('Enter')
             txt = page.inner_text('#main')
             assert 'Dział zaliczony' in txt and '5 / 5' in txt, txt[:300]

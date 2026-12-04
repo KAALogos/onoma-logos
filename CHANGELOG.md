@@ -1,5 +1,9 @@
 # Zmiany
 
+## 0.5.1 — 04.12.2026
+
+- Usunięte teksty opisujące aplikację zamiast treści (polecenie Adama): hasło pod tytułem, linia „Logos · Pracownia języka”, opisy ścieżek, dopiski o serii, zapisie wyników i informacji zwrotnej, wstęp i bloki „Zakres i źródła”, „Metodyka”, „Rieux” w regułach, instrukcja na mapie, komentarz w wykazie. Źródła pozostają w wykazie i przy regułach.
+
 ## 0.5.0 — 04.12.2026
 
 Uproszczenie interfejsu (polecenie Adama z 4.12.2026). Ćwiczenia, informacja zwrotna, ścieżki, testy działów i dane bez zmian.
