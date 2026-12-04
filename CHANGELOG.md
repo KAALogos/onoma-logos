@@ -1,5 +1,15 @@
 # Zmiany
 
+## 0.4.0 — 04.12.2026
+
+Nawigacja i zaliczenia (decyzja Adama z 4.12.2026 po porównaniu z podglądem UX Codexa z 28.11). Dane bez zmian.
+
+- **Mapa kompetencji jako ekran startowy** (pierwszy przycisk menu; zastępuje „Mój postęp”): dla każdego typu status (do opanowania / w trakcie / zaliczono), wynik ćwiczeń, liczba nazw, przyciski „Ćwicz” i „Test działu”; licznik „Zaliczone działy: X z N” osobno dla języka.
+- **Test działu:** 5 zadań danego typu, każde w innym przypadku (D, C, B, N, Ms), bez informacji zwrotnej w trakcie; zaliczenie od 4 poprawnych. Po niezaliczeniu lista błędów i „Ćwicz ten typ” / „Spróbuj ponownie”. Zapis `passed` w przeglądarce (najlepszy wynik, zaliczenie). Ścieżka SP: test z wyborem formy.
+- **Odsyłacze między językami** przy typach o odpowiedniku (spółgłoska, nieme -e, -y, -ie, -ay/-ey, -a, nieodmienne, nazwiska kobiet) — na mapie i w „Poznaj reguły”.
+- **Telefon:** „Ustawienia ćwiczeń” w rozwijanym panelu (zwinięte poniżej 761 px, z podsumowaniem: ścieżka · język · zestaw); „Język nazwisk” zawsze widoczny; zadanie wyświetla się przed panelem postępu.
+- Testy: E2E T19 (mapa, test działu 5/5 i 3/5, zapis, odsyłacze, układ telefonu); dotychczasowe testy zaczynają od treningu.
+
 ## 0.3.1 — 02.12.2026
 
 - **Szata trybu angielskiego w barwach Zjednoczonego Królestwa** (polecenie Adama): granat #012169 i czerwień #C8102E flagi brytyjskiej; pod nagłówkiem pas granat–biel–czerwień–biel–granat (motyw krzyża św. Jerzego); nagłówki i zdania ćwiczeń w kroju Libre Baskerville (wolna wersja angielskiego kroju J. Baskerville’a, OFL; pliki w `fonts/`). Tryb francuski bez zmian (Bleu France, Rouge Marianne, Spectral). Motyw przełącza atrybut `data-lang` na elemencie `html`.

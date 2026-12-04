@@ -3,7 +3,7 @@
   "id": "ENV",
   "test": "Przeglądarka",
   "wynik": "PASS",
-  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:62007/"
+  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:53089/"
  },
  {
   "id": "T01",
@@ -33,7 +33,7 @@
   "id": "T05/T06",
   "test": "Mechaniki zadań: odpowiedź poprawna i błędna (5 rodzajów + diagnoza)",
   "wynik": "PASS",
-  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugo / Hugoego / Hugo’a / Hugoa); diagnoza 10 zadań, wynik 5/10 zgodny"
+  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugoa / Hugo’a / Hugo / Hugoego); diagnoza 10 zadań, wynik 5/10 zgodny"
  },
  {
   "id": "T07",
@@ -51,7 +51,7 @@
   "id": "T09",
   "test": "Zapisywanie postępu i powtórka błędów",
   "wynik": "PASS",
-  "szczegoly": "błąd beauseant zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
+  "szczegoly": "błąd michonneau zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
  },
  {
   "id": "T10",
@@ -94,5 +94,11 @@
   "test": "Moduł angielski: przełącznik języka, typy, odpowiedzi, warianty, odrębny postęp, brak mieszania",
   "wynik": "PASS",
   "szczegoly": "EN: 8 typów, 214 nazwisk ocenianych; apostrof prosty i typograficzny, warianty Smisie/Szekspira/Waszyngtonie, kobiety bez odmiany; postęp EN=1, FR=0; słownik/wykaz/reguły bez mieszania"
+ },
+ {
+  "id": "T19",
+  "test": "Mapa kompetencji jako start, test działu (próg 4/5), odsyłacze FR↔EN, ustawienia zwijane na telefonie",
+  "wynik": "PASS",
+  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie na 664 px"
  }
 ]

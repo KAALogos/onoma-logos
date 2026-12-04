@@ -52,11 +52,14 @@ def serve():
 JS_SOLVE = "() => { const q = queue[idx]; return {sol: solution(q), correct: q.correct, kind: q.kind, type: q.p[4], s: q.p[3], forms: q.p[5], j: q.j, id: q.p[0]}; }"
 
 
-def fresh(page, url):
+def fresh(page, url, view='train'):
     page.goto(url)
     page.evaluate("() => localStorage.clear()")
     page.reload()
     page.wait_for_selector('#main .panel')
+    if view:
+        page.evaluate("v => start(v)", view)
+        page.wait_for_selector('#main .panel')
 
 
 def set_mode(page, mode):
@@ -559,6 +562,55 @@ def run_all(base, check_links):
             n_en = page.evaluate("() => people.filter(p => p[1]==='en').length")
             return 'EN: 8 typów, %d nazwisk ocenianych; apostrof prosty i typograficzny, warianty Smisie/Szekspira/Waszyngtonie, kobiety bez odmiany; postęp EN=1, FR=0; słownik/wykaz/reguły bez mieszania' % n_en
         t18()
+
+        @check('T19', 'Mapa kompetencji jako start, test działu (próg 4/5), odsyłacze FR↔EN, ustawienia zwijane na telefonie')
+        def t19():
+            fresh(page, base, view=None)
+            assert page.evaluate("() => view") == 'progress', 'ekran startowy to nie mapa'
+            assert 'Co już umiesz?' in page.inner_text('#main')
+            cards = page.locator('#main .unitcard').count()
+            assert cards == 13, cards
+            # test działu: 5 zadań, po jednym w każdym przypadku; 5 poprawnych → zaliczony
+            page.locator('#rule-silent button', has_text='Test działu').click()
+            info = page.evaluate("() => ({n: queue.length, cases: queue.map(q => q.j), types: [...new Set(queue.map(q => q.p[4]))]})")
+            assert info['n'] == 5 and sorted(info['cases']) == [0, 1, 2, 3, 4] and info['types'] == ['silent'], info
+            for _ in range(5):
+                sol = page.evaluate("() => solution(queue[idx])")
+                page.fill('#ans', sol); page.press('#ans', 'Enter')
+                assert 'zapisana' in page.inner_text('#feedback')
+                page.keyboard.press('Enter')
+            txt = page.inner_text('#main')
+            assert 'Dział zaliczony' in txt and '5 / 5' in txt, txt[:300]
+            # niezaliczenie: 3 poprawne
+            page.evaluate("() => unitTest('con')")
+            for i in range(5):
+                sol = page.evaluate("() => solution(queue[idx])")
+                page.fill('#ans', sol if i < 3 else 'Zzz'); page.press('#ans', 'Enter'); page.keyboard.press('Enter')
+            txt = page.inner_text('#main')
+            assert 'Jeszcze nie tym razem' in txt and '3 / 5' in txt and 'Ćwicz ten typ' in txt, txt[:300]
+            stored = page.evaluate("() => JSON.parse(localStorage.getItem('onoma-logos-fr-v2')).passed")
+            assert stored['silent'] == {'ok': True, 'best': 5} and stored['con'] == {'ok': False, 'best': 3}, stored
+            page.reload(); page.wait_for_selector('#main .unitcard')
+            assert 'Zaliczone działy: 1 z 13' in page.inner_text('#main')
+            assert '✓ Zaliczono' in page.inner_text('#rule-silent')
+            # odsyłacz do reguły angielskiej i osobne zaliczenia
+            page.locator('#rule-silent button.twin').click()
+            assert page.evaluate("() => JL()") == 'en'
+            assert page.locator('#main .unitcard').count() == 8
+            assert 'Zaliczone działy: 0 z 8' in page.inner_text('#main')
+            back = page.locator('#rule-en_silent button.twin')
+            assert 'francuskich' in back.inner_text()
+            # telefon: ustawienia zwinięte, zadanie nad panelem postępu
+            page.set_viewport_size({'width': 375, 'height': 812})
+            page.evaluate("() => localStorage.clear()"); page.reload(); page.wait_for_selector('#main .panel')
+            assert page.evaluate("() => $('settings').open") is False
+            page.evaluate("() => start('train')")
+            pos = page.evaluate("() => ({main: document.querySelector('#main').getBoundingClientRect().top + scrollY, side: document.querySelector('.side-progress').getBoundingClientRect().top + scrollY, h: innerHeight})")
+            assert pos['main'] < pos['side'] and pos['main'] < pos['h'], pos
+            assert 'Liceum' in page.inner_text('#setSum')
+            page.set_viewport_size({'width': 1280, 'height': 900})
+            return 'start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie na %d px' % pos['main']
+        t19()
 
         browser.close()
 
