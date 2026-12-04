@@ -1,5 +1,9 @@
 # Zmiany
 
+## 0.3.1 — 02.12.2026
+
+- **Szata trybu angielskiego w barwach Zjednoczonego Królestwa** (polecenie Adama): granat #012169 i czerwień #C8102E flagi brytyjskiej; pod nagłówkiem pas granat–biel–czerwień–biel–granat (motyw krzyża św. Jerzego); nagłówki i zdania ćwiczeń w kroju Libre Baskerville (wolna wersja angielskiego kroju J. Baskerville’a, OFL; pliki w `fonts/`). Tryb francuski bez zmian (Bleu France, Rouge Marianne, Spectral). Motyw przełącza atrybut `data-lang` na elemencie `html`.
+
 ## 0.3.0 — 01.12.2026 (lokalnie, nieopublikowane)
 
 Moduł nazwisk anglojęzycznych (paczka Adama z 1.12.2026). Część francuska bez zmian — potwierdzone sumami SHA-256 danych (test „Regresja FR”).

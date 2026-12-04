@@ -499,6 +499,8 @@ def run_all(base, check_links):
             page.wait_for_selector('#main .panel')
             assert 'ANGIELSKI' in page.inner_text('#kicker').upper()
             assert 'angielskie' in page.title()
+            th = page.evaluate("() => [document.documentElement.dataset.lang, getComputedStyle(document.documentElement).getPropertyValue('--bleu').trim(), getComputedStyle(document.querySelector('h1')).fontFamily]")
+            assert th[0] == 'en' and th[1].lower() == '#012169' and 'Libre Baskerville' in th[2], th
             n_types = page.locator('#types button').count()
             assert n_types == 8 and fr_types == 13, (n_types, fr_types)
             assert page.evaluate("() => queue.length > 0 && queue.every(q => q.p[1] === 'en')")
@@ -536,6 +538,8 @@ def run_all(base, check_links):
             fr_stat = page.inner_text('#sideStats .stat')
             assert en_stat == '1' and fr_stat == '0', (en_stat, fr_stat)
             assert page.evaluate("() => queue.every(q => q.p[1] === 'fr')")
+            th = page.evaluate("() => [getComputedStyle(document.documentElement).getPropertyValue('--bleu').trim(), getComputedStyle(document.querySelector('h1')).fontFamily]")
+            assert th[0].lower() == '#000091' and 'Spectral' in th[1], th
             # słownik, wykaz i reguły w wybranym języku
             page.select_option('#jezyk', 'en')
             page.click('nav button[data-view=dictionary]')

@@ -13,7 +13,7 @@ Patrz `docs/STAN_PROJEKTU.md` (tylko sprawdzone dane, wyniki testów).
 ## Decyzje zamrożone (polecenie Adama, 26.11.2026)
 
 - nazwa ONOMA LOGOS; ikonografia i układ interfejsu;
-- szata graficzna 0.2.2 (polecenie Adama, 27.11.2026): białe tło, tekst czarny, nagłówki Bleu France `#000091`, akcenty Rouge Marianne `#E1000F`, krój Spectral w nagłówkach;
+- szata graficzna 0.2.2 (polecenie Adama, 27.11.2026): białe tło, tekst czarny, nagłówki Bleu France `#000091`, akcenty Rouge Marianne `#E1000F`, krój Spectral w nagłówkach; tryb angielski (0.3.1, polecenie Adama 2.12.2026): granat `#012169`, czerwień `#C8102E`, krój Libre Baskerville;
 - istniejące mechaniki dydaktyczne i sposób prezentowania informacji zwrotnej;
 - trzy ścieżki odbiorców; klikalne filtry typów; filtry przypadków i zestawów lekturowych;
 - zakres językowy: francuski; od 0.3.0 także nazwiska anglojęzyczne (paczka Adama z 1.12.2026: rozszerzenie bez regresji części francuskiej);
