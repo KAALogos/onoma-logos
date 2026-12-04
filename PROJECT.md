@@ -12,7 +12,7 @@ Patrz `docs/STAN_PROJEKTU.md` (tylko sprawdzone dane, wyniki testów).
 
 ## Decyzje zamrożone (polecenie Adama, 26.11.2026)
 
-- nazwa ONOMA LOGOS; ikonografia i układ interfejsu;
+- nazwa ONOMA LOGOS; ikonografia; układ interfejsu od 0.5.0 (polecenie Adama 4.12.2026): jedna kolumna, zakładki Mapa · Ćwicz · Reguły · Test, ustawienia w zwijanym pasku;
 - szata graficzna 0.2.2 (polecenie Adama, 27.11.2026): białe tło, tekst czarny, nagłówki Bleu France `#000091`, akcenty Rouge Marianne `#E1000F`, krój Spectral w nagłówkach; tryb angielski (0.3.1, polecenie Adama 2.12.2026): granat `#012169`, czerwień `#C8102E`, krój Libre Baskerville;
 - istniejące mechaniki dydaktyczne i sposób prezentowania informacji zwrotnej; od 0.4.0 (polecenie Adama 4.12.2026) dodatkowo mapa kompetencji jako ekran startowy i testy działów z progiem 4/5;
 - trzy ścieżki odbiorców; klikalne filtry typów; filtry przypadków i zestawów lekturowych;

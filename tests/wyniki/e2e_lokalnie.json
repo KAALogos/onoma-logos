@@ -3,7 +3,7 @@
   "id": "ENV",
   "test": "Przeglądarka",
   "wynik": "PASS",
-  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:49820/"
+  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:62895/"
  },
  {
   "id": "T01",
@@ -15,7 +15,7 @@
   "id": "T02",
   "test": "Wszystkie zakładki",
   "wynik": "PASS",
-  "szczegoly": "7/7: train, learn, test, review, dictionary, catalogue, progress"
+  "szczegoly": "7 widoków przez 4 zakładki (Mapa, Ćwicz, Reguły, Test) i podnawigację Reguł: train, learn, test, review, dictionary, catalogue, progress"
  },
  {
   "id": "T03",
@@ -33,7 +33,7 @@
   "id": "T05/T06",
   "test": "Mechaniki zadań: odpowiedź poprawna i błędna (5 rodzajów + diagnoza)",
   "wynik": "PASS",
-  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugoego / Hugo’a / Hugo / Hugoa); diagnoza 10 zadań, wynik 5/10 zgodny"
+  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugoa / Hugo’a / Hugo / Hugoego); diagnoza 10 zadań, wynik 5/10 zgodny"
  },
  {
   "id": "T07",
@@ -51,7 +51,7 @@
   "id": "T09",
   "test": "Zapisywanie postępu i powtórka błędów",
   "wynik": "PASS",
-  "szczegoly": "błąd sartre zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
+  "szczegoly": "błąd fleury zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
  },
  {
   "id": "T10",
@@ -99,6 +99,6 @@
   "id": "T19",
   "test": "Mapa kompetencji jako start, test działu (próg 4/5), odsyłacze FR↔EN, ustawienia zwijane na telefonie",
   "wynik": "PASS",
-  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie na 648 px"
+  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od 404 px, pole odpowiedzi kończy się na 730 px"
  }
 ]

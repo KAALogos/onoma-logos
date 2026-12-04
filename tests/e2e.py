@@ -57,9 +57,19 @@ def fresh(page, url, view='train'):
     page.evaluate("() => localStorage.clear()")
     page.reload()
     page.wait_for_selector('#main .panel')
+    open_settings(page)
     if view:
         page.evaluate("v => start(v)", view)
         page.wait_for_selector('#main .panel')
+
+
+def go(page, view):
+    page.evaluate("v => start(v)", view)
+    page.wait_for_selector('#main .panel')
+
+
+def open_settings(page):
+    page.evaluate("() => { $('settings').open = true; $('advanced').open = true; }")
 
 
 def set_lang(page, jl):
@@ -119,7 +129,7 @@ def run_all(base, check_links):
             page.wait_for_selector('#main .panel')
             assert page.title().startswith('ONOMA LOGOS'), page.title()
             for v in ['train', 'learn', 'test', 'review', 'dictionary', 'catalogue', 'progress']:
-                page.click('#nav button[data-view=%s]' % v)
+                go(page, v)
             time.sleep(0.3)
             assert not real_errors(), real_errors()
             assert not not_found, not_found
@@ -134,12 +144,20 @@ def run_all(base, check_links):
             for v, marker in [('train', 'Trening'), ('learn', 'Poznaj reguły'), ('test', 'Diagnoza'),
                               ('review', 'Brak zadań'), ('dictionary', 'Słownik nazwisk'),
                               ('catalogue', 'Wykaz nazw i źródeł'), ('progress', 'Co już umiesz?')]:
-                page.click('#nav button[data-view=%s]' % v)
+                go(page, v)
                 txt = page.inner_text('#main').lower()
                 assert marker.lower() in txt, '%s: brak „%s”' % (v, marker)
-                assert page.get_attribute('#nav button[data-view=%s]' % v, 'aria-current') == 'page'
+                tab = {'review': 'train', 'unit': 'progress', 'dictionary': 'learn', 'catalogue': 'learn'}.get(v, v)
+                assert page.get_attribute('#nav button[data-view=%s]' % tab, 'aria-current') == 'page', v
                 seen.append(v)
-            return '7/7: ' + ', '.join(seen)
+            tabs = page.locator('#nav button').all_inner_texts()
+            assert tabs == ['Mapa', 'Ćwicz', 'Reguły', 'Test'], tabs
+            go(page, 'learn')
+            page.locator('.subnav button', has_text='Słownik nazwisk').click()
+            assert page.evaluate("() => view") == 'dictionary'
+            page.locator('.subnav button', has_text='Wykaz i źródła').click()
+            assert page.evaluate("() => view") == 'catalogue'
+            return '7 widoków przez 4 zakładki (Mapa, Ćwicz, Reguły, Test) i podnawigację Reguł: ' + ', '.join(seen)
         t02()
 
         @check('T03', 'Filtrowanie typów nazwisk i przypadków')
@@ -237,7 +255,7 @@ def run_all(base, check_links):
             answer(page, 'Hugo')
             assert '✓' in page.inner_text('#feedback'), 'Hugo w trybie wyboru'
             fresh(page, base)
-            page.click('#nav button[data-view=test]')
+            go(page, 'test')
             n = page.evaluate('() => queue.length')
             for i in range(n):
                 info = page.evaluate(JS_SOLVE)
@@ -345,6 +363,8 @@ def run_all(base, check_links):
             fresh(page, base)
             set_mode(page, 'write')
             info = page.evaluate(JS_SOLVE)
+            assert page.locator('text=Pokaż rozwiązanie').count() == 0, 'rozwiązanie przed pierwszą próbą'
+            answer(page, 'Zzz')
             page.click('text=Pokaż rozwiązanie')
             assert 'wróci w powtórce' in page.inner_text('#feedback')
             stored = page.evaluate("() => JSON.parse(localStorage.getItem('onoma-logos-fr-v2'))")
@@ -352,24 +372,25 @@ def run_all(base, check_links):
             assert key, stored
             page.reload()
             page.wait_for_selector('#main .panel')
-            assert '1' in page.inner_text('#sideStats')
+            assert page.evaluate("() => langStats().needs") == 1
             assert page.input_value('#mode') == 'write', 'tryb nie odtworzony'
-            page.click('#nav button[data-view=review]')
+            go(page, 'progress')
+            page.locator('button', has_text='Powtórz błędy (1)').click()
             rq = page.evaluate('() => queue.map(q => q.id)')
             assert rq == [key[0]], (rq, key)
             answer(page, page.evaluate(JS_SOLVE)['sol'])
             page.locator('.end button.primary').click()
-            page.click('#nav button[data-view=review]')
+            go(page, 'review')
             assert 'Brak zadań' in page.inner_text('#main'), 'zadanie nie zniknęło z powtórki'
-            page.click('#nav button[data-view=progress]')
-            assert 'prób' in page.inner_text('#main')
+            go(page, 'progress')
+            assert 'prób' in page.inner_text('#main') and 'Powtórz błędy' not in page.inner_text('#main')
             return 'błąd %s zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie' % info['id']
         t09()
 
         @check('T10', 'Wyszukiwarka w słowniku nazwisk')
         def t10():
             fresh(page, base)
-            page.click('#nav button[data-view=dictionary]')
+            go(page, 'dictionary')
             total = page.locator('details.entry').count()
             page.fill('#searchName', 'gorio')
             visible = page.locator('details.entry:visible').count()
@@ -385,7 +406,7 @@ def run_all(base, check_links):
         @check('T11', 'Atlas reguł')
         def t11():
             fresh(page, base)
-            page.click('#nav button[data-view=learn]')
+            go(page, 'learn')
             rules = page.locator('#atlasContent > .rule').count()
             assert rules == 13, rules
             n = page.evaluate("() => [...document.querySelectorAll('#atlasContent details summary')].map(s => +s.textContent.match(/\\((\\d+)\\)/)[1]).reduce((a,b)=>a+b,0)")
@@ -402,7 +423,7 @@ def run_all(base, check_links):
         def t12():
             fresh(page, base)
             for v in ['learn', 'catalogue']:
-                page.click('#nav button[data-view=%s]' % v)
+                go(page, v)
                 for a in page.locator('#main a').all():
                     links[a.get_attribute('href')] = a.get_attribute('target')
             bad = [h for h in links if not h or h.startswith('#') or 'docs.google.com' in h]
@@ -437,11 +458,11 @@ def run_all(base, check_links):
             txt = page.inner_text('#main')
             assert 'Brak zadań w wybranym zakresie' in txt
             page.locator('#main button', has_text='Ćwicz').click()
-            page.click('#nav button[data-view=dictionary]')
+            go(page, 'dictionary')
             assert page.locator('details.entry').count() == 0
-            page.click('#nav button[data-view=catalogue]')
+            go(page, 'catalogue')
             assert '0 rekordów treningowych' in page.inner_text('#main')
-            page.click('#nav button[data-view=progress]')
+            go(page, 'progress')
             assert not real_errors(), real_errors()
             return '„Pieśń o Rolandzie” (tylko indeks): komunikat, pusty słownik, wykaz 0 treningowych, bez błędów'
         t15()
@@ -455,11 +476,11 @@ def run_all(base, check_links):
                 p = c.new_page()
                 p.goto(base)
                 p.wait_for_selector('#main .panel')
-                for v in ['train', 'learn', 'catalogue']:
-                    p.click('#nav button[data-view=%s]' % v)
+                for v in ['progress', 'train', 'learn', 'catalogue']:
+                    p.evaluate("v => start(v)", v)
                     over = p.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
                     assert over <= 0, '%s/%s: przewijanie poziome %dpx' % (name, v, over)
-                p.click('#nav button[data-view=train]')
+                p.evaluate("() => start('train')")
                 p.screenshot(path=os.path.join(OUT, 'zrzuty', '%s_%d.png' % (name, w)), full_page=True)
                 small = p.evaluate("() => [...document.querySelectorAll('button')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 24).length")
                 out.append('%s %dpx: bez przewijania poziomego, przyciski <24px: %d' % (name, w, small))
@@ -540,24 +561,24 @@ def run_all(base, check_links):
             assert '✓' in page.inner_text('#feedback')
             stored = page.evaluate("() => Object.keys(JSON.parse(localStorage.getItem('onoma-logos-fr-v2')).records)")
             assert stored and all(k.startswith('en_') for k in stored), stored
-            en_stat = page.inner_text('#sideStats .stat')
+            en_stat = str(page.evaluate("() => langStats().n"))
             set_lang(page, 'fr')
             page.wait_for_selector('#main .panel')
-            fr_stat = page.inner_text('#sideStats .stat')
+            fr_stat = str(page.evaluate("() => langStats().n"))
             assert en_stat == '1' and fr_stat == '0', (en_stat, fr_stat)
             assert page.evaluate("() => queue.every(q => q.p[1] === 'fr')")
             th = page.evaluate("() => [getComputedStyle(document.documentElement).getPropertyValue('--bleu').trim(), getComputedStyle(document.querySelector('h1')).fontFamily]")
             assert th[0].lower() == '#000091' and 'Spectral' in th[1], th
             # słownik, wykaz i reguły w wybranym języku
             set_lang(page, 'en')
-            page.click('nav button[data-view=dictionary]')
+            go(page, 'dictionary')
             page.fill('#searchName', 'potter')
             vis = page.locator('details.entry:visible summary').all_inner_texts()
             assert vis == ['Harry Potter · Spółgłoska na końcu'], vis
-            page.click('nav button[data-view=catalogue]')
+            go(page, 'catalogue')
             cat = page.inner_text('#main')
             assert 'O’Brien' in cat and 'Goriot' not in cat, 'wykaz miesza języki'
-            page.click('nav button[data-view=learn]')
+            go(page, 'learn')
             assert page.locator('#atlasContent > .rule').count() == 8
             assert 'angielskie' in page.inner_text('#main h2')
             page.reload()
@@ -573,7 +594,7 @@ def run_all(base, check_links):
             fresh(page, base, view=None)
             assert page.evaluate("() => view") == 'progress', 'ekran startowy to nie mapa'
             assert 'Co już umiesz?' in page.inner_text('#main')
-            cards = page.locator('#main .unitcard').count()
+            cards = page.locator('#main .maprow').count()
             assert cards == 13, cards
             # test działu: 5 zadań, po jednym w każdym przypadku; 5 poprawnych → zaliczony
             page.locator('#rule-silent button', has_text='Test działu').click()
@@ -595,14 +616,18 @@ def run_all(base, check_links):
             assert 'Jeszcze nie tym razem' in txt and '3 / 5' in txt and 'Ćwicz ten typ' in txt, txt[:300]
             stored = page.evaluate("() => JSON.parse(localStorage.getItem('onoma-logos-fr-v2')).passed")
             assert stored['silent'] == {'ok': True, 'best': 5} and stored['con'] == {'ok': False, 'best': 3}, stored
-            page.reload(); page.wait_for_selector('#main .unitcard')
+            page.reload(); page.wait_for_selector('#main .maprow')
             assert 'Zaliczone działy: 1 z 13' in page.inner_text('#main')
             assert '✓ Zaliczono' in page.inner_text('#rule-silent')
             # odsyłacz do reguły angielskiej i osobne zaliczenia
+            go(page, 'learn')
             page.locator('#rule-silent button.twin').click()
             assert page.evaluate("() => JL()") == 'en'
-            assert page.locator('#main .unitcard').count() == 8
+            assert page.locator('#atlasContent > .rule').count() == 8
+            go(page, 'progress')
+            assert page.locator('#main .maprow').count() == 8
             assert 'Zaliczone działy: 0 z 8' in page.inner_text('#main')
+            go(page, 'learn')
             back = page.locator('#rule-en_silent button.twin')
             assert 'francuskich' in back.inner_text()
             # telefon: ustawienia zwinięte, zadanie nad panelem postępu
@@ -610,11 +635,11 @@ def run_all(base, check_links):
             page.evaluate("() => localStorage.clear()"); page.reload(); page.wait_for_selector('#main .panel')
             assert page.evaluate("() => $('settings').open") is False
             page.evaluate("() => start('train')")
-            pos = page.evaluate("() => ({main: document.querySelector('#main').getBoundingClientRect().top + scrollY, side: document.querySelector('.side-progress').getBoundingClientRect().top + scrollY, h: innerHeight})")
-            assert pos['main'] < pos['side'] and pos['main'] < pos['h'], pos
+            pos = page.evaluate("() => ({main: document.querySelector('#main').getBoundingClientRect().top + scrollY, h: innerHeight, ans: document.querySelector('#ans').getBoundingClientRect().bottom + scrollY})")
+            assert pos['main'] < pos['h'] / 2 and pos['ans'] < pos['h'], pos
             assert 'Liceum' in page.inner_text('#setSum')
             page.set_viewport_size({'width': 1280, 'height': 900})
-            return 'start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie na %d px' % pos['main']
+            return 'start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od %d px, pole odpowiedzi kończy się na %d px' % (pos['main'], pos['ans'])
         t19()
 
         browser.close()

@@ -1,5 +1,17 @@
 # Zmiany
 
+## 0.5.0 — 04.12.2026
+
+Uproszczenie interfejsu (polecenie Adama z 4.12.2026). Ćwiczenia, informacja zwrotna, ścieżki, testy działów i dane bez zmian.
+
+- **Jedna kolumna bez panelu bocznego.** Na górze 4 zakładki: **Mapa · Ćwicz · Reguły · Test** (było 7 przycisków).
+- **Reguły** łączą „Poznaj reguły”, „Słownik nazwisk” i „Wykaz nazw i źródeł” jako podstrony; odsyłacze do drugiego języka są przy regułach.
+- **Powtórka błędów** jako przycisk „Powtórz błędy (N)” na mapie (gdy są błędy) i po serii; panel „Postęp lokalny” zastąpiony podsumowaniem na mapie.
+- **Ustawienia** w jednym zwijanym pasku (zwinięty, z podsumowaniem: ścieżka · zestaw · rodzaj ćwiczeń); filtry typów i przypadków w części „Zaawansowane”.
+- **Mapa** w zwartych wierszach (nazwa, status, wynik, „Ćwicz”, „Test działu”).
+- **Ekran zadania:** „Pokaż rozwiązanie” dopiero po pierwszej błędnej próbie; bez dopisku pod zadaniem.
+- Testy E2E dostosowane do nowej nawigacji (T02: 4 zakładki i podnawigacja Reguł; T09: rozwiązanie po błędzie, powtórka z mapy).
+
 ## 0.4.1 — 04.12.2026
 
 - **Przełącznik języka w nagłówku** („Francuskie | Angielskie”; na telefonie na całą szerokość); zastępuje listę w panelu bocznym.
