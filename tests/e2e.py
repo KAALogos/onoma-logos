@@ -190,8 +190,27 @@ def run_all(base, check_links):
             assert lv['sp']['n'] == 5 and set(lv['sp']['kinds']) <= {'write', 'choice'} and ('?' in lv['sp']['label']), lv['sp']
             assert lv['lo']['n'] == 10 and len(lv['lo']['kinds']) == 5 and 'Przypadek:' in lv['lo']['label'], lv['lo']
             assert lv['adult']['n'] == 10 and 'choice' not in lv['adult']['kinds'] and 'Przypadek:' not in lv['adult']['label'], lv['adult']
+            # dobór nazwisk według ścieżki
+            page.select_option('#level', 'sp')
+            page.wait_for_selector('#main .panel')
+            sp = page.evaluate("""() => ({types: [...new Set(items().map(q => q.p[4]))].sort(), groups: [...document.querySelectorAll('#lang option')].map(o => o.value),
+                lo: items().filter(q => meta[q.p[0]].groups.every(g => LO_GROUPS.has(g))).length, filt: document.querySelectorAll('#types button').length})""")
+            assert set(sp['types']) <= {'con', 'female', 'a', 'fixed'} and sp['lo'] == 0, sp
+            assert 'plague' not in sp['groups'] and 'goriot' not in sp['groups'] and 'skapiec' in sp['groups'] and sp['filt'] == 4, sp
+            go(page, 'progress')
+            assert page.locator('#main .maprow').count() == 4
+            set_lang(page, 'en')
+            en = page.evaluate("() => [...document.querySelectorAll('#lang option')].map(o => o.value)")
+            assert 'en_1984' not in en and 'en_shakespeare' not in en and 'en_carol' in en, en
+            set_lang(page, 'fr')
+            page.select_option('#level', 'adult')
+            page.wait_for_selector('#main .panel')
+            go(page, 'train')
+            hard = page.evaluate("() => queue.filter(q => HARD.has(q.p[4])).length")
+            assert hard >= 8, hard
             page.select_option('#level', 'lo')
-            return '13 przycisków typów; filtr „Nieme -e” → tylko silent; filtr Ms → tylko Ms; ścieżki: SP 5 zadań (wpisywanie/wybór, pytanie pomocnicze), LO 10 (5 rodzajów), dorosły 10 (bez wyboru, przypadek ze zdania)'
+            assert len(page.evaluate("() => [...document.querySelectorAll('#lang option')]")) == 17
+            return 'SP: tylko łatwe typy (4) i lektury SP, bez lektur licealnych; dorosły: trudne typy na początku serii (%d/10); ' % hard + '13 przycisków typów; filtr „Nieme -e” → tylko silent; filtr Ms → tylko Ms; ścieżki: SP 5 zadań (wpisywanie/wybór, pytanie pomocnicze), LO 10 (5 rodzajów), dorosły 10 (bez wyboru, przypadek ze zdania)'
         t03()
 
         @check('T04', 'Filtrowanie zestawów lekturowych i tematycznych')

@@ -1,5 +1,14 @@
 # Zmiany
 
+## 0.6.0 — 04.12.2026
+
+Ścieżka dobiera nazwiska (polecenie Adama).
+
+- **Szkoła podstawowa:** tylko typy spółgłoska na końcu, nazwiska kobiet, końcowe -a, nieodmienne; bez zestawów z lektur licealnych (Dżuma, Ojciec Goriot, Pieśń o Rolandzie, Wielki Testament, Świętoszek, Pani Bovary, Nędznicy, Rok 1984, Szekspir) i bez nazwisk występujących tylko w nich. Zostają Skąpiec, Opowieść wigilijna, Tajemniczy ogród, Ania z Zielonego Wzgórza, Harry Potter, Hobbit i Narnia oraz zestawy tematyczne. Dostępne: 38 nazwisk francuskich, 147 angielskich. Mapa i testy działów — tylko te typy.
+- **Liceum:** cały bank (bez zmian).
+- **Dorosły:** cały bank; w treningu najpierw typy trudniejsze (nieme -e/-es, spółgłoska niema, -é/-ais/-eux, de, -y, -ie, -ay/-ey).
+- Test E2E T03 sprawdza dobór dla SP i dorosłych.
+
 ## 0.5.1 — 04.12.2026
 
 - Usunięte teksty opisujące aplikację zamiast treści (polecenie Adama): hasło pod tytułem, linia „Logos · Pracownia języka”, opisy ścieżek, dopiski o serii, zapisie wyników i informacji zwrotnej, wstęp i bloki „Zakres i źródła”, „Metodyka”, „Rieux” w regułach, instrukcja na mapie, komentarz w wykazie. Źródła pozostają w wykazie i przy regułach.
