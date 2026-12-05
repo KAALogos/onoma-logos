@@ -1,5 +1,10 @@
 # Zmiany
 
+## 0.7.1 — 05.12.2026
+
+- **Zgłoszenia włączone:** arkusz Google „ONOMA LOGOS — zgłoszenia” + Apps Script (aplikacja internetowa) na koncie właściciela; adres w `index.html`. Formularz „Zaproponuj” i przycisk przy nazwisku spoza bazy są widoczne. Każde zgłoszenie: wiersz ze statusem „do zatwierdzenia” i e-mail. Sprawdzone zgłoszeniem testowym ze strony (polskie znaki poprawne), wiersze testowe usunięte.
+- Testy przechwytują wysyłkę (T20), więc testy lokalne, CI i produkcyjne nie wysyłają prawdziwych zgłoszeń.
+
 ## 0.7.0 — 05.12.2026
 
 - **Zakładka „Odmień”:** pole z podpowiedziami po pierwszych literach (bieżący język, potem drugi język i indeks; klawiatura: strzałki, Enter, Esc); karta: pięć przypadków z pytaniami, warianty, zasada z przykładem i źródłem, odsyłacz do drugiego języka, „Ćwicz ten typ” / „Test działu”. Nazwisko spoza bazy: komunikat i (gdy włączone zgłoszenia) „Zaproponuj to nazwisko”. Lista wszystkich nazwisk w zwijanym panelu.

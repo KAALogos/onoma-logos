@@ -1,5 +1,7 @@
 # Zgłoszenia nazwisk i tytułów
 
+**Stan: wdrożone 05.12.2026** — arkusz „ONOMA LOGOS — zgłoszenia” na Dysku właściciela (konto szkolne), projekt Apps Script o tej samej nazwie, aplikacja internetowa (wykonuje: właściciel; dostęp: każdy). Adres w `index.html`. Zgłoszenie testowe 05.12: wiersz w arkuszu i e-mail — działa (pierwszy e-mail z tej usługi Gmail może trafić do spamu).
+
 Formularz „Zaproponuj” (Reguły → Zaproponuj, oraz przycisk przy nazwisku spoza bazy w „Odmień”) wysyła zgłoszenie metodą POST pod adres z `window.ONOMA_SUBMIT_URL`. Bez tego adresu formularz jest ukryty.
 
 Pola: `lang` (`fr`/`en`, według panelu), `kind` (`name` — osoba, `title` — tytuł), `first`, `last`, `work`, `workType`, `web` (pole-pułapka na automaty).

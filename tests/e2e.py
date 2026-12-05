@@ -675,12 +675,11 @@ def run_all(base, check_links):
             assert 'Shelleya' in card and 'Shelleyu' in card and '-ay, -ey, -oy' in card, card[:300]
             page.fill('#searchName', 'Xyzowski'); page.keyboard.press('Enter')
             assert 'Nie ma nazwiska' in page.inner_text('#lookupCard')
-            assert page.locator('#goPropose').count() == 0, 'formularz bez adresu zgłoszeń'
+            assert page.locator('#goPropose').count() == 1, 'brak przycisku zgłoszenia'
             # formularz z podstawionym adresem: dane trafiają do POST
             sent = []
             ctx = browser.new_context(); pg2 = ctx.new_page()
-            pg2.add_init_script("window.ONOMA_SUBMIT_URL = 'https://zgloszenia.test/exec'")
-            pg2.route('https://zgloszenia.test/**', lambda route: (sent.append(route.request.post_data), route.fulfill(status=200, body='ok')))
+            pg2.route('https://script.google.com/macros/**', lambda route: (sent.append(route.request.post_data), route.fulfill(status=200, body='ok')))
             pg2.goto(base); pg2.wait_for_selector('#main .panel')
             pg2.click('.langswitch button[data-jl=en]')
             pg2.evaluate("() => start('dictionary')")

@@ -3,7 +3,7 @@
  *
  * Każde zgłoszenie z formularza „Zaproponuj” dopisuje wiersz do arkusza „Zgłoszenia”
  * ze statusem „do zatwierdzenia” i wysyła e-mail do właściciela skryptu.
- * Wdrożenie: docs/ZGLOSZENIA.md.
+ * Wdrożenie: docs/ZGLOSZENIA.md w repozytorium KAALogos/onoma-logos.
  */
 const SHEET_NAME = 'Zgłoszenia';
 const HEADER = ['Data', 'Język', 'Zgłoszenie', 'Imię', 'Nazwisko', 'Tytuł', 'Rodzaj dzieła', 'Status', 'Uwagi'];
@@ -40,6 +40,14 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/** Uruchom raz z edytora, aby nadać uprawnienia (arkusz, poczta). */
+function przygotuj() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+  if (sh.getLastRow() === 0) sh.appendRow(HEADER);
+  MailApp.getRemainingDailyQuota();
 }
 
 function ok_() {
