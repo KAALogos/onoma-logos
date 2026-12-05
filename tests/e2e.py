@@ -142,22 +142,20 @@ def run_all(base, check_links):
             fresh(page, base)
             seen = []
             for v, marker in [('train', 'Trening'), ('learn', 'Poznaj reguły'), ('test', 'Diagnoza'),
-                              ('review', 'Brak zadań'), ('dictionary', 'Słownik nazwisk'),
+                              ('review', 'Brak zadań'), ('dictionary', 'Odmień nazwisko'),
                               ('catalogue', 'Wykaz nazw i źródeł'), ('progress', 'Co już umiesz?')]:
                 go(page, v)
                 txt = page.inner_text('#main').lower()
                 assert marker.lower() in txt, '%s: brak „%s”' % (v, marker)
-                tab = {'review': 'train', 'unit': 'progress', 'dictionary': 'learn', 'catalogue': 'learn'}.get(v, v)
+                tab = {'review': 'train', 'unit': 'progress', 'catalogue': 'learn', 'propose': 'learn'}.get(v, v)
                 assert page.get_attribute('#nav button[data-view=%s]' % tab, 'aria-current') == 'page', v
                 seen.append(v)
             tabs = page.locator('#nav button').all_inner_texts()
-            assert tabs == ['Mapa', 'Ćwicz', 'Reguły', 'Test'], tabs
+            assert tabs == ['Mapa', 'Ćwicz', 'Odmień', 'Reguły', 'Test'], tabs
             go(page, 'learn')
-            page.locator('.subnav button', has_text='Słownik nazwisk').click()
-            assert page.evaluate("() => view") == 'dictionary'
             page.locator('.subnav button', has_text='Wykaz i źródła').click()
             assert page.evaluate("() => view") == 'catalogue'
-            return '7 widoków przez 4 zakładki (Mapa, Ćwicz, Reguły, Test) i podnawigację Reguł: ' + ', '.join(seen)
+            return '7 widoków przez 4 zakładki (Mapa, Ćwicz, Odmień, Reguły, Test) i podnawigację Reguł: ' + ', '.join(seen)
         t02()
 
         @check('T03', 'Filtrowanie typów nazwisk i przypadków')
@@ -409,6 +407,7 @@ def run_all(base, check_links):
         def t10():
             fresh(page, base)
             go(page, 'dictionary')
+            page.evaluate("() => document.querySelector('.allnames').open = true")
             total = page.locator('details.entry').count()
             page.fill('#searchName', 'gorio')
             visible = page.locator('details.entry:visible').count()
@@ -476,13 +475,11 @@ def run_all(base, check_links):
             txt = page.inner_text('#main')
             assert 'Brak zadań w wybranym zakresie' in txt
             page.locator('#main button', has_text='Ćwicz').click()
-            go(page, 'dictionary')
-            assert page.locator('details.entry').count() == 0
             go(page, 'catalogue')
             assert page.locator('#main h3:has-text("Nazwiska w treningu") + .rule').count() == 0 and 'Indeks nazw poza treningiem' in page.inner_text('#main')
             go(page, 'progress')
             assert not real_errors(), real_errors()
-            return '„Pieśń o Rolandzie” (tylko indeks): komunikat, pusty słownik, wykaz 0 treningowych, bez błędów'
+            return '„Pieśń o Rolandzie” (tylko indeks): komunikat, wykaz 0 treningowych, bez błędów'
         t15()
 
         @check('T16', 'Responsywność: telefon, tablet, komputer')
@@ -590,6 +587,7 @@ def run_all(base, check_links):
             # słownik, wykaz i reguły w wybranym języku
             set_lang(page, 'en')
             go(page, 'dictionary')
+            page.evaluate("() => document.querySelector('.allnames').open = true")
             page.fill('#searchName', 'potter')
             vis = page.locator('details.entry:visible summary').all_inner_texts()
             assert vis == ['Harry Potter · Spółgłoska na końcu'], vis
@@ -659,6 +657,50 @@ def run_all(base, check_links):
             page.set_viewport_size({'width': 1280, 'height': 900})
             return 'start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od %d px, pole odpowiedzi kończy się na %d px' % (pos['main'], pos['ans'])
         t19()
+
+        @check('T20', 'Odmień nazwisko: podpowiedzi, karta odmiany z zasadą, nazwisko spoza bazy; formularz zgłoszenia')
+        def t20():
+            fresh(page, base, view='dictionary')
+            page.click('#searchName'); page.keyboard.type('cam', delay=30)
+            sugg = page.locator('#sugg li').all_inner_texts()
+            assert sugg and sugg[0].startswith('Camus'), sugg
+            assert page.get_attribute('#searchName', 'aria-expanded') == 'true'
+            page.keyboard.press('ArrowDown'); page.keyboard.press('Enter')
+            card = page.inner_text('#lookupCard')
+            assert 'Camusowi' in card and 'Camusie' in card and 'RJP' in card and 'komu? czemu?' in card, card[:300]
+            page.fill('#searchName', ''); page.click('#searchName'); page.keyboard.type('shell', delay=30)
+            page.keyboard.press('Enter')
+            assert page.evaluate("() => JL()") == 'en'
+            card = page.inner_text('#lookupCard')
+            assert 'Shelleya' in card and 'Shelleyu' in card and '-ay, -ey, -oy' in card, card[:300]
+            page.fill('#searchName', 'Xyzowski'); page.keyboard.press('Enter')
+            assert 'Nie ma nazwiska' in page.inner_text('#lookupCard')
+            assert page.locator('#goPropose').count() == 0, 'formularz bez adresu zgłoszeń'
+            # formularz z podstawionym adresem: dane trafiają do POST
+            sent = []
+            ctx = browser.new_context(); pg2 = ctx.new_page()
+            pg2.add_init_script("window.ONOMA_SUBMIT_URL = 'https://zgloszenia.test/exec'")
+            pg2.route('https://zgloszenia.test/**', lambda route: (sent.append(route.request.post_data), route.fulfill(status=200, body='ok')))
+            pg2.goto(base); pg2.wait_for_selector('#main .panel')
+            pg2.click('.langswitch button[data-jl=en]')
+            pg2.evaluate("() => start('dictionary')")
+            pg2.fill('#searchName', 'Pratchett'); pg2.press('#searchName', 'Enter')
+            pg2.click('#goPropose')
+            assert pg2.input_value('#pLast') == 'Pratchett'
+            pg2.fill('#pFirst', 'Terry'); pg2.fill('#pWork', 'Mort')
+            pg2.click('#propForm button[type=submit]')
+            pg2.wait_for_selector('#propMsg p')
+            assert 'Dziękujemy' in pg2.inner_text('#propMsg'), pg2.inner_text('#propMsg')
+            import json as _j
+            d = _j.loads(sent[0])
+            assert d['lang'] == 'en' and d['kind'] == 'name' and d['first'] == 'Terry' and d['last'] == 'Pratchett' and d['work'] == 'Mort', d
+            pg2.evaluate("() => start('propose')")
+            pg2.check('input[name=kind][value=title]')
+            pg2.click('#propForm button[type=submit]')
+            assert 'Wpisz tytuł' in pg2.inner_text('#propMsg') and len(sent) == 1
+            ctx.close()
+            return 'cam → Camus; karta: 5 przypadków z pytaniami, zasada i źródło; shell → Shelley (przełącza na angielskie); nazwisko spoza bazy → komunikat; formularz: POST {lang, kind, first, last, work}, walidacja tytułu'
+        t20()
 
         browser.close()
 

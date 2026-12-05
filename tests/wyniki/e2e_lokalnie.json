@@ -3,7 +3,7 @@
   "id": "ENV",
   "test": "Przeglądarka",
   "wynik": "PASS",
-  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:58795/"
+  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:64546/"
  },
  {
   "id": "T01",
@@ -15,7 +15,7 @@
   "id": "T02",
   "test": "Wszystkie zakładki",
   "wynik": "PASS",
-  "szczegoly": "7 widoków przez 4 zakładki (Mapa, Ćwicz, Reguły, Test) i podnawigację Reguł: train, learn, test, review, dictionary, catalogue, progress"
+  "szczegoly": "7 widoków przez 4 zakładki (Mapa, Ćwicz, Odmień, Reguły, Test) i podnawigację Reguł: train, learn, test, review, dictionary, catalogue, progress"
  },
  {
   "id": "T03",
@@ -33,7 +33,7 @@
   "id": "T05/T06",
   "test": "Mechaniki zadań: odpowiedź poprawna i błędna (5 rodzajów + diagnoza)",
   "wynik": "PASS",
-  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugo / Hugoa / Hugoego / Hugo’a); diagnoza 10 zadań, wynik 5/10 zgodny"
+  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugo / Hugo’a / Hugoego / Hugoa); diagnoza 10 zadań, wynik 5/10 zgodny"
  },
  {
   "id": "T07",
@@ -51,7 +51,7 @@
   "id": "T09",
   "test": "Zapisywanie postępu i powtórka błędów",
   "wynik": "PASS",
-  "szczegoly": "błąd verne zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
+  "szczegoly": "błąd gaulle zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
  },
  {
   "id": "T10",
@@ -75,7 +75,7 @@
   "id": "T15",
   "test": "Pusty wynik filtrowania",
   "wynik": "PASS",
-  "szczegoly": "„Pieśń o Rolandzie” (tylko indeks): komunikat, pusty słownik, wykaz 0 treningowych, bez błędów"
+  "szczegoly": "„Pieśń o Rolandzie” (tylko indeks): komunikat, wykaz 0 treningowych, bez błędów"
  },
  {
   "id": "T16",
@@ -99,6 +99,12 @@
   "id": "T19",
   "test": "Mapa kompetencji jako start, test działu (próg 4/5), odsyłacze FR↔EN, ustawienia zwijane na telefonie",
   "wynik": "PASS",
-  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od 319 px, pole odpowiedzi kończy się na 611 px"
+  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od 348 px, pole odpowiedzi kończy się na 654 px"
+ },
+ {
+  "id": "T20",
+  "test": "Odmień nazwisko: podpowiedzi, karta odmiany z zasadą, nazwisko spoza bazy; formularz zgłoszenia",
+  "wynik": "PASS",
+  "szczegoly": "cam → Camus; karta: 5 przypadków z pytaniami, zasada i źródło; shell → Shelley (przełącza na angielskie); nazwisko spoza bazy → komunikat; formularz: POST {lang, kind, first, last, work}, walidacja tytułu"
  }
 ]

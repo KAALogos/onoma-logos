@@ -1,5 +1,12 @@
 # Zmiany
 
+## 0.7.0 — 05.12.2026
+
+- **Zakładka „Odmień”:** pole z podpowiedziami po pierwszych literach (bieżący język, potem drugi język i indeks; klawiatura: strzałki, Enter, Esc); karta: pięć przypadków z pytaniami, warianty, zasada z przykładem i źródłem, odsyłacz do drugiego języka, „Ćwicz ten typ” / „Test działu”. Nazwisko spoza bazy: komunikat i (gdy włączone zgłoszenia) „Zaproponuj to nazwisko”. Lista wszystkich nazwisk w zwijanym panelu.
+- **Formularz „Zaproponuj”** (Reguły → Zaproponuj): osoba (imię, nazwisko, tytuł) albo tytuł (tytuł, rodzaj: książka/film/serial/sztuka/inne, imię i nazwisko); język według panelu; pole-pułapka na automaty. Wysyła pod `window.ONOMA_SUBMIT_URL`; bez tego adresu ukryty. Zaplecze: `tools/zgloszenia_apps_script.gs` (arkusz Google „Zgłoszenia” ze statusem „do zatwierdzenia” + e-mail), wdrożenie `docs/ZGLOSZENIA.md`.
+- **Wygląd:** jasnoniebieskie tło i pionowy trójkolor przy tytule (FR); granat z ukośnym wzorem i znak krzyża (EN); zakładki z podkreśleniem; kółka postępu na mapie; wyraźne miejsce na odpowiedź; łagodne pojawianie się informacji zwrotnej (wyłączone przy ograniczeniu animacji); karta odmiany: tabela obok zasady.
+- Testy: E2E T20 (podpowiedzi, karta, brak w bazie, formularz z przechwyconym POST), T02 (5 zakładek).
+
 ## 0.6.0 — 04.12.2026
 
 Ścieżka dobiera nazwiska (polecenie Adama).
