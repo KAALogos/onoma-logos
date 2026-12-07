@@ -69,11 +69,11 @@ def _():
     st = {}
     for r in fr:
         st[r['status_weryfikacji']] = st.get(r['status_weryfikacji'], 0) + 1
-    assert st == {'potwierdzony_zrodlem': 46, 'zgodny_z_regula': 82, 'niepewny': 3, 'indeks': 81}, st
+    assert st == {'potwierdzony_zrodlem': 47, 'zgodny_z_regula': 81, 'niepewny': 3, 'indeks': 81}, st
     return str(st)
 
 
-@test('Regresja FR: dane francuskie identyczne z wersją 0.2.5 (SHA-256)')
+@test('Regresja FR: dane francuskie identyczne z wersją 0.7.4 (SHA-256; 0.7.4: korekta Bonaparte)')
 def _():
     import json
     h = lambda o: hashlib.sha256(json.dumps(o, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
@@ -82,8 +82,8 @@ def _():
     fr_pending = [p for p in pending if p.get('lang', 'fr') == 'fr']
     fr_rules = {k: v for k, v in consts['rules'].items() if not k.startswith('en_')}
     fr_groups = {k: v for k, v in consts['groups'].items() if not k.startswith('en_')}
-    base = {'people': ('9c593ba71b0a7394b050f639a29ada193f11731b9ddbdf0ae549fd418ce1e2e3', fr_people),
-            'meta': ('2f51ee0aef0b59c7fd2441c01bf66b9d866329ece6367f44c5940f7b33453e60', fr_meta),
+    base = {'people': ('0caa7a2789379408979cd1d439e6f8bc91b1f5cf3deeb78691c42782f5e9ab25', fr_people),
+            'meta': ('bf5a55c3a37b80b4e9e100709d1c9c0e1104e9b35bbf8e7877f3d42368304181', fr_meta),
             'pending': ('2b8a45797e23dcce12ce00f36d52f0f91572f067ca289c15739bb8cf720c07af', fr_pending),
             'rules': ('fb5aff5067c3e8b88c8078c8c578390ccb2f57026efa4cbddd4459a3f97013f2', fr_rules),
             'groups': ('b07c37c5bdbed1346097e98c108cca507b176d868f1e1fed4bb0b3cb62675a01', fr_groups)}

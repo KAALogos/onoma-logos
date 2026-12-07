@@ -1,5 +1,9 @@
 # Zmiany
 
+## 0.7.4 — 07.12.2026
+
+- **Korekta: Bonaparte** odmienia się przymiotnikowo (końcowe -e wymawiane): Bonapartego, Bonapartemu, Bonapartego, Bonapartem, o Bonapartem (FN rozdz. 5, ćw. I). Wcześniej błędnie jak nieme -e (Bonaparte’a, o Bonaparcie). Status: potwierdzony źródłem; test regresji FR ma nową sumę kontrolną.
+
 ## 0.7.3 — 07.12.2026
 
 - **Reguły nie znikają:** „Ćwicz ten typ” zawęża tylko bieżący trening (znacznik z „×”, zakładka „Ćwicz” też go zdejmuje), nie zmienia ustawień typów; Reguły zawsze pokazują wszystkie typy i wszystkie przykłady. Typy wyłączone wcześniej tym przyciskiem włączone z powrotem (jednorazowa migracja zapisu `typesV:2`).

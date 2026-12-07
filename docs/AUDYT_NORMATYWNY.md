@@ -49,6 +49,7 @@ Kolumna `podstawa_weryfikacji` podaje kody źródeł; `status` — zdanie wyświ
 | Rekord | Przypadek | Było | Jest | Uzasadnienie | Źródła |
 | --- | --- | --- | --- | --- | --- |
 | `extra_courfeyrac` (Courfeyrac, *Nędznicy*) | N. | Courfeyraciem | **Courfeyrakiem** | końcowe -c wymawiane [k]; w N. -kiem jak *Chirakiem, de Balzakiem* (PV), *Jakiem* (FN); forma z -ciem oznaczałaby wymowę [ć] | RJP pkt 2, PV, FN |
+| `bonaparte` (Napoléon Bonaparte) | D./C./B./N./Ms. | Bonaparte’a, Bonaparte’owi, Bonaparte’a, Bonaparte’em, o Bonaparcie | **Bonapartego, Bonapartemu, Bonapartego, Bonapartem, o Bonapartem** | końcowe -e wymawiane — odmiana przymiotnikowa jak *Linde, Handke* (FN rozdz. 5, ćw. I, klucz; lm. *Bonapartów*); korekta 0.7.4 | FN, RJP §10.2.1 |
 
 Kontrola mechaniczna wszystkich 655 form względem wzorców typów (test „Regularność form”) nie wykazała innych odstępstw. Wszystkie 131 miejscowników przejrzano ręcznie.
 
