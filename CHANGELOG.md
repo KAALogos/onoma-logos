@@ -1,5 +1,10 @@
 # Zmiany
 
+## 0.7.3 — 07.12.2026
+
+- **Reguły nie znikają:** „Ćwicz ten typ” zawęża tylko bieżący trening (znacznik z „×”, zakładka „Ćwicz” też go zdejmuje), nie zmienia ustawień typów; Reguły zawsze pokazują wszystkie typy i wszystkie przykłady. Typy wyłączone wcześniej tym przyciskiem włączone z powrotem (jednorazowa migracja zapisu `typesV:2`).
+- Test E2E T11 sprawdza, że po „Ćwicz ten typ” reguły zostają w komplecie.
+
 ## 0.7.2 — 07.12.2026
 
 - **Nawigacja:** każda sekcja i test działu mają własny adres (`#train`, `#learn`, `#test-en_ay` …); przycisk Wstecz/Dalej przeglądarki przełącza sekcje, odświeżenie zostaje w bieżącym miejscu; w teście działu i diagnozie przycisk „Przerwij test”.

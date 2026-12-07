@@ -398,9 +398,13 @@ def run_all(base, check_links):
             n = page.evaluate("() => [...document.querySelectorAll('#atlasContent details summary')].map(s => +s.textContent.match(/\\((\\d+)\\)/)[1]).reduce((a,b)=>a+b,0)")
             assert n == 128, n
             page.locator('#atlasContent .rule').nth(2).locator('button', has_text='Ćwicz ten typ').click()
-            assert page.locator('#types button[aria-pressed=true]').count() == 1
+            assert page.locator('#types button[aria-pressed=true]').count() == 13, 'ustawienia typów zmienione'
+            assert page.locator('.focuschip').count() == 1
+            go(page, 'learn')
+            assert page.locator('#atlasContent > .rule').count() == 13, 'reguły zniknęły po „Ćwicz ten typ”'
+            page.locator('#atlasContent .rule').nth(2).locator('button', has_text='Ćwicz ten typ').click()
             assert set(page.evaluate("() => queue.map(q => q.p[4])")) == {'silent'}
-            return '13 reguł, 128 przykładów odmiany w szczegółach, „Ćwicz ten typ” zawęża trening'
+            return '13 reguł, 128 przykładów odmiany w szczegółach, „Ćwicz ten typ” zawęża tylko trening (znacznik ×), reguły zostają w komplecie'
         t11()
 
         links = {}
