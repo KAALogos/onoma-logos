@@ -55,12 +55,12 @@ def split_codes(value):
     return [c.strip() for c in value.split(',') if c.strip()]
 
 
-LANGS = ('fr', 'en')
+LANGS = ('fr', 'en', 'de')
 
 
 def lang_of(key):
-    """Język typu fleksyjnego lub zestawu: klucze angielskie mają przedrostek en_."""
-    return 'en' if key.startswith('en_') else 'fr'
+    """Język typu fleksyjnego lub zestawu: przedrostek en_ (angielskie) lub de_ (niemieckie)."""
+    return key[:2] if key.startswith(('en_', 'de_')) else 'fr'
 
 
 def split_variants(value):

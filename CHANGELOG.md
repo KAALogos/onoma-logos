@@ -1,5 +1,12 @@
 # Zmiany
 
+## 0.8.0 — 07.12.2026
+
+- **Nazwiska niemieckie:** trzeci język w przełączniku (Francuskie · Angielskie · Niemieckie). 110 nazwisk (104 oceniane, 16 potwierdzonych źródłem), 7 działów: spółgłoska na końcu, ruchome e w -el, wymawiane -e, końcowe -i, końcowe -a, von/zu/van, nazwiska kobiet. Zestawy: filozofowie, pisarze, kompozytorzy, historia i polityka, nauka, sztuka i film, sport, *Proces*, *Lalka*, *Blaszany bębenek*.
+- Nazwiska na -au (Murnau, Lenau, Landau, Nordau, Rau) i Gödel w indeksie, bez oceny: źródła podają różne formy.
+- Szata DE: czarny nagłówek, pasy czerwony i złoty, kanciaste panele.
+- Bank przygotował GPT (`data/import/`, `tools/migracja_de.py`); cytaty RJP § 10.2.2 sprawdzone w dokumencie RJP (s. 56–57). Testy: regularność form DE, E2E T22.
+
 ## 0.7.4 — 07.12.2026
 
 - **Korekta: Bonaparte** odmienia się przymiotnikowo (końcowe -e wymawiane): Bonapartego, Bonapartemu, Bonapartego, Bonapartem, o Bonapartem (FN rozdz. 5, ćw. I). Wcześniej błędnie jak nieme -e (Bonaparte’a, o Bonaparcie). Status: potwierdzony źródłem; test regresji FR ma nową sumę kontrolną.

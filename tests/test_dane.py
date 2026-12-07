@@ -78,10 +78,10 @@ def _():
     import json
     h = lambda o: hashlib.sha256(json.dumps(o, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     fr_people = [p for p in people if p[1] == 'fr']
-    fr_meta = {k: v for k, v in meta.items() if not k.startswith('en_')}
+    fr_meta = {k: v for k, v in meta.items() if not k.startswith(('en_', 'de_'))}
     fr_pending = [p for p in pending if p.get('lang', 'fr') == 'fr']
-    fr_rules = {k: v for k, v in consts['rules'].items() if not k.startswith('en_')}
-    fr_groups = {k: v for k, v in consts['groups'].items() if not k.startswith('en_')}
+    fr_rules = {k: v for k, v in consts['rules'].items() if not k.startswith(('en_', 'de_'))}
+    fr_groups = {k: v for k, v in consts['groups'].items() if not k.startswith(('en_', 'de_'))}
     base = {'people': ('0caa7a2789379408979cd1d439e6f8bc91b1f5cf3deeb78691c42782f5e9ab25', fr_people),
             'meta': ('bf5a55c3a37b80b4e9e100709d1c9c0e1104e9b35bbf8e7877f3d42368304181', fr_meta),
             'pending': ('2b8a45797e23dcce12ce00f36d52f0f91572f067ca289c15739bb8cf720c07af', fr_pending),
@@ -129,7 +129,7 @@ def _():
 def _():
     bad = []
     for p in people:
-        strip = lambda x: x.replace('de La ', '').replace('de ', '')
+        strip = lambda x: re.sub(r'^(von der |von |zu |van )', '', x) if p[1] == 'de' else x.replace('de La ', '').replace('de ', '')
         s, t, f = strip(p[3]), p[4], [strip(x) for x in p[5]]
         cons = lambda: [s + 'a', s + 'owi', s + 'a', (s[:-1] + 'kiem') if s.endswith('c') else s + 'em', None]
         sil = lambda: [s + A + 'a', s + A + 'owi', s + A + 'a', s + A + 'em', None]
@@ -147,7 +147,12 @@ def _():
                'vowelx': lambda: [s + A + 'go', s + A + 'mu', s + A + 'go', s + A + 'm', s + A + 'm'],
                'fixed': lambda: [s] * 5, 'female': lambda: [s] * 5,
                'particle': lambda: sil() if s.endswith('e') else cons(),
-               'a': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None]}[t]()
+               'a': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None],
+               'de_con': econ, 'de_particle': econ, 'de_female': lambda: [s] * 5,
+               'de_el': lambda: [s[:-2] + 'la', s[:-2] + 'lowi', s[:-2] + 'la', s[:-2] + 'lem', s[:-2] + 'lu'],
+               'de_e': lambda: [s + 'go', s + 'mu', s + 'go', s + 'm', s + 'm'],
+               'de_i': lambda: [s + 'ego', s + 'emu', s + 'ego', s + 'm', s + 'm'],
+               'de_a': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None]}[t]()
         for i, e in enumerate(exp):
             if e is not None and f[i] != e:
                 bad.append('%s %s: %s ≠ %s' % (p[0], ['D', 'C', 'B', 'N', 'Ms'][i], f[i], e))

@@ -3,7 +3,7 @@
   "id": "ENV",
   "test": "Przeglądarka",
   "wynik": "PASS",
-  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:62733/"
+  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:55495/"
  },
  {
   "id": "T01",
@@ -33,7 +33,7 @@
   "id": "T05/T06",
   "test": "Mechaniki zadań: odpowiedź poprawna i błędna (5 rodzajów + diagnoza)",
   "wynik": "PASS",
-  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugo’a / Hugo / Hugoa / Hugoego); diagnoza 10 zadań, wynik 5/10 zgodny"
+  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugoa / Hugo / Hugoego / Hugo’a); diagnoza 10 zadań, wynik 5/10 zgodny"
  },
  {
   "id": "T07",
@@ -45,13 +45,13 @@
   "id": "T08",
   "test": "Informacja zwrotna adekwatna do rodzaju błędu",
   "wynik": "PASS",
-  "szczegoly": "6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź; poprawianie błędu: 1710 zadań, błędna końcówka 287 (17%), reszta błąd zapisu; Enter → Następne; Wstecz z podglądem; płeć na kliknięcie"
+  "szczegoly": "6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź; poprawianie błędu: 2230 zadań, błędna końcówka 374 (17%), reszta błąd zapisu; Enter → Następne; Wstecz z podglądem; płeć na kliknięcie"
  },
  {
   "id": "T09",
   "test": "Zapisywanie postępu i powtórka błędów",
   "wynik": "PASS",
-  "szczegoly": "błąd extra_fauchelevent zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
+  "szczegoly": "błąd beauseant zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
  },
  {
   "id": "T10",
@@ -69,7 +69,7 @@
   "id": "T12",
   "test": "Odsyłacze do źródeł",
   "wynik": "PASS",
-  "szczegoly": "25 unikalnych adresów w atlasie i wykazie; brak pustych i niepublicznych; dostępność sieciowa niesprawdzana w tym uruchomieniu (--links)"
+  "szczegoly": "27 unikalnych adresów w atlasie i wykazie; brak pustych i niepublicznych; dostępność sieciowa niesprawdzana w tym uruchomieniu (--links)"
  },
  {
   "id": "T15",
@@ -99,7 +99,7 @@
   "id": "T19",
   "test": "Mapa kompetencji jako start, test działu (próg 4/5), odsyłacze FR↔EN, ustawienia zwijane na telefonie",
   "wynik": "PASS",
-  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od 313 px, pole odpowiedzi kończy się na 618 px"
+  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od 313 px, pole odpowiedzi kończy się na 653 px"
  },
  {
   "id": "T20",
@@ -112,5 +112,11 @@
   "test": "Nawigacja: Wstecz przeglądarki, odświeżenie, wyjście z testu działu; jeden wspólny poziom",
   "wynik": "PASS",
   "szczegoly": "test działu z Reguł → #test-en_ay; odświeżenie zostaje w teście; „Przerwij test” wraca; Wstecz/Dalej przeglądarki przełączają sekcje (learn ↔ train); poziom wspólny (lo), wybór ścieżki ukryty"
+ },
+ {
+  "id": "T22",
+  "test": "Moduł niemiecki: przełącznik, barwy, mapa, odpowiedź, Odmień, odsyłacze reguł",
+  "wynik": "PASS",
+  "szczegoly": "104 nazwisk DE; czarny nagłówek; 7 działów; poprawna odpowiedź przyjęta; Odmień: Hegel → Hegla, o Heglu; reguła de_con odsyła do FR i EN; język zapamiętany"
  }
 ]

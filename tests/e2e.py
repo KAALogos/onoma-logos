@@ -697,6 +697,34 @@ def run_all(base, check_links):
             return 'test działu z Reguł → #test-en_ay; odświeżenie zostaje w teście; „Przerwij test” wraca; Wstecz/Dalej przeglądarki przełączają sekcje (%s ↔ train); poziom wspólny (lo), wybór ścieżki ukryty' % v1
         t21()
 
+        @check('T22', 'Moduł niemiecki: przełącznik, barwy, mapa, odpowiedź, Odmień, odsyłacze reguł')
+        def t22():
+            fresh(page, base, view=None)
+            set_lang(page, 'de')
+            assert page.evaluate("() => document.documentElement.dataset.lang") == 'de'
+            bg = page.evaluate("() => getComputedStyle(document.querySelector('header')).backgroundColor")
+            assert bg == 'rgb(17, 17, 17)', bg
+            assert page.locator('.maprow').count() == 7
+            page.click('#nav button[data-view=train]')
+            set_mode(page, 'write')
+            p = page.evaluate("() => queue[idx].p")
+            assert p[1] == 'de', p
+            answer(page, page.evaluate("() => solution(queue[idx])"))
+            assert '✓' in page.inner_text('#feedback'), page.inner_text('#feedback')
+            go(page, 'dictionary')
+            page.fill('#searchName', 'Hegel'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+            card = page.locator('#lookupCard').inner_text()
+            assert 'Hegla' in card and 'Heglu' in card, card
+            page.fill('#searchName', 'Murnau'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+            go(page, 'learn')
+            tw = page.locator('#rule-de_con .twin').all_inner_texts()
+            assert len(tw) == 2, tw
+            page.reload(); page.wait_for_selector('#main .panel')
+            assert page.evaluate("() => JL()") == 'de', 'język nie zapamiętany'
+            n = page.evaluate("() => people.filter(p => p[1] === 'de').length")
+            return '%d nazwisk DE; czarny nagłówek; 7 działów; poprawna odpowiedź przyjęta; Odmień: Hegel → Hegla, o Heglu; reguła de_con odsyła do FR i EN; język zapamiętany' % n
+        t22()
+
         browser.close()
 
 
