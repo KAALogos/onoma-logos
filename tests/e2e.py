@@ -177,38 +177,7 @@ def run_all(base, check_links):
             assert cases and set(cases) == {'Ms'}, cases
             page.locator('#caseFilters button', has_text='Ms · ').click()
             assert 'Brak zadań' in page.inner_text('#main')
-            # ścieżki odbiorców
-            fresh(page, base)
-            lv = {}
-            for level in ['sp', 'lo', 'adult']:
-                page.select_option('#level', level)
-                page.wait_for_selector('#main .panel')
-                info = page.evaluate("() => ({n: queue.length, kinds: [...new Set(queue.map(q => q.kind))].sort(), label: document.querySelector('#main .panel p.muted').textContent})")
-                lv[level] = info
-            assert lv['sp']['n'] == 5 and set(lv['sp']['kinds']) <= {'write', 'choice'} and ('?' in lv['sp']['label']), lv['sp']
-            assert lv['lo']['n'] == 10 and len(lv['lo']['kinds']) == 5 and 'Przypadek:' in lv['lo']['label'], lv['lo']
-            assert lv['adult']['n'] == 10 and 'choice' not in lv['adult']['kinds'] and 'Przypadek:' not in lv['adult']['label'], lv['adult']
-            # dobór nazwisk według ścieżki
-            page.select_option('#level', 'sp')
-            page.wait_for_selector('#main .panel')
-            sp = page.evaluate("""() => ({types: [...new Set(items().map(q => q.p[4]))].sort(), groups: [...document.querySelectorAll('#lang option')].map(o => o.value),
-                lo: items().filter(q => meta[q.p[0]].groups.every(g => LO_GROUPS.has(g))).length, filt: document.querySelectorAll('#types button').length})""")
-            assert set(sp['types']) <= {'con', 'female', 'a', 'fixed'} and sp['lo'] == 0, sp
-            assert 'plague' not in sp['groups'] and 'goriot' not in sp['groups'] and 'skapiec' in sp['groups'] and sp['filt'] == 4, sp
-            go(page, 'progress')
-            assert page.locator('#main .maprow').count() == 4
-            set_lang(page, 'en')
-            en = page.evaluate("() => [...document.querySelectorAll('#lang option')].map(o => o.value)")
-            assert 'en_1984' not in en and 'en_shakespeare' not in en and 'en_carol' in en, en
-            set_lang(page, 'fr')
-            page.select_option('#level', 'adult')
-            page.wait_for_selector('#main .panel')
-            go(page, 'train')
-            hard = page.evaluate("() => queue.filter(q => HARD.has(q.p[4])).length")
-            assert hard >= 8, hard
-            page.select_option('#level', 'lo')
-            assert len(page.evaluate("() => [...document.querySelectorAll('#lang option')]")) == 17
-            return 'SP: tylko łatwe typy (4) i lektury SP, bez lektur licealnych; dorosły: trudne typy na początku serii (%d/10); ' % hard + '13 przycisków typów; filtr „Nieme -e” → tylko silent; filtr Ms → tylko Ms; ścieżki: SP 5 zadań (wpisywanie/wybór, pytanie pomocnicze), LO 10 (5 rodzajów), dorosły 10 (bez wyboru, przypadek ze zdania)'
+            return '13 przycisków typów; filtr „Nieme -e” → tylko silent; filtr Ms → tylko Ms'
         t03()
 
         @check('T04', 'Filtrowanie zestawów lekturowych i tematycznych')
@@ -632,7 +601,7 @@ def run_all(base, check_links):
             assert 'Jeszcze nie tym razem' in txt and '3 / 5' in txt and 'Ćwicz ten typ' in txt, txt[:300]
             stored = page.evaluate("() => JSON.parse(localStorage.getItem('onoma-logos-fr-v2')).passed")
             assert stored['silent'] == {'ok': True, 'best': 5} and stored['con'] == {'ok': False, 'best': 3}, stored
-            page.reload(); page.wait_for_selector('#main .maprow')
+            page.goto(base); page.wait_for_selector('#main .maprow')
             assert 'Zaliczone działy: 1 z 13' in page.inner_text('#main')
             assert '✓ Zaliczono' in page.inner_text('#rule-silent')
             # odsyłacz do reguły angielskiej i osobne zaliczenia
@@ -653,7 +622,7 @@ def run_all(base, check_links):
             page.evaluate("() => start('train')")
             pos = page.evaluate("() => ({main: document.querySelector('#main').getBoundingClientRect().top + scrollY, h: innerHeight, ans: document.querySelector('#ans').getBoundingClientRect().bottom + scrollY})")
             assert pos['main'] < pos['h'] / 2 and pos['ans'] < pos['h'], pos
-            assert 'Liceum' in page.inner_text('#setSum')
+            assert 'Wszystkie' in page.inner_text('#setSum')
             page.set_viewport_size({'width': 1280, 'height': 900})
             return 'start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od %d px, pole odpowiedzi kończy się na %d px' % (pos['main'], pos['ans'])
         t19()
@@ -700,6 +669,29 @@ def run_all(base, check_links):
             ctx.close()
             return 'cam → Camus; karta: 5 przypadków z pytaniami, zasada i źródło; shell → Shelley (przełącza na angielskie); nazwisko spoza bazy → komunikat; formularz: POST {lang, kind, first, last, work}, walidacja tytułu'
         t20()
+
+        @check('T21', 'Nawigacja: Wstecz przeglądarki, odświeżenie, wyjście z testu działu; jeden wspólny poziom')
+        def t21():
+            fresh(page, base, view=None)
+            assert page.evaluate("() => level()") == 'lo' and not page.locator('#level').is_visible()
+            set_lang(page, 'en')
+            page.click('#nav button[data-view=learn]')
+            page.locator('#rule-en_ay button', has_text='Test działu').click()
+            assert page.evaluate("() => view") == 'unit' and page.url.endswith('#test-en_ay'), page.url
+            page.reload(); page.wait_for_selector('#main .panel')
+            assert page.evaluate("() => [view, unitType]") == ['unit', 'en_ay'], 'odświeżenie zgubiło test'
+            page.click('#exitBtn'); page.wait_for_timeout(300)
+            assert page.evaluate("() => view") != 'unit', 'Przerwij test nie działa'
+            page.locator('#nav button[data-view=train]').click()
+            page.locator('#nav button[data-view=dictionary]').click()
+            page.go_back(); page.wait_for_timeout(300)
+            assert page.evaluate("() => view") == 'train', page.evaluate("() => view")
+            page.go_back(); page.wait_for_timeout(300)
+            v1 = page.evaluate("() => view")
+            page.go_forward(); page.wait_for_timeout(300)
+            assert page.evaluate("() => view") == 'train'
+            return 'test działu z Reguł → #test-en_ay; odświeżenie zostaje w teście; „Przerwij test” wraca; Wstecz/Dalej przeglądarki przełączają sekcje (%s ↔ train); poziom wspólny (lo), wybór ścieżki ukryty' % v1
+        t21()
 
         browser.close()
 

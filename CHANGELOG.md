@@ -1,5 +1,11 @@
 # Zmiany
 
+## 0.7.2 — 07.12.2026
+
+- **Nawigacja:** każda sekcja i test działu mają własny adres (`#train`, `#learn`, `#test-en_ay` …); przycisk Wstecz/Dalej przeglądarki przełącza sekcje, odświeżenie zostaje w bieżącym miejscu; w teście działu i diagnozie przycisk „Przerwij test”.
+- **Jeden wspólny poziom** (pełny bank, dawne „Liceum”); wybór ścieżki ukryty, ścieżka „Szkoła podstawowa” wstrzymana.
+- Testy: E2E T21 (Wstecz/Dalej, odświeżenie w teście, przerwanie testu, wspólny poziom); usunięte testy ścieżek.
+
 ## 0.7.1 — 05.12.2026
 
 - **Zgłoszenia włączone:** arkusz Google „ONOMA LOGOS — zgłoszenia” + Apps Script (aplikacja internetowa) na koncie właściciela; adres w `index.html`. Formularz „Zaproponuj” i przycisk przy nazwisku spoza bazy są widoczne. Każde zgłoszenie: wiersz ze statusem „do zatwierdzenia” i e-mail. Sprawdzone zgłoszeniem testowym ze strony (polskie znaki poprawne), wiersze testowe usunięte.
