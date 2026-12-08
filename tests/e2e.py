@@ -311,7 +311,7 @@ def run_all(base, check_links):
             page.click('text=Podpowiedź')
             assert 'Wskazówka 1' in page.inner_text('#feedback')
             # Poprawianie błędu: właściwy przypadek z błędem zapisu; błędna końcówka rzadziej
-            stat = page.evaluate("""() => { const r = people.flatMap(p => cases.slice(0, p[5].length).map((c,j) => { const q = {id:p[0]+'-'+j+'|edit', p, c, j, correct:p[5][j], kind:'edit'}; const w = wrongForm(q); return {w, c:p[5][j], end:p[5].some(f => norm(f)===norm(w))}; }));
+            stat = page.evaluate("""() => { const r = people.flatMap(p => cases.slice(0, p[5].length).filter((c,j) => p[5][j]).map((c) => { const j = cases.indexOf(c); const q = {id:p[0]+'-'+j+'|edit', p, c, j, correct:p[5][j], kind:'edit'}; const w = wrongForm(q); return {w, c:p[5][j], end:p[5].some(f => norm(f)===norm(w))}; }));
                 return {n:r.length, same:r.filter(x => norm(x.w)===norm(x.c)).length, end:r.filter(x => x.end).length}; }""")
             assert stat['same'] == 0, stat
             assert 0.05 <= stat['end'] / stat['n'] <= 0.30, stat
@@ -787,6 +787,33 @@ def run_all(base, check_links):
             n = page.evaluate("() => people.filter(p => p[1] === 'im').length")
             return '%d imion; 13 działów; wołacz w treningu przyjęty; Odmień: Piotr → Piotrze, Maria Skłodowska → Marii Skłodowskiej; nazwiska bez wołacza' % n
         t24()
+
+        @check('T25', 'Liczba mnoga: zadania lm. M. i lm. D. w nazwiskach polskich (wpisywanie i wybór), brak w innych modułach')
+        def t25():
+            fresh(page, base, view=None)
+            page.click('.modsw button[data-grp=pl]'); page.wait_for_selector('#main .panel')
+            page.click('#nav button[data-view=train]')
+            n = page.evaluate("() => items().filter(q => q.c[0].endsWith(' lm')).length")
+            assert n >= 160, n
+            assert not page.evaluate("() => items().some(q => !q.correct)")
+            set_mode(page, 'write')
+            page.evaluate("() => { const q = items().find(q => q.p[0] === 'pl_kowalski' && q.c[0] === 'M lm'); queue = [{...q, id: q.id + '|write', kind: 'write'}]; idx = 0; reset(); render(); }")
+            assert 'Przyszli państwo' in page.inner_text('#main')
+            answer(page, 'Kowalscy')
+            assert '✓' in page.inner_text('#feedback'), page.inner_text('#feedback')
+            page.evaluate("() => { const q = items().find(q => q.p[0] === 'pl_nowak' && q.c[0] === 'D lm'); queue = [{...q, id: q.id + '|write', kind: 'write'}]; idx = 0; reset(); render(); }")
+            answer(page, 'Nowakowie')
+            assert '✓' not in page.inner_text('#feedback'), 'zła forma przyjęta'
+            opts = page.evaluate("() => { const q = items().find(q => q.p[0] === 'pl_nowak' && q.c[0] === 'D lm'); return choices({...q, kind: 'choice'}); }")
+            assert 'Nowaków' in opts and len(set(opts)) == 4, opts
+            page.click('.modsw button[data-grp=obce]'); page.wait_for_selector('#main .panel')
+            for l in ('fr', 'en', 'de'):
+                set_lang(page, l)
+                assert not page.evaluate("() => items().some(q => q.c[0].endsWith(' lm'))"), l
+            page.click('.modsw button[data-grp=imiona]'); page.wait_for_selector('#main .panel')
+            assert not page.evaluate("() => items().some(q => q.c[0].endsWith(' lm'))"), 'im'
+            return '%d zadań l. mn.; Kowalscy przyjęte, Nowakowie w D. odrzucone; wybór: %s' % (n, ' / '.join(opts))
+        t25()
 
         browser.close()
 

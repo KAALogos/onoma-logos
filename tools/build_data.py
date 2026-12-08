@@ -72,6 +72,15 @@ def split_variants(value):
     return forms if forms else ''
 
 
+def forms_of(r):
+    """Formy do ćwiczeń: D, C, B, N, Ms; W (wołacz), gdy podany; lm. M. i lm. D. na pozycjach 6–7
+    (gdy brak wołacza, pozycja 5 jest pusta)."""
+    forms = [r[c] for c in CASES] + ([r['W']] if r['W'].strip() else [])
+    if r['lm_M'].strip() and r['lm_D'].strip():
+        forms += [''] * (6 - len(forms)) + [r['lm_M'], r['lm_D']]
+    return forms
+
+
 def generate(rows, consts):
     """Zwraca (people, meta, pending) w formacie aplikacji."""
     rules, groups = consts['rules'], consts['groups']
@@ -83,7 +92,7 @@ def generate(rows, consts):
         group_codes = [label_to_group[g.strip()] for g in r['zestawy'].split('|') if g.strip()]
         if r['oceniane'] == 'tak':
             people.append([r['ID'], lang, r['osoba lub postać'], r['nazwisko / nazwa'],
-                           title_to_type[r['typ fleksyjny']], [r[c] for c in CASES] + ([r['W']] if r['W'].strip() else []),
+                           title_to_type[r['typ fleksyjny']], forms_of(r),
                            r['rodzaj'], group_codes[0], r['wymowa'], split_variants(r['warianty'])])
             meta[r['ID']] = {'groups': group_codes, 'occ': split_codes(r['źródło występowania']),
                              'norm': split_codes(r['źródło fleksji']), 'status': r['status']}

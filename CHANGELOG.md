@@ -1,5 +1,11 @@
 # Zmiany
 
+## 0.11.0 — 09.12.2026
+
+- **Liczba mnoga:** w nazwiskach polskich dwa nowe przypadki do ćwiczeń — mianownik l. mn. („Przyszli państwo Kowalscy”) i dopełniacz l. mn. („Nie ma dziś państwa Nowaków”). 83 nazwiska męskie, 166 zadań; działa we wpisywaniu, wyborze, poprawianiu i teście działu. Przypadki można wyłączyć w ustawieniach (M lm, D lm).
+- Dane: formy l. mn. na pozycjach 6–7 tablicy form (`forms_of` w `tools/build_data.py`); karta Odmień bez zmian.
+- Testy: regularność l. mn. (M. -owie / D. -ów, przymiotnikowe D. -ich), E2E T25.
+
 ## 0.10.0 — 08.12.2026
 
 - **Imiona:** nowy moduł (przełącznik u góry: Imiona). 159 haseł w 13 działach: męskie z -e i z -u w miejscowniku i wołaczu, z e ruchomym (Paweł → Pawła, Pawle), na -y / -i (Jerzy → Jerzego), na -a, na -o (Bruno → Brunona, wariant Bruna), zdrobnienia męskie i żeńskie (Jaś → Jasiu, Zosia → Zosiu), żeńskie na -a, na -ia / -ja (Maria → Marii, Mario), bez końcowego -a, imiona obce (Jacques → Jacques’a, z Jakiem), połączenia imię + nazwisko (Maria Skłodowska → Marii Skłodowskiej). Zestawy: imiona męskie, żeńskie, zdrobnienia, bohaterowie lektur, imiona obce.

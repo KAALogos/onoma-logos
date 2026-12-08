@@ -3,7 +3,7 @@
   "id": "ENV",
   "test": "Przeglądarka",
   "wynik": "PASS",
-  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:52983/"
+  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:54380/"
  },
  {
   "id": "T01",
@@ -33,7 +33,7 @@
   "id": "T05/T06",
   "test": "Mechaniki zadań: odpowiedź poprawna i błędna (5 rodzajów + diagnoza)",
   "wynik": "PASS",
-  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugo / Hugoa / Hugo’a / Hugoego); diagnoza 10 zadań, wynik 5/10 zgodny"
+  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugoego / Hugoa / Hugo’a / Hugo); diagnoza 10 zadań, wynik 5/10 zgodny"
  },
  {
   "id": "T07",
@@ -45,13 +45,13 @@
   "id": "T08",
   "test": "Informacja zwrotna adekwatna do rodzaju błędu",
   "wynik": "PASS",
-  "szczegoly": "6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź; poprawianie błędu: 3793 zadań, błędna końcówka 655 (17%), reszta błąd zapisu; Enter → Następne; Wstecz z podglądem; płeć na kliknięcie"
+  "szczegoly": "6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź; poprawianie błędu: 3959 zadań, błędna końcówka 683 (17%), reszta błąd zapisu; Enter → Następne; Wstecz z podglądem; płeć na kliknięcie"
  },
  {
   "id": "T09",
   "test": "Zapisywanie postępu i powtórka błędów",
   "wynik": "PASS",
-  "szczegoly": "błąd coty zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
+  "szczegoly": "błąd villon zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
  },
  {
   "id": "T10",
@@ -99,7 +99,7 @@
   "id": "T19",
   "test": "Mapa kompetencji jako start, test działu (próg 4/5), odsyłacze FR↔EN, ustawienia zwijane na telefonie",
   "wynik": "PASS",
-  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od 399 px, pole odpowiedzi kończy się na 740 px"
+  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od 399 px, pole odpowiedzi kończy się na 705 px"
  },
  {
   "id": "T20",
@@ -130,5 +130,11 @@
   "test": "Imiona: moduł, mapa, wołacz w treningu, karta Odmień, połączenie imię + nazwisko",
   "wynik": "PASS",
   "szczegoly": "159 imion; 13 działów; wołacz w treningu przyjęty; Odmień: Piotr → Piotrze, Maria Skłodowska → Marii Skłodowskiej; nazwiska bez wołacza"
+ },
+ {
+  "id": "T25",
+  "test": "Liczba mnoga: zadania lm. M. i lm. D. w nazwiskach polskich (wpisywanie i wybór), brak w innych modułach",
+  "wynik": "PASS",
+  "szczegoly": "166 zadań l. mn.; Kowalscy przyjęte, Nowakowie w D. odrzucone; wybór: Nowaka / Nowak / Nowakowie / Nowaków"
  }
 ]

@@ -125,6 +125,28 @@ def _():
     return '%d rekordów poza oceną' % len(unsure)
 
 
+@test('Liczba mnoga: pozycje 6–7 w ćwiczeniach, regularność M. i D.')
+def _():
+    bad = []
+    lm = [p for p in people if len(p[5]) > 6]
+    for p in lm:
+        s, f = p[3], p[5]
+        if len(f) != 8 or (p[1] != 'im' and f[5] != ''):
+            bad.append('%s: układ form %r' % (p[0], f))
+            continue
+        M, D = f[6], f[7]
+        if p[4] == 'pl_adj':
+            if D != s + 'ch':
+                bad.append('%s lm D: %s' % (p[0], D))
+        elif not (M.endswith('owie') and D == M[:-4] + 'ów'):
+            bad.append('%s lm: %s / %s' % (p[0], M, D))
+        if consts['extra'][p[0]]['lm'] != [M, D]:
+            bad.append('%s: extra ≠ formy' % p[0])
+    assert not bad, '; '.join(bad)
+    assert len(lm) >= 80, len(lm)
+    return '%d nazwisk z liczbą mnogą' % len(lm)
+
+
 @test('Regularność form względem typu fleksyjnego')
 def _():
     bad = []
