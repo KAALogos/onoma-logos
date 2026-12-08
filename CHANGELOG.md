@@ -1,5 +1,13 @@
 # Zmiany
 
+## 0.9.0 — 08.12.2026
+
+- **Nazwiska polskie:** nowy moduł (przełącznik u góry: Nazwiska obce · Nazwiska polskie). 129 nazwisk, 8 działów: końcowa spółgłoska, zmiana tematu (Dudek → Dudka, Kozioł / Kozła), przymiotnikowe (-ski, -cki, -y), końcowe -a, końcowe -o (Kościuszko → Kościuszki), żeńskie przymiotnikowe, nieodmienne nazwiska kobiet, -owa / -ówna / -ina / -anka. Zestawy: lektury (Pan Tadeusz, Trylogia, Lalka, Przedwiośnie, Wesele, Chłopi, Ferdydurke), pisarze, historia, nauka, kultura, sport, nazwiska częste.
+- Odmień pokazuje też liczbę mnogą (państwo Nowakowie, Nowaków) i formę żeńską.
+- Szkielet: rejestr modułów (LANGS, MODGROUPS) — przełącznik generowany z rejestru; nawigacja dwupoziomowa (grupa → język). Nowe kolumny banku: lm_M, lm_D, forma_zenska (blok `extra`). Ogólny import banków od GPT: `tools/import_gpt.py`.
+- Polska szata: biel i czerwień.
+- Testy: regularność form PL, E2E T23.
+
 ## 0.8.0 — 07.12.2026
 
 - **Nazwiska niemieckie:** trzeci język w przełączniku (Francuskie · Angielskie · Niemieckie). 110 nazwisk (104 oceniane, 16 potwierdzonych źródłem), 7 działów: spółgłoska na końcu, ruchome e w -el, wymawiane -e, końcowe -i, końcowe -a, von/zu/van, nazwiska kobiet. Zestawy: filozofowie, pisarze, kompozytorzy, historia i polityka, nauka, sztuka i film, sport, *Proces*, *Lalka*, *Blaszany bębenek*.

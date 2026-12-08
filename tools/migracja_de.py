@@ -56,7 +56,7 @@ def main():
     w.writerows(body)
     for r in src:
         d = row(r)
-        w.writerow([d[c] for c in header])
+        w.writerow([d.get(c, '') for c in header])
     with open(CSV_PATH, 'w', encoding='utf-8', newline='') as f:
         f.write(('\ufeff' if bom else '') + out.getvalue())
     print('DE: %d rekordów (%d ocenianych)' % (len(src), sum(r['status_weryfikacji'] != 'niepewny' for r in src)))

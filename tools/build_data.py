@@ -7,6 +7,7 @@ W index.html trzy wiersze są generowane i NIE wolno ich edytować ręcznie:
     const people=[...];   rekordy oceniane automatycznie (oceniane=tak)
     const meta={...};     zestawy, źródła i status weryfikacji rekordów ocenianych
     const pending=[...];  indeks badawczy: rekordy nieoceniane (oceniane=nie)
+    const extra={...};    liczba mnoga (lm_M, lm_D) i forma żeńska rekordów ocenianych, gdy podane
 Reguły (rules), zestawy (groups) i źródła (sources) pozostają w index.html.
 
 Użycie (z katalogu repozytorium):
@@ -15,6 +16,7 @@ Użycie (z katalogu repozytorium):
     python -I tools/build_data.py --audit-v02  # policz stan archiwum v0.2
 """
 import csv
+import io
 import json
 import os
 import sys
@@ -25,16 +27,17 @@ HTML_PATH = os.path.join(ROOT, 'index.html')
 CASES = ['D', 'C', 'B', 'N', 'Ms']
 COLUMNS = ['ID', 'osoba lub postać', 'nazwisko / nazwa', 'rodzaj', 'zestawy', 'typ fleksyjny',
            'D', 'C', 'B', 'N', 'Ms', 'źródło występowania', 'źródło fleksji', 'status',
-           'wymowa', 'oceniane', 'status_weryfikacji', 'podstawa_weryfikacji', 'korekta', 'warianty', 'jezyk']
+           'wymowa', 'oceniane', 'status_weryfikacji', 'podstawa_weryfikacji', 'korekta', 'warianty', 'jezyk',
+           'lm_M', 'lm_D', 'forma_zenska']
 STATUSES = {'potwierdzony_zrodlem', 'zgodny_z_regula', 'niepewny', 'indeks'}
-GENERATED = ('people', 'meta', 'pending')
+GENERATED = ('people', 'meta', 'pending', 'extra')
 
 
 def read_html_consts(path):
     lines = open(path, encoding='utf-8').read().split('\n')
     out = {}
     for i, line in enumerate(lines):
-        for name in ('rules', 'people', 'groups', 'meta', 'sources', 'pending'):
+        for name in ('rules', 'people', 'groups', 'meta', 'sources', 'pending', 'extra'):
             prefix = 'const ' + name + '='
             if line.startswith(prefix):
                 out[name] = json.loads(line[len(prefix):].rstrip(';'))
@@ -55,12 +58,12 @@ def split_codes(value):
     return [c.strip() for c in value.split(',') if c.strip()]
 
 
-LANGS = ('fr', 'en', 'de')
+LANGS = ('fr', 'en', 'de', 'pl')
 
 
 def lang_of(key):
-    """Język typu fleksyjnego lub zestawu: przedrostek en_ (angielskie) lub de_ (niemieckie)."""
-    return key[:2] if key.startswith(('en_', 'de_')) else 'fr'
+    """Język typu fleksyjnego lub zestawu: przedrostek xx_ z LANGS (bez przedrostka = francuskie)."""
+    return key[:2] if key[2:3] == '_' and key[:2] in LANGS else 'fr'
 
 
 def split_variants(value):
@@ -72,7 +75,7 @@ def split_variants(value):
 def generate(rows, consts):
     """Zwraca (people, meta, pending) w formacie aplikacji."""
     rules, groups = consts['rules'], consts['groups']
-    people, meta, pending = [], {}, []
+    people, meta, pending, extra = [], {}, [], {}
     for r in rows:
         lang = r['jezyk']
         title_to_type = {x['title']: k for k, x in rules.items() if lang_of(k) == lang}
@@ -84,6 +87,8 @@ def generate(rows, consts):
                            r['rodzaj'], group_codes[0], r['wymowa'], split_variants(r['warianty'])])
             meta[r['ID']] = {'groups': group_codes, 'occ': split_codes(r['źródło występowania']),
                              'norm': split_codes(r['źródło fleksji']), 'status': r['status']}
+            if r['lm_M'] or r['forma_zenska']:
+                extra[r['ID']] = {'lm': [r['lm_M'], r['lm_D']], 'f': r['forma_zenska']}
         else:
             kind = r['rodzaj'] if r['rodzaj'] not in ('m', 'f') else 'nazwisko'
             item = {'name': r['osoba lub postać'], 's': r['nazwisko / nazwa'],
@@ -92,14 +97,15 @@ def generate(rows, consts):
             if lang != 'fr':
                 item['lang'] = lang
             pending.append(item)
-    return people, meta, pending
+    return people, meta, pending, extra
 
 
-def render_lines(people, meta, pending):
+def render_lines(people, meta, pending, extra):
     dump = lambda o: json.dumps(o, ensure_ascii=False)
     return {'people': 'const people=' + dump(people) + ';',
             'meta': 'const meta=' + dump(meta) + ';',
-            'pending': 'const pending=' + dump(pending) + ';'}
+            'pending': 'const pending=' + dump(pending) + ';',
+            'extra': 'const extra=' + dump(extra) + ';'}
 
 
 def validate(header, rows, consts):
@@ -163,6 +169,23 @@ def add_language_column():
     return 0
 
 
+def add_columns():
+    """Jednorazowo (0.9.0): puste kolumny lm_M, lm_D, forma_zenska na końcu każdego wiersza."""
+    text = open(CSV_PATH, encoding='utf-8', newline='').read()
+    rows = list(csv.reader(io.StringIO(text.lstrip('\ufeff')), delimiter=';'))
+    if rows[0][-1] == 'forma_zenska':
+        print('Kolumny już istnieją.')
+        return 0
+    out = io.StringIO()
+    w = csv.writer(out, delimiter=';', lineterminator='\n')
+    w.writerow(rows[0] + ['lm_M', 'lm_D', 'forma_zenska'])
+    w.writerows(r + ['', '', ''] for r in rows[1:])
+    with open(CSV_PATH, 'w', encoding='utf-8', newline='') as f:
+        f.write(('\ufeff' if text.startswith('\ufeff') else '') + out.getvalue())
+    print('Dodano 3 kolumny (%d wierszy).' % (len(rows) - 1))
+    return 0
+
+
 def build(check=False):
     header, rows = read_csv()
     lines, consts = read_html_consts(HTML_PATH)
@@ -206,6 +229,8 @@ def audit_v02():
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
+    if '--dodaj-kolumny' in sys.argv:
+        sys.exit(add_columns())
     if '--dodaj-jezyk' in sys.argv:
         sys.exit(add_language_column())
     if '--audit-v02' in sys.argv:

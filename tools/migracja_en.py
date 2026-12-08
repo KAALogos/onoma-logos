@@ -566,7 +566,7 @@ def build_rows(header):
             'status': 'Poza oceną (%s): %s' % (DATE, reason), 'wymowa': '', 'oceniane': 'nie',
             'status_weryfikacji': status, 'podstawa_weryfikacji': '', 'korekta': '', 'warianty': '', 'jezyk': 'en',
         })
-    return [[r[h] for h in header] for r in rows]
+    return [[r.get(h, '') for h in header] for r in rows]
 
 
 def main():

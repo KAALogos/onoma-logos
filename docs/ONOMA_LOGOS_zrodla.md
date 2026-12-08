@@ -41,10 +41,14 @@
 - **LEWN — Tekst:** C.S. Lewis — Opowieści z Narnii (wykaz postaci)
 - **RJPDE — Norma:** [RJP, Zasady pisowni i interpunkcji polskiej, § 10.2.2 (nazwiska niemieckie), s. 56–57](https://rjp.pan.pl/app/uploads/2025/12/2-zalacznik-do-komunikatu-po-redakcji-do-druku11-25-wersja-ostateczna-jednolita.pdf#page=57)
 - **WSO — Słownik:** [Wielki słownik ortograficzny PWN](https://sjp.pwn.pl/so/)
+- **UG — Poradnia:** [Poradnia językowa Uniwersytetu Gdańskiego — odmiana nazw własnych](https://fil.ug.edu.pl/wydzial/instytuty/instytut-filologii-polskiej/dzialalnosc-instytutu/porady-jezykowe/odmiana/nazwy-wlasne-odmiana)
+- **IJP — Słownik:** [Słownik nazwisk współcześnie w Polsce używanych, IJP PAN](https://nazwiska.ijppan.pl/)
 
 Od wersji 0.3.0 (01.12.2026) wykaz obejmuje też nazwiska anglojęzyczne. Dla nich FN to rozdział 5 i jego klucz (numery ćwiczeń podane w kolumnie `status`); RJP § 10.2.1 pkt 1–4 obejmuje nazwiska francuskie i angielskie. WOL opisuje uzus i postuluje zmianę zapisu — nie jest kodyfikacją.
 
 Od wersji 0.8.0 (07.12.2026) wykaz obejmuje nazwiska niemieckie (bank przygotowany przez GPT, cytaty RJP § 10.2.2 sprawdzone w dokumencie). WSO jest w tym banku cytowany pośrednio, przez poradnie językowe.
+
+Od wersji 0.9.0 (08.12.2026) wykaz obejmuje nazwiska polskie (bank GPT; podstawy: poradnie UG i UW, NCK, IJP PAN). Kod UW w tym banku wskazuje różne porady Poradni UW; adres konkretnej porady jest w kolumnie `status`.
 
 Rekordy bez źródła występowania oznaczono w wykazie jako „do uzupełnienia”. W wersji 0.2.1 (26.11.2026) odczytano bezpośrednio klucz ćwiczeń onomastycznych Form i norm (wyd. II); formy z niego potwierdzają m.in. Descartes’a / o Descarcie. W źródłach Logosu nie ma nowszego wydania niż II.
 

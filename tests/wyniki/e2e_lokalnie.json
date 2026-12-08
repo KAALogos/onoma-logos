@@ -3,7 +3,7 @@
   "id": "ENV",
   "test": "Przeglądarka",
   "wynik": "PASS",
-  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:55495/"
+  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:54791/"
  },
  {
   "id": "T01",
@@ -33,7 +33,7 @@
   "id": "T05/T06",
   "test": "Mechaniki zadań: odpowiedź poprawna i błędna (5 rodzajów + diagnoza)",
   "wynik": "PASS",
-  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugoa / Hugo / Hugoego / Hugo’a); diagnoza 10 zadań, wynik 5/10 zgodny"
+  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugoego / Hugo’a / Hugoa / Hugo); diagnoza 10 zadań, wynik 5/10 zgodny"
  },
  {
   "id": "T07",
@@ -45,13 +45,13 @@
   "id": "T08",
   "test": "Informacja zwrotna adekwatna do rodzaju błędu",
   "wynik": "PASS",
-  "szczegoly": "6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź; poprawianie błędu: 2230 zadań, błędna końcówka 374 (17%), reszta błąd zapisu; Enter → Następne; Wstecz z podglądem; płeć na kliknięcie"
+  "szczegoly": "6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź; poprawianie błędu: 2875 zadań, błędna końcówka 489 (17%), reszta błąd zapisu; Enter → Następne; Wstecz z podglądem; płeć na kliknięcie"
  },
  {
   "id": "T09",
   "test": "Zapisywanie postępu i powtórka błędów",
   "wynik": "PASS",
-  "szczegoly": "błąd beauseant zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
+  "szczegoly": "błąd bianchon zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
  },
  {
   "id": "T10",
@@ -69,7 +69,7 @@
   "id": "T12",
   "test": "Odsyłacze do źródeł",
   "wynik": "PASS",
-  "szczegoly": "27 unikalnych adresów w atlasie i wykazie; brak pustych i niepublicznych; dostępność sieciowa niesprawdzana w tym uruchomieniu (--links)"
+  "szczegoly": "29 unikalnych adresów w atlasie i wykazie; brak pustych i niepublicznych; dostępność sieciowa niesprawdzana w tym uruchomieniu (--links)"
  },
  {
   "id": "T15",
@@ -99,7 +99,7 @@
   "id": "T19",
   "test": "Mapa kompetencji jako start, test działu (próg 4/5), odsyłacze FR↔EN, ustawienia zwijane na telefonie",
   "wynik": "PASS",
-  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od 313 px, pole odpowiedzi kończy się na 653 px"
+  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od 357 px, pole odpowiedzi kończy się na 663 px"
  },
  {
   "id": "T20",
@@ -117,6 +117,12 @@
   "id": "T22",
   "test": "Moduł niemiecki: przełącznik, barwy, mapa, odpowiedź, Odmień, odsyłacze reguł",
   "wynik": "PASS",
-  "szczegoly": "104 nazwisk DE; czarny nagłówek; 7 działów; poprawna odpowiedź przyjęta; Odmień: Hegel → Hegla, o Heglu; reguła de_con odsyła do FR i EN; język zapamiętany"
+  "szczegoly": "104 nazwisk DE; czarny nagłówek; 7 działów; poprawna odpowiedź przyjęta; Odmień: Hegel → Hegla, o Heglu; reguła de_con odsyła do FR, EN i PL; język zapamiętany"
+ },
+ {
+  "id": "T23",
+  "test": "Nazwiska polskie: nawigacja obce/polskie, mapa, odpowiedź, liczba mnoga i warianty w Odmień",
+  "wynik": "PASS",
+  "szczegoly": "129 nazwisk PL; 8 działów; poprawna odpowiedź przyjęta; Odmień: Kozioł (lm. Koziołowie, wariant Kozłowi), Kościuszko → o Kościuszce; moduł zapamiętany; powrót do obcych → de"
  }
 ]

@@ -718,12 +718,40 @@ def run_all(base, check_links):
             page.fill('#searchName', 'Murnau'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
             go(page, 'learn')
             tw = page.locator('#rule-de_con .twin').all_inner_texts()
-            assert len(tw) == 2, tw
+            assert len(tw) == 3, tw
             page.reload(); page.wait_for_selector('#main .panel')
             assert page.evaluate("() => JL()") == 'de', 'język nie zapamiętany'
             n = page.evaluate("() => people.filter(p => p[1] === 'de').length")
-            return '%d nazwisk DE; czarny nagłówek; 7 działów; poprawna odpowiedź przyjęta; Odmień: Hegel → Hegla, o Heglu; reguła de_con odsyła do FR i EN; język zapamiętany' % n
+            return '%d nazwisk DE; czarny nagłówek; 7 działów; poprawna odpowiedź przyjęta; Odmień: Hegel → Hegla, o Heglu; reguła de_con odsyła do FR, EN i PL; język zapamiętany' % n
         t22()
+
+        @check('T23', 'Nazwiska polskie: nawigacja obce/polskie, mapa, odpowiedź, liczba mnoga i warianty w Odmień')
+        def t23():
+            fresh(page, base, view=None)
+            set_lang(page, 'de')
+            page.click('.modsw button[data-grp=pl]'); page.wait_for_selector('#main .panel')
+            assert page.evaluate("() => JL()") == 'pl'
+            assert page.locator('.langswitch').is_hidden(), 'podprzełącznik języków obcych widoczny w module polskim'
+            assert page.locator('.maprow').count() == 8
+            page.click('#nav button[data-view=train]')
+            set_mode(page, 'write')
+            assert page.evaluate("() => queue[idx].p[1]") == 'pl'
+            answer(page, page.evaluate("() => solution(queue[idx])"))
+            assert '✓' in page.inner_text('#feedback'), page.inner_text('#feedback')
+            go(page, 'dictionary')
+            page.fill('#searchName', 'Kozioł'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+            card = page.locator('#lookupCard').inner_text()
+            assert 'Koziołowie' in card and 'Kozłowi' in card and 'Koziole' in card, card
+            page.fill('#searchName', 'Kościuszko'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+            assert 'Kościuszce' in page.locator('#lookupCard').inner_text()
+            page.reload(); page.wait_for_selector('#main .panel')
+            assert page.evaluate("() => JL()") == 'pl', 'moduł nie zapamiętany'
+            page.click('.modsw button[data-grp=obce]'); page.wait_for_selector('#main .panel')
+            jl = page.evaluate("() => JL()")
+            assert jl == 'de', 'powrót do obcych nie trafia na ostatni język: ' + jl
+            n = page.evaluate("() => people.filter(p => p[1] === 'pl').length")
+            return '%d nazwisk PL; 8 działów; poprawna odpowiedź przyjęta; Odmień: Kozioł (lm. Koziołowie, wariant Kozłowi), Kościuszko → o Kościuszce; moduł zapamiętany; powrót do obcych → %s' % (n, jl)
+        t23()
 
         browser.close()
 

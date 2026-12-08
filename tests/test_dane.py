@@ -78,10 +78,10 @@ def _():
     import json
     h = lambda o: hashlib.sha256(json.dumps(o, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     fr_people = [p for p in people if p[1] == 'fr']
-    fr_meta = {k: v for k, v in meta.items() if not k.startswith(('en_', 'de_'))}
+    fr_meta = {k: v for k, v in meta.items() if not k.startswith(('en_', 'de_', 'pl_'))}
     fr_pending = [p for p in pending if p.get('lang', 'fr') == 'fr']
-    fr_rules = {k: v for k, v in consts['rules'].items() if not k.startswith(('en_', 'de_'))}
-    fr_groups = {k: v for k, v in consts['groups'].items() if not k.startswith(('en_', 'de_'))}
+    fr_rules = {k: v for k, v in consts['rules'].items() if not k.startswith(('en_', 'de_', 'pl_'))}
+    fr_groups = {k: v for k, v in consts['groups'].items() if not k.startswith(('en_', 'de_', 'pl_'))}
     base = {'people': ('0caa7a2789379408979cd1d439e6f8bc91b1f5cf3deeb78691c42782f5e9ab25', fr_people),
             'meta': ('bf5a55c3a37b80b4e9e100709d1c9c0e1104e9b35bbf8e7877f3d42368304181', fr_meta),
             'pending': ('2b8a45797e23dcce12ce00f36d52f0f91572f067ca289c15739bb8cf720c07af', fr_pending),
@@ -152,7 +152,19 @@ def _():
                'de_el': lambda: [s[:-2] + 'la', s[:-2] + 'lowi', s[:-2] + 'la', s[:-2] + 'lem', s[:-2] + 'lu'],
                'de_e': lambda: [s + 'go', s + 'mu', s + 'go', s + 'm', s + 'm'],
                'de_i': lambda: [s + 'ego', s + 'emu', s + 'ego', s + 'm', s + 'm'],
-               'de_a': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None]}[t]()
+               'de_a': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None],
+               'pl_con': econ,
+               'pl_mobile': lambda: [None, None, f[0], None, None] if f[0].endswith('a') else ['?'] * 5,
+               'pl_adj': lambda: [(s if s.endswith('i') else s[:-1]) + 'ego', (s if s.endswith('i') else s[:-1]) + 'emu',
+                                  (s if s.endswith('i') else s[:-1]) + 'ego', (s if s.endswith('i') else s[:-1] + 'y') + 'm',
+                                  (s if s.endswith('i') else s[:-1] + 'y') + 'm'],
+               'pl_female_adj': lambda: [s[:-1] + ('iej' if s[-2:-1] in 'kg' else 'ej')] * 2 + [s[:-1] + 'ą'] * 2
+                                        + [s[:-1] + ('iej' if s[-2:-1] in 'kg' else 'ej')],
+               'pl_female': lambda: [s] * 5,
+               'pl_a': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None],
+               'pl_o': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None],
+               'pl_owa': lambda: ([s[:-1] + 'ej'] * 2 + [s[:-1] + 'ą'] * 2 + [s[:-1] + 'ej']) if s.endswith('owa')
+                                 else [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None]}[t]()
         for i, e in enumerate(exp):
             if e is not None and f[i] != e:
                 bad.append('%s %s: %s ≠ %s' % (p[0], ['D', 'C', 'B', 'N', 'Ms'][i], f[i], e))
