@@ -28,7 +28,7 @@ CASES = ['D', 'C', 'B', 'N', 'Ms']
 COLUMNS = ['ID', 'osoba lub postać', 'nazwisko / nazwa', 'rodzaj', 'zestawy', 'typ fleksyjny',
            'D', 'C', 'B', 'N', 'Ms', 'źródło występowania', 'źródło fleksji', 'status',
            'wymowa', 'oceniane', 'status_weryfikacji', 'podstawa_weryfikacji', 'korekta', 'warianty', 'jezyk',
-           'lm_M', 'lm_D', 'forma_zenska']
+           'lm_M', 'lm_D', 'forma_zenska', 'W']
 STATUSES = {'potwierdzony_zrodlem', 'zgodny_z_regula', 'niepewny', 'indeks'}
 GENERATED = ('people', 'meta', 'pending', 'extra')
 
@@ -58,7 +58,7 @@ def split_codes(value):
     return [c.strip() for c in value.split(',') if c.strip()]
 
 
-LANGS = ('fr', 'en', 'de', 'pl')
+LANGS = ('fr', 'en', 'de', 'pl', 'im')
 
 
 def lang_of(key):
@@ -83,7 +83,7 @@ def generate(rows, consts):
         group_codes = [label_to_group[g.strip()] for g in r['zestawy'].split('|') if g.strip()]
         if r['oceniane'] == 'tak':
             people.append([r['ID'], lang, r['osoba lub postać'], r['nazwisko / nazwa'],
-                           title_to_type[r['typ fleksyjny']], [r[c] for c in CASES],
+                           title_to_type[r['typ fleksyjny']], [r[c] for c in CASES] + ([r['W']] if r['W'].strip() else []),
                            r['rodzaj'], group_codes[0], r['wymowa'], split_variants(r['warianty'])])
             meta[r['ID']] = {'groups': group_codes, 'occ': split_codes(r['źródło występowania']),
                              'norm': split_codes(r['źródło fleksji']), 'status': r['status']}
@@ -140,8 +140,8 @@ def validate(header, rows, consts):
                 errors.append('%s: brak podstawy weryfikacji' % rid)
         if r['status_weryfikacji'] == 'potwierdzony_zrodlem' and not split_codes(r['podstawa_weryfikacji']):
             errors.append('%s: status źródłowy bez kodu źródła' % rid)
-        if r['warianty'].strip() and len(split_variants(r['warianty'])) != len(CASES):
-            errors.append('%s: warianty muszą mieć %d form' % (rid, len(CASES)))
+        if r['warianty'].strip() and len(split_variants(r['warianty'])) != len(CASES) + bool(r['W'].strip()):
+            errors.append('%s: warianty muszą mieć tyle form, ile przypadków' % rid)
         if r['korekta'].strip() and not split_codes(r['podstawa_weryfikacji']):
             errors.append('%s: korekta bez podstawy' % rid)
         for g in r['zestawy'].split('|'):
@@ -170,19 +170,19 @@ def add_language_column():
 
 
 def add_columns():
-    """Jednorazowo (0.9.0): puste kolumny lm_M, lm_D, forma_zenska na końcu każdego wiersza."""
+    """Jednorazowo (0.10.0): pusta kolumna W (wołacz) na końcu każdego wiersza."""
     text = open(CSV_PATH, encoding='utf-8', newline='').read()
     rows = list(csv.reader(io.StringIO(text.lstrip('\ufeff')), delimiter=';'))
-    if rows[0][-1] == 'forma_zenska':
+    if rows[0][-1] == 'W':
         print('Kolumny już istnieją.')
         return 0
     out = io.StringIO()
     w = csv.writer(out, delimiter=';', lineterminator='\n')
-    w.writerow(rows[0] + ['lm_M', 'lm_D', 'forma_zenska'])
-    w.writerows(r + ['', '', ''] for r in rows[1:])
+    w.writerow(rows[0] + ['W'])
+    w.writerows(r + [''] for r in rows[1:])
     with open(CSV_PATH, 'w', encoding='utf-8', newline='') as f:
         f.write(('\ufeff' if text.startswith('\ufeff') else '') + out.getvalue())
-    print('Dodano 3 kolumny (%d wierszy).' % (len(rows) - 1))
+    print('Dodano kolumnę W (%d wierszy).' % (len(rows) - 1))
     return 0
 
 

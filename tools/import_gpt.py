@@ -3,7 +3,7 @@
 Uruchomienie: python -I tools/import_gpt.py <jezyk> <plik_nazwisk.csv> <plik_regul.csv>
 Usuwa z data/ONOMA_LOGOS_nazwiska.csv wiersze danego języka i dopisuje je z pliku GPT.
 Tytuły typów pochodzą z pliku reguł (kolumna `tytul`). Rekordy `niepewny` → indeks (bez oceny).
-Kolumny opcjonalne: lm_M, lm_D, forma_zenska.
+Kolumny opcjonalne: lm_M, lm_D, forma_zenska, W (wołacz); `imie` zamiast `nazwisko`.
 Reguły (index.html: const rules) dopisuje tools/import_gpt.py --reguly (patrz main).
 """
 import csv
@@ -41,14 +41,14 @@ def main(lang, names, rules_csv, codemap):
     for r in src:
         unsure = r['status_weryfikacji'] == 'niepewny'
         c = codes(r['podstawa'], codemap)
-        d = {'ID': r['ID'], 'osoba lub postać': r['osoba'], 'nazwisko / nazwa': r['nazwisko'],
+        d = {'ID': r['ID'], 'osoba lub postać': r['osoba'], 'nazwisko / nazwa': r.get('nazwisko') or r['imie'],
              'rodzaj': 'f' if r['rodzaj'] in ('k', 'f') else 'm', 'zestawy': r['zestawy'],
              'typ fleksyjny': titles[r['typ']], 'D': r['D'], 'C': r['C'], 'B': r['B'], 'N': r['N'], 'Ms': r['Ms'],
              'źródło występowania': '', 'źródło fleksji': c, 'status': 'Sprawdzono: ' + r['uzasadnienie'],
              'wymowa': r.get('wymowa', ''), 'oceniane': 'nie' if unsure else 'tak',
              'status_weryfikacji': r['status_weryfikacji'], 'podstawa_weryfikacji': c, 'korekta': '',
              'warianty': '' if unsure else r.get('warianty', ''), 'jezyk': lang,
-             'lm_M': r.get('lm_M', ''), 'lm_D': r.get('lm_D', ''), 'forma_zenska': r.get('forma_zenska', '')}
+             'lm_M': r.get('lm_M', ''), 'lm_D': r.get('lm_D', ''), 'forma_zenska': r.get('forma_zenska', ''), 'W': r.get('W', '')}
         w.writerow([d.get(h, '') for h in header])
     with open(CSV_PATH, 'w', encoding='utf-8', newline='') as f:
         f.write(('﻿' if text.startswith('﻿') else '') + out.getvalue())

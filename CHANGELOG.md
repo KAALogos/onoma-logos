@@ -1,5 +1,13 @@
 # Zmiany
 
+## 0.10.0 — 08.12.2026
+
+- **Imiona:** nowy moduł (przełącznik u góry: Imiona). 159 haseł w 13 działach: męskie z -e i z -u w miejscowniku i wołaczu, z e ruchomym (Paweł → Pawła, Pawle), na -y / -i (Jerzy → Jerzego), na -a, na -o (Bruno → Brunona, wariant Bruna), zdrobnienia męskie i żeńskie (Jaś → Jasiu, Zosia → Zosiu), żeńskie na -a, na -ia / -ja (Maria → Marii, Mario), bez końcowego -a, imiona obce (Jacques → Jacques’a, z Jakiem), połączenia imię + nazwisko (Maria Skłodowska → Marii Skłodowskiej). Zestawy: imiona męskie, żeńskie, zdrobnienia, bohaterowie lektur, imiona obce.
+- Nowy przypadek: wołacz (kolumna `W`, zadania „Dzień dobry, …”) — tylko tam, gdzie bank go podaje.
+- Odmień: dokładne dopasowanie hasła ma pierwszeństwo (Maria Skłodowska → połączenie, nie samo imię).
+- Pierre w indeksie (miejscownik bez potwierdzenia w źródle).
+- Testy: regularność form imion, E2E T24.
+
 ## 0.9.0 — 08.12.2026
 
 - **Nazwiska polskie:** nowy moduł (przełącznik u góry: Nazwiska obce · Nazwiska polskie). 129 nazwisk, 8 działów: końcowa spółgłoska, zmiana tematu (Dudek → Dudka, Kozioł / Kozła), przymiotnikowe (-ski, -cki, -y), końcowe -a, końcowe -o (Kościuszko → Kościuszki), żeńskie przymiotnikowe, nieodmienne nazwiska kobiet, -owa / -ówna / -ina / -anka. Zestawy: lektury (Pan Tadeusz, Trylogia, Lalka, Przedwiośnie, Wesele, Chłopi, Ferdydurke), pisarze, historia, nauka, kultura, sport, nazwiska częste.

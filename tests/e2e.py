@@ -311,7 +311,7 @@ def run_all(base, check_links):
             page.click('text=Podpowiedź')
             assert 'Wskazówka 1' in page.inner_text('#feedback')
             # Poprawianie błędu: właściwy przypadek z błędem zapisu; błędna końcówka rzadziej
-            stat = page.evaluate("""() => { const r = people.flatMap(p => cases.map((c,j) => { const q = {id:p[0]+'-'+j+'|edit', p, c, j, correct:p[5][j], kind:'edit'}; const w = wrongForm(q); return {w, c:p[5][j], end:p[5].some(f => norm(f)===norm(w))}; }));
+            stat = page.evaluate("""() => { const r = people.flatMap(p => cases.slice(0, p[5].length).map((c,j) => { const q = {id:p[0]+'-'+j+'|edit', p, c, j, correct:p[5][j], kind:'edit'}; const w = wrongForm(q); return {w, c:p[5][j], end:p[5].some(f => norm(f)===norm(w))}; }));
                 return {n:r.length, same:r.filter(x => norm(x.w)===norm(x.c)).length, end:r.filter(x => x.end).length}; }""")
             assert stat['same'] == 0, stat
             assert 0.05 <= stat['end'] / stat['n'] <= 0.30, stat
@@ -752,6 +752,41 @@ def run_all(base, check_links):
             n = page.evaluate("() => people.filter(p => p[1] === 'pl').length")
             return '%d nazwisk PL; 8 działów; poprawna odpowiedź przyjęta; Odmień: Kozioł (lm. Koziołowie, wariant Kozłowi), Kościuszko → o Kościuszce; moduł zapamiętany; powrót do obcych → %s' % (n, jl)
         t23()
+
+        @check('T24', 'Imiona: moduł, mapa, wołacz w treningu, karta Odmień, połączenie imię + nazwisko')
+        def t24():
+            fresh(page, base, view=None)
+            page.click('.modsw button[data-grp=imiona]'); page.wait_for_selector('#main .panel')
+            assert page.evaluate("() => JL()") == 'im'
+            assert page.locator('.langswitch').is_hidden()
+            n_rules = page.locator('.maprow').count()
+            assert n_rules == 13, n_rules
+            assert 'imion' in page.title(), page.title()
+            page.click('#nav button[data-view=train]')
+            set_mode(page, 'write')
+            assert page.evaluate("() => queue[idx].p[1]") == 'im'
+            assert page.evaluate("() => items().some(q => q.c[0] === 'W')"), 'brak pytań o wołacz'
+            assert not page.evaluate("() => items().some(q => !q.correct)"), 'pytanie bez formy'
+            page.evaluate("() => { const q = items().find(q => q.c[0] === 'W'); queue = [{...q, id: q.id + '|write', kind: 'write'}]; idx = 0; reset(); render(); }")
+            assert page.evaluate("() => queue[idx].c[0]") == 'W'
+            assert 'Dzień dobry,' in page.inner_text('#main')
+            answer(page, page.evaluate("() => solution(queue[idx])"))
+            assert '✓' in page.inner_text('#feedback'), page.inner_text('#feedback')
+            go(page, 'dictionary')
+            page.fill('#searchName', 'Piotr'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+            card = page.locator('#lookupCard').inner_text()
+            assert 'Piotrze' in card and 'Piotrowi' in card, card
+            page.fill('#searchName', 'Maria Skłodowska'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+            card = page.locator('#lookupCard').inner_text()
+            assert 'Marii Skłodowskiej' in card, card
+            page.reload(); page.wait_for_selector('#main .panel')
+            assert page.evaluate("() => JL()") == 'im'
+            page.click('.modsw button[data-grp=pl]'); page.wait_for_selector('#main .panel')
+            assert page.evaluate("() => JL()") == 'pl'
+            assert not page.evaluate("() => items().some(q => q.c[0] === 'W')"), 'wołacz w nazwiskach'
+            n = page.evaluate("() => people.filter(p => p[1] === 'im').length")
+            return '%d imion; 13 działów; wołacz w treningu przyjęty; Odmień: Piotr → Piotrze, Maria Skłodowska → Marii Skłodowskiej; nazwiska bez wołacza' % n
+        t24()
 
         browser.close()
 
