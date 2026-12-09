@@ -1,5 +1,14 @@
 # Zmiany
 
+## 0.13.0 — 09.12.2026
+
+- **Nazwiska rosyjskie:** 85 nazwisk w 9 działach — -ow / -ew / -in / -yn (Czechow → o Czechowie, Puszkin), przymiotnikowe (Dostojewski, Gorki, Bezdomny → Bezdomnego), -skoj / -ckoj (Trubieckoj → Trubieckiego), -oj / -aj (Tołstoj → o Tołstoju), inna spółgłoska (Gogol → o Gogolu), męskie na -a, nazwiska kobiet: przymiotnikowe (Achmatowa → Achmatowej), rzeczownikowe (Rodnina → Rodninie), nieodmienne (Netrebko). Bohaterowie lektur: Raskolnikow, Swidrygajłow, Cziczikow, Chlestakow, Berlioz, Bezdomny.
+- **Nazwiska ukraińskie:** 88 nazwisk w 6 działach — -ko / -enko (Szewczenko → o Szewczence, Franko → o France), spółgłoska (Usyk → Usykiem), przymiotnikowe (Zełenski, Chmielnicki), męskie na -a (Bandera, Mazepa), nazwiska kobiet odmienne (Ukrainka → Ukrainki) i nieodmienne (Kostenko).
+- Korekta banku GPT: przymiotnikowe na -y — Bezdomnego, Biełego, Myrnego, Chwylowego, Załużnego (GPT podał -yego).
+- Szaty: ukraińska (błękit i żółć), rosyjska neutralna (grafit, karmazyn, Palatino).
+- Przełącznik języków zawija się do dwóch rzędów także na tabletach.
+- Testy: regularność form RU/UK, E2E T27.
+
 ## 0.12.0 — 09.12.2026
 
 - **Nazwiska włoskie:** 84 nazwiska w 7 działach — końcowe -i (Puccini → Pucciniego, Botticelli → Botticellego), -o (Caruso → Carusa, o Carusie), -e (Morricone → Morriconego), -a (Volta → o Volcie), nieodmienne (Eco, Fo, Viganò), z cząstką (De Sica → De Siki, da Vinci), nazwiska kobiet.

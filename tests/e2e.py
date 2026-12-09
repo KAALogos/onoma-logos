@@ -718,11 +718,11 @@ def run_all(base, check_links):
             page.fill('#searchName', 'Murnau'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
             go(page, 'learn')
             tw = page.locator('#rule-de_con .twin').all_inner_texts()
-            assert len(tw) == 4, tw
+            assert len(tw) == page.evaluate("() => twins('de_con').length") >= 4, tw
             page.reload(); page.wait_for_selector('#main .panel')
             assert page.evaluate("() => JL()") == 'de', 'język nie zapamiętany'
             n = page.evaluate("() => people.filter(p => p[1] === 'de').length")
-            return '%d nazwisk DE; czarny nagłówek; 7 działów; poprawna odpowiedź przyjęta; Odmień: Hegel → Hegla, o Heglu; reguła de_con odsyła do FR, EN, ES i PL; język zapamiętany' % n
+            return '%d nazwisk DE; czarny nagłówek; 7 działów; poprawna odpowiedź przyjęta; Odmień: Hegel → Hegla, o Heglu; reguła de_con odsyła do pozostałych języków; język zapamiętany' % n
         t22()
 
         @check('T23', 'Nazwiska polskie: nawigacja obce/polskie, mapa, odpowiedź, liczba mnoga i warianty w Odmień')
@@ -849,6 +849,39 @@ def run_all(base, check_links):
             n = page.evaluate("() => [people.filter(p => p[1] === 'it').length, people.filter(p => p[1] === 'es').length]")
             return 'IT %d, ES %d nazwisk; 7 + 7 działów; czerwony nagłówek ES; Puccini → Pucciniego, Lorca → o Lorce, Franco nieodmienne; odsyłacze it_a ↔ es_a, pl_a' % tuple(n)
         t26()
+
+        @check('T27', 'Nazwiska rosyjskie i ukraińskie: przełącznik, barwy, mapa, odpowiedź, Odmień, przymiotnikowe na -y, -enko')
+        def t27():
+            fresh(page, base, view=None)
+            set_lang(page, 'ru')
+            assert page.evaluate("() => JL()") == 'ru'
+            n_ru = page.locator('.maprow').count()
+            assert n_ru == 9, n_ru
+            page.click('#nav button[data-view=train]')
+            set_mode(page, 'write')
+            assert page.evaluate("() => queue[idx].p[1]") == 'ru'
+            answer(page, page.evaluate("() => solution(queue[idx])"))
+            assert '✓' in page.inner_text('#feedback'), page.inner_text('#feedback')
+            go(page, 'dictionary')
+            page.fill('#searchName', 'Czechow'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+            assert 'Czechowie' in page.locator('#lookupCard').inner_text()
+            page.fill('#searchName', 'Bezdomny'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+            card = page.locator('#lookupCard').inner_text()
+            assert 'Bezdomnego' in card and 'Bezdomnyego' not in card, card
+            fresh(page, base, view=None)
+            set_lang(page, 'uk')
+            bg = page.evaluate("() => getComputedStyle(document.querySelector('header')).backgroundColor")
+            assert bg == 'rgb(0, 87, 183)', bg
+            n_uk = page.locator('.maprow').count()
+            assert n_uk == 6, n_uk
+            go(page, 'dictionary')
+            page.fill('#searchName', 'Szewczenko'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+            assert 'Szewczence' in page.locator('#lookupCard').inner_text()
+            page.reload(); page.wait_for_selector('#main .panel')
+            assert page.evaluate("() => JL()") == 'uk'
+            n = page.evaluate("() => [people.filter(p => p[1] === 'ru').length, people.filter(p => p[1] === 'uk').length]")
+            return 'RU %d, UK %d nazwisk; 9 + 6 działów; niebieski nagłówek UK; Czechow → o Czechowie, Bezdomny → Bezdomnego, Szewczenko → o Szewczence' % tuple(n)
+        t27()
 
         browser.close()
 

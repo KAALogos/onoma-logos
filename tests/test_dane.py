@@ -78,10 +78,10 @@ def _():
     import json
     h = lambda o: hashlib.sha256(json.dumps(o, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     fr_people = [p for p in people if p[1] == 'fr']
-    fr_meta = {k: v for k, v in meta.items() if not k.startswith(('en_', 'de_', 'pl_', 'im_', 'it_', 'es_'))}
+    fr_meta = {k: v for k, v in meta.items() if not k.startswith(('en_', 'de_', 'pl_', 'im_', 'it_', 'es_', 'ru_', 'uk_'))}
     fr_pending = [p for p in pending if p.get('lang', 'fr') == 'fr']
-    fr_rules = {k: v for k, v in consts['rules'].items() if not k.startswith(('en_', 'de_', 'pl_', 'im_', 'it_', 'es_'))}
-    fr_groups = {k: v for k, v in consts['groups'].items() if not k.startswith(('en_', 'de_', 'pl_', 'im_', 'it_', 'es_'))}
+    fr_rules = {k: v for k, v in consts['rules'].items() if not k.startswith(('en_', 'de_', 'pl_', 'im_', 'it_', 'es_', 'ru_', 'uk_'))}
+    fr_groups = {k: v for k, v in consts['groups'].items() if not k.startswith(('en_', 'de_', 'pl_', 'im_', 'it_', 'es_', 'ru_', 'uk_'))}
     base = {'people': ('0caa7a2789379408979cd1d439e6f8bc91b1f5cf3deeb78691c42782f5e9ab25', fr_people),
             'meta': ('bf5a55c3a37b80b4e9e100709d1c9c0e1104e9b35bbf8e7877f3d42368304181', fr_meta),
             'pending': ('2b8a45797e23dcce12ce00f36d52f0f91572f067ca289c15739bb8cf720c07af', fr_pending),
@@ -198,6 +198,19 @@ def _():
                'es_con': econ, 'it_fixed': lambda: [s] * 5,
                'it_female': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None] if s.endswith('a') else [s] * 5,
                'es_female': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None] if s.endswith('a') else [s] * 5,
+               'ru_ow': econ, 'ru_con': econ, 'uk_con': lambda: [None] * 5 if s.endswith('ś') else econ(),
+               'ru_oj': lambda: [s + 'a', s + 'owi', s + 'a', s + 'em', s + 'u'],
+               'ru_adj': lambda: [(s if s.endswith('i') else s[:-1]) + 'ego', (s if s.endswith('i') else s[:-1]) + 'emu',
+                                  (s if s.endswith('i') else s[:-1]) + 'ego', s + 'm', s + 'm'],
+               'uk_adj': lambda: [(s if s.endswith('i') else s[:-1]) + 'ego', (s if s.endswith('i') else s[:-1]) + 'emu',
+                                  (s if s.endswith('i') else s[:-1]) + 'ego', s + 'm', s + 'm'],
+               'ru_a': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None],
+               'uk_a': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None],
+               'ru_female_noun': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None],
+               'ru_female_adj': lambda: [None, None, s[:-1] + 'ą', s[:-1] + 'ą', None],
+               'uk_female_adj': lambda: [None, None, None, s[:-1] + 'ą', None],
+               'ru_female': lambda: [s] * 5, 'uk_female': lambda: [s] * 5,
+               'uk_ko': lambda: [s[:-1] + 'i', s[:-2] + 'ce', s[:-1] + 'ę', s[:-1] + 'ą', s[:-2] + 'ce'],
                'im_m_e': lambda: [s + 'a', s + 'owi', s + 'a', s + ('iem' if kg else 'em'), None, None],
                'im_m_u': lambda: [s + 'a', s + 'owi', s + 'a', s + ('iem' if kg else 'em'), s + 'u', s + 'u'],
                'im_m_mobile': lambda: [None, None, f[0], None, None, None],
