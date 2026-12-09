@@ -1,5 +1,14 @@
 # Zmiany
 
+## 0.14.0 — 09.12.2026
+
+- **Nazwiska węgierskie:** 62 nazwiska w 7 działach — spółgłoska (Liszt → o Liszcie, Bartók → Bartókiem), dwuznak -ly, -ny, -gy (Nagy → Nagya, o Nagyu; Kodály), -i / -y (Petőfi → Petőfiego, Horthy → Horthyego), -a (Varga → o Vardze), spolszczone (Batory → Batorego, Nemeczek → Nemeczka), nazwiska kobiet (Karikó, Szabó bez odmiany).
+- **Nazwiska czeskie:** 64 nazwiska w 6 działach — spółgłoska (Dvořák → o Dvořáku), ruchome e (Čapek → o Čapku, Havel → Havla), -a (Kundera → o Kunderze, Mácha → o Másze), przymiotnikowe (Novotný → Novotnego, Komeński), nazwiska kobiet na -ová / -á (Navrátilová → Navrátilovej, Ledecká → Ledeckiej) i inne.
+- Korekta banku GPT: Dózsa → Dózsy w celowniku i miejscowniku.
+- Szaty: węgierska (czerwień, biel, zieleń), czeska (błękit i czerwień).
+- Przełącznik języków: na telefonie skróty (fr., ang., …, czes.) z pełną nazwą dla czytników ekranu; na tablecie po 5 w rzędzie.
+- Testy: regularność form HU/CS, E2E T28.
+
 ## 0.13.0 — 09.12.2026
 
 - **Nazwiska rosyjskie:** 85 nazwisk w 9 działach — -ow / -ew / -in / -yn (Czechow → o Czechowie, Puszkin), przymiotnikowe (Dostojewski, Gorki, Bezdomny → Bezdomnego), -skoj / -ckoj (Trubieckoj → Trubieckiego), -oj / -aj (Tołstoj → o Tołstoju), inna spółgłoska (Gogol → o Gogolu), męskie na -a, nazwiska kobiet: przymiotnikowe (Achmatowa → Achmatowej), rzeczownikowe (Rodnina → Rodninie), nieodmienne (Netrebko). Bohaterowie lektur: Raskolnikow, Swidrygajłow, Cziczikow, Chlestakow, Berlioz, Bezdomny.

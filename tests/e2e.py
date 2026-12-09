@@ -883,6 +883,36 @@ def run_all(base, check_links):
             return 'RU %d, UK %d nazwisk; 9 + 6 działów; niebieski nagłówek UK; Czechow → o Czechowie, Bezdomny → Bezdomnego, Szewczenko → o Szewczence' % tuple(n)
         t27()
 
+        @check('T28', 'Nazwiska węgierskie i czeskie: przełącznik, barwy, mapa, odpowiedź, Odmień, skróty języków na telefonie')
+        def t28():
+            fresh(page, base, view=None)
+            set_lang(page, 'hu')
+            assert page.evaluate("() => JL()") == 'hu'
+            assert page.locator('.maprow').count() == 7, page.locator('.maprow').count()
+            page.click('#nav button[data-view=train]')
+            set_mode(page, 'write')
+            assert page.evaluate("() => queue[idx].p[1]") == 'hu'
+            answer(page, page.evaluate("() => solution(queue[idx])"))
+            assert '✓' in page.inner_text('#feedback'), page.inner_text('#feedback')
+            go(page, 'dictionary')
+            page.fill('#searchName', 'Petőfi'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+            assert 'Petőfiego' in page.locator('#lookupCard').inner_text()
+            fresh(page, base, view=None)
+            set_lang(page, 'cs')
+            assert page.locator('.maprow').count() == 6
+            go(page, 'dictionary')
+            page.fill('#searchName', 'Čapek'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+            card = page.locator('#lookupCard').inner_text()
+            assert 'Čapku' in card, card
+            page.set_viewport_size({'width': 375, 'height': 812})
+            page.wait_for_timeout(200)
+            short = page.evaluate("() => [...document.querySelectorAll('#langSub button, .langswitch button')].filter(b => b.offsetParent).map(b => [b.innerText.trim(), b.getAttribute('aria-label')])")
+            page.set_viewport_size({'width': 1280, 'height': 800})
+            assert any(s == 'czes.' and a == 'Czeskie' for s, a in short), short
+            n = page.evaluate("() => [people.filter(p => p[1] === 'hu').length, people.filter(p => p[1] === 'cs').length]")
+            return 'HU %d, CS %d nazwisk; 7 + 6 działów; Petőfi → Petőfiego, Čapek → o Čapku; telefon: skróty z pełną etykietą dostępności' % tuple(n)
+        t28()
+
         browser.close()
 
 

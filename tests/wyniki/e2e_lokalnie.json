@@ -3,7 +3,7 @@
   "id": "ENV",
   "test": "Przeglądarka",
   "wynik": "PASS",
-  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:60026/"
+  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:63697/"
  },
  {
   "id": "T01",
@@ -45,13 +45,13 @@
   "id": "T08",
   "test": "Informacja zwrotna adekwatna do rodzaju błędu",
   "wynik": "PASS",
-  "szczegoly": "6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź; poprawianie błędu: 5619 zadań, błędna końcówka 965 (17%), reszta błąd zapisu; Enter → Następne; Wstecz z podglądem; płeć na kliknięcie"
+  "szczegoly": "6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź; poprawianie błędu: 6249 zadań, błędna końcówka 1076 (17%), reszta błąd zapisu; Enter → Następne; Wstecz z podglądem; płeć na kliknięcie"
  },
  {
   "id": "T09",
   "test": "Zapisywanie postępu i powtórka błędów",
   "wynik": "PASS",
-  "szczegoly": "błąd paneloux zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
+  "szczegoly": "błąd verne zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
  },
  {
   "id": "T10",
@@ -99,7 +99,7 @@
   "id": "T19",
   "test": "Mapa kompetencji jako start, test działu (próg 4/5), odsyłacze FR↔EN, ustawienia zwijane na telefonie",
   "wynik": "PASS",
-  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od 375 px, pole odpowiedzi kończy się na 681 px"
+  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od 378 px, pole odpowiedzi kończy się na 684 px"
  },
  {
   "id": "T20",
@@ -135,7 +135,7 @@
   "id": "T25",
   "test": "Liczba mnoga: zadania lm. M. i lm. D. w nazwiskach polskich (wpisywanie i wybór), brak w innych modułach",
   "wynik": "PASS",
-  "szczegoly": "166 zadań l. mn.; Kowalscy przyjęte, Nowakowie w D. odrzucone; wybór: Nowakowie / Nowaków / Nowak / Nowaka"
+  "szczegoly": "166 zadań l. mn.; Kowalscy przyjęte, Nowakowie w D. odrzucone; wybór: Nowaka / Nowakowie / Nowak / Nowaków"
  },
  {
   "id": "T26",
@@ -148,5 +148,11 @@
   "test": "Nazwiska rosyjskie i ukraińskie: przełącznik, barwy, mapa, odpowiedź, Odmień, przymiotnikowe na -y, -enko",
   "wynik": "PASS",
   "szczegoly": "RU 85, UK 88 nazwisk; 9 + 6 działów; niebieski nagłówek UK; Czechow → o Czechowie, Bezdomny → Bezdomnego, Szewczenko → o Szewczence"
+ },
+ {
+  "id": "T28",
+  "test": "Nazwiska węgierskie i czeskie: przełącznik, barwy, mapa, odpowiedź, Odmień, skróty języków na telefonie",
+  "wynik": "PASS",
+  "szczegoly": "HU 62, CS 64 nazwisk; 7 + 6 działów; Petőfi → Petőfiego, Čapek → o Čapku; telefon: skróty z pełną etykietą dostępności"
  }
 ]
