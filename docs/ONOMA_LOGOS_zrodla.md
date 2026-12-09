@@ -46,6 +46,8 @@
 - **UL — Poradnia:** [Poradnia językowa UŁ — odmiana hiszpańskojęzycznych imion i nazwisk](https://www.poradnia-jezykowa.uni.lodz.pl/szczegoly/odmiana-hiszpanskojezycznych-imion-i-nazwisk)
 - **UAM — Fleksja:** [Wydawnictwo Naukowe UAM — artykuł o odmianie nazwisk hiszpańskich (pressto.amu.edu.pl)](https://pressto.amu.edu.pl/index.php/cl/issue/download/444/181#page=91)
 - **DS — Słownik:** [Dobry słownik — hasła i kompendium reguł](https://dobryslownik.pl/)
+- **IJPG — Gramatyka:** [IJP PAN, Gramatyka języka polskiego — fleksja](https://gramsem.ijppan.pl/hasla/fleksja/)
+- **WSJP — Słownik:** [Wielki słownik języka polskiego PAN](https://wsjp.pl/)
 
 Od wersji 0.3.0 (01.12.2026) wykaz obejmuje też nazwiska anglojęzyczne. Dla nich FN to rozdział 5 i jego klucz (numery ćwiczeń podane w kolumnie `status`); RJP § 10.2.1 pkt 1–4 obejmuje nazwiska francuskie i angielskie. WOL opisuje uzus i postuluje zmianę zapisu — nie jest kodyfikacją.
 

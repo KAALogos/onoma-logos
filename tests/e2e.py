@@ -758,7 +758,7 @@ def run_all(base, check_links):
             fresh(page, base, view=None)
             page.click('.modsw button[data-grp=imiona]'); page.wait_for_selector('#main .panel')
             assert page.evaluate("() => JL()") == 'im'
-            assert page.locator('.langswitch').is_hidden()
+            assert page.locator('.langswitch button').all_inner_texts() == ['Polskie', 'Starożytne'], page.locator('.langswitch button').all_inner_texts()
             n_rules = page.locator('.maprow').count()
             assert n_rules == 13, n_rules
             assert 'imion' in page.title(), page.title()
@@ -912,6 +912,31 @@ def run_all(base, check_links):
             n = page.evaluate("() => [people.filter(p => p[1] === 'hu').length, people.filter(p => p[1] === 'cs').length]")
             return 'HU %d, CS %d nazwisk; 7 + 6 działów; Petőfi → Petőfiego, Čapek → o Čapku; telefon: skróty z pełną etykietą dostępności' % tuple(n)
         t28()
+
+        @check('T29', 'Imiona starożytne: grupa Imiona, przełącznik, mapa, odpowiedź, wołacz, Odmień')
+        def t29():
+            fresh(page, base, view=None)
+            page.click('.modsw button[data-grp=imiona]')
+            page.wait_for_selector('#main .panel')
+            set_lang(page, 'an')
+            assert page.evaluate("() => JL()") == 'an'
+            assert page.locator('.maprow').count() == 11, page.locator('.maprow').count()
+            bg = page.evaluate("() => getComputedStyle(document.querySelector('header')).backgroundColor")
+            assert bg == 'rgb(31, 26, 23)', bg
+            page.click('#nav button[data-view=train]')
+            set_mode(page, 'write')
+            assert page.evaluate("() => queue[idx].p[1]") == 'an'
+            answer(page, page.evaluate("() => solution(queue[idx])"))
+            assert '✓' in page.inner_text('#feedback'), page.inner_text('#feedback')
+            go(page, 'dictionary')
+            page.fill('#searchName', 'Antygona'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+            card = page.locator('#lookupCard').inner_text()
+            assert 'Antygonie' in card and 'Antygono' in card, card
+            page.fill('#searchName', 'Zeus'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+            assert 'Zeusie' in page.locator('#lookupCard').inner_text()
+            n = page.evaluate("() => people.filter(p => p[1] === 'an').length")
+            return 'AN %d imion; 11 działów; ciemny nagłówek; Antygona → o Antygonie, Antygono!; Zeus → Zeusie' % n
+        t29()
 
         browser.close()
 

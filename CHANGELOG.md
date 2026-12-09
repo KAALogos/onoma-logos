@@ -1,5 +1,13 @@
 # Zmiany
 
+## 0.15.0 — 09.12.2026
+
+- **Imiona starożytne** (grupa Imiona, obok imion polskich): 154 postacie w 11 działach, z wołaczem — -es (Sokrates → o Sokratesie, Sokratesie!), -on (Platon, Kreon), -eus / -eusz (Zeus → Zeusie, Odyseusz → Odyseuszu), -usz (Owidiusz), -us (Brutus), inna spółgłoska (Homer → o Homerze, Herodot → o Herodocie), -y (Horacy → Horacego), męskie na -a (Seneka → o Senece), temat nieregularny (Apollo → Apollina / Apolla), żeńskie na -a (Antygona → o Antygonie, Antygono!), nieodmienne (Wenus, Erato). Zestawy: filozofowie, pisarze, władcy, bogowie, herosi, bohaterowie lektur.
+- Nowe źródła: IJPG (IJP PAN, Gramatyka — fleksja), WSJP (Wielki słownik języka polskiego PAN).
+- 28 pozycji, które GPT oznaczył jako niepewne tylko z powodu oboczności w miejscowniku (Hektorze, Kleopatrze, Herodocie), przeszło do ocenianych po sprawdzeniu regularnej oboczności skryptem.
+- Przełącznik w grupie Imiona: „Polskie” i „Starożytne”; skróty na telefonie tylko w grupach z wieloma językami.
+- Testy: regularność form AN, E2E T29.
+
 ## 0.14.0 — 09.12.2026
 
 - **Nazwiska węgierskie:** 62 nazwiska w 7 działach — spółgłoska (Liszt → o Liszcie, Bartók → Bartókiem), dwuznak -ly, -ny, -gy (Nagy → Nagya, o Nagyu; Kodály), -i / -y (Petőfi → Petőfiego, Horthy → Horthyego), -a (Varga → o Vardze), spolszczone (Batory → Batorego, Nemeczek → Nemeczka), nazwiska kobiet (Karikó, Szabó bez odmiany).

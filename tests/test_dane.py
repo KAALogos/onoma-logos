@@ -78,10 +78,10 @@ def _():
     import json
     h = lambda o: hashlib.sha256(json.dumps(o, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     fr_people = [p for p in people if p[1] == 'fr']
-    fr_meta = {k: v for k, v in meta.items() if not k.startswith(('en_', 'de_', 'pl_', 'im_', 'it_', 'es_', 'ru_', 'uk_', 'hu_', 'cs_'))}
+    fr_meta = {k: v for k, v in meta.items() if not k.startswith(('en_', 'de_', 'pl_', 'im_', 'it_', 'es_', 'ru_', 'uk_', 'hu_', 'cs_', 'an_'))}
     fr_pending = [p for p in pending if p.get('lang', 'fr') == 'fr']
-    fr_rules = {k: v for k, v in consts['rules'].items() if not k.startswith(('en_', 'de_', 'pl_', 'im_', 'it_', 'es_', 'ru_', 'uk_', 'hu_', 'cs_'))}
-    fr_groups = {k: v for k, v in consts['groups'].items() if not k.startswith(('en_', 'de_', 'pl_', 'im_', 'it_', 'es_', 'ru_', 'uk_', 'hu_', 'cs_'))}
+    fr_rules = {k: v for k, v in consts['rules'].items() if not k.startswith(('en_', 'de_', 'pl_', 'im_', 'it_', 'es_', 'ru_', 'uk_', 'hu_', 'cs_', 'an_'))}
+    fr_groups = {k: v for k, v in consts['groups'].items() if not k.startswith(('en_', 'de_', 'pl_', 'im_', 'it_', 'es_', 'ru_', 'uk_', 'hu_', 'cs_', 'an_'))}
     base = {'people': ('0caa7a2789379408979cd1d439e6f8bc91b1f5cf3deeb78691c42782f5e9ab25', fr_people),
             'meta': ('bf5a55c3a37b80b4e9e100709d1c9c0e1104e9b35bbf8e7877f3d42368304181', fr_meta),
             'pending': ('2b8a45797e23dcce12ce00f36d52f0f91572f067ca289c15739bb8cf720c07af', fr_pending),
@@ -198,6 +198,11 @@ def _():
                'es_con': econ, 'it_fixed': lambda: [s] * 5,
                'it_female': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None] if s.endswith('a') else [s] * 5,
                'es_female': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None] if s.endswith('a') else [s] * 5,
+               'an_es': econ, 'an_on': econ, 'an_eus': econ, 'an_usz': econ, 'an_us': econ, 'an_con': lambda: [None] * 5 if s == 'Aleksander' else econ(),
+               'an_y': lambda: [s[:-1] + 'ego', s[:-1] + 'emu', s[:-1] + 'ego', s + 'm', s + 'm'],
+               'an_a_m': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None],
+               'an_f_a': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None],
+               'an_f_fixed': lambda: [s] * 5, 'an_irr': lambda: [None] * 5,
                'hu_con': econ, 'cs_con': econ,
                'hu_digraph': lambda: [s + 'a', s + 'owi', s + 'a', s + 'em', s + 'u'],
                'hu_i': lambda: [s + 'ego', s + 'emu', s + 'ego', s + 'm', s + 'm'],
