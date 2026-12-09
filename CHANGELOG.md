@@ -1,5 +1,15 @@
 # Zmiany
 
+## 0.12.0 — 09.12.2026
+
+- **Nazwiska włoskie:** 84 nazwiska w 7 działach — końcowe -i (Puccini → Pucciniego, Botticelli → Botticellego), -o (Caruso → Carusa, o Carusie), -e (Morricone → Morriconego), -a (Volta → o Volcie), nieodmienne (Eco, Fo, Viganò), z cząstką (De Sica → De Siki, da Vinci), nazwiska kobiet.
+- **Nazwiska hiszpańskie:** 75 nazwisk w 7 działach — spółgłoska (Cervantes, Velázquez), -o (Picasso → Picassa; wyjątek: Franco nieodmienne), -a (Lorca → o Lorce, Goya → Goi), -e (Aleixandre), -í / -y (Dalí → Dalego, Rey → Reya), nazwiska złożone (Vargas Llosa → Vargasa Llosy, Ramón y Cajal), nazwiska kobiet.
+- Szaty: włoska (biel, zieleń, trójkolorowy pas, Bodoni), hiszpańska (czerwień i złoto).
+- Przełącznik języków na telefonie zawija się do dwóch rzędów.
+- Informacja zwrotna: „Tutaj nazwiska nie odmieniamy” tylko przy formach nieodmiennych (nie przy nazwiskach kobiet na -a).
+- Źródła: Poradnia UŁ, artykuł Wydawnictwa UAM, Dobry słownik. 15 nazwisk w indeksie (m.in. Petrarca, D’Annunzio, Castro, García Márquez, Ortega y Gasset).
+- Testy: regularność form IT/ES, E2E T26.
+
 ## 0.11.0 — 09.12.2026
 
 - **Liczba mnoga:** w nazwiskach polskich dwa nowe przypadki do ćwiczeń — mianownik l. mn. („Przyszli państwo Kowalscy”) i dopełniacz l. mn. („Nie ma dziś państwa Nowaków”). 83 nazwiska męskie, 166 zadań; działa we wpisywaniu, wyborze, poprawianiu i teście działu. Przypadki można wyłączyć w ustawieniach (M lm, D lm).

@@ -58,7 +58,7 @@ def split_codes(value):
     return [c.strip() for c in value.split(',') if c.strip()]
 
 
-LANGS = ('fr', 'en', 'de', 'pl', 'im')
+LANGS = ('fr', 'en', 'de', 'pl', 'im', 'it', 'es')
 
 
 def lang_of(key):
