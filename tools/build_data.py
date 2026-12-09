@@ -7,7 +7,8 @@ W index.html trzy wiersze są generowane i NIE wolno ich edytować ręcznie:
     const people=[...];   rekordy oceniane automatycznie (oceniane=tak)
     const meta={...};     zestawy, źródła i status weryfikacji rekordów ocenianych
     const pending=[...];  indeks badawczy: rekordy nieoceniane (oceniane=nie)
-    const extra={...};    liczba mnoga (lm_M, lm_D) i forma żeńska rekordów ocenianych, gdy podane
+    const extra={...};    liczba mnoga (lm_M, lm_D) i forma żeńska rekordów ocenianych, gdy podane;
+                          nazwy geograficzne: rodzaj, przyimek miejscownika, mieszkańcy, przymiotnik
 Reguły (rules), zestawy (groups) i źródła (sources) pozostają w index.html.
 
 Użycie (z katalogu repozytorium):
@@ -28,7 +29,7 @@ CASES = ['D', 'C', 'B', 'N', 'Ms']
 COLUMNS = ['ID', 'osoba lub postać', 'nazwisko / nazwa', 'rodzaj', 'zestawy', 'typ fleksyjny',
            'D', 'C', 'B', 'N', 'Ms', 'źródło występowania', 'źródło fleksji', 'status',
            'wymowa', 'oceniane', 'status_weryfikacji', 'podstawa_weryfikacji', 'korekta', 'warianty', 'jezyk',
-           'lm_M', 'lm_D', 'forma_zenska', 'W']
+           'lm_M', 'lm_D', 'forma_zenska', 'W', 'przyimek', 'mieszkaniec', 'mieszkanka', 'przymiotnik']
 STATUSES = {'potwierdzony_zrodlem', 'zgodny_z_regula', 'niepewny', 'indeks'}
 GENERATED = ('people', 'meta', 'pending', 'extra')
 
@@ -58,7 +59,9 @@ def split_codes(value):
     return [c.strip() for c in value.split(',') if c.strip()]
 
 
-LANGS = ('fr', 'en', 'de', 'pl', 'im', 'it', 'es', 'ru', 'uk', 'hu', 'cs', 'an')
+LANGS = ('fr', 'en', 'de', 'pl', 'im', 'it', 'es', 'ru', 'uk', 'hu', 'cs', 'an', 'io', 'wl', 'as', 'sk', 'nl',
+         'tp', 'pa', 'ms', 'ge')
+GEO = ('tp', 'pa', 'ms', 'ge')  # nazwy geograficzne: bez płci, z przyimkiem, mieszkańcami i przymiotnikiem
 
 
 def lang_of(key):
@@ -93,13 +96,17 @@ def generate(rows, consts):
         if r['oceniane'] == 'tak':
             people.append([r['ID'], lang, r['osoba lub postać'], r['nazwisko / nazwa'],
                            title_to_type[r['typ fleksyjny']], forms_of(r),
-                           r['rodzaj'], group_codes[0], r['wymowa'], split_variants(r['warianty'])])
+                           '' if lang in GEO else r['rodzaj'], group_codes[0], r['wymowa'],
+                           split_variants(r['warianty'])])
             meta[r['ID']] = {'groups': group_codes, 'occ': split_codes(r['źródło występowania']),
                              'norm': split_codes(r['źródło fleksji']), 'status': r['status']}
             if r['lm_M'] or r['forma_zenska']:
                 extra[r['ID']] = {'lm': [r['lm_M'], r['lm_D']], 'f': r['forma_zenska']}
+            if lang in GEO:
+                extra[r['ID']] = {'r': r['rodzaj'], 'pr': r['przyimek'],
+                                  'mk': [r['mieszkaniec'], r['mieszkanka']], 'adj': r['przymiotnik']}
         else:
-            kind = r['rodzaj'] if r['rodzaj'] not in ('m', 'f') else 'nazwisko'
+            kind = 'nazwa' if lang in GEO else r['rodzaj'] if r['rodzaj'] not in ('m', 'f') else 'nazwisko'
             item = {'name': r['osoba lub postać'], 's': r['nazwisko / nazwa'],
                     'group': group_codes[0], 'occ': split_codes(r['źródło występowania']),
                     'reason': r['status'], 'kind': kind}

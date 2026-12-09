@@ -1,5 +1,27 @@
 # Zmiany
 
+## 0.16.0 — 09.12.2026
+
+Antroponimia (domknięcie):
+- **Imiona obce** (grupa Imiona): 170 imion w 10 działach, z wołaczem — spółgłoska (Jean → o Jeanie), nieme -e (Pierre → Pierre’a, Jacques → Jacques’em), -y (Harry → Harry’ego, Charlie → Charliego), -o (Pablo, Bruno), męskie na -a (Nikita), -i / -e (Giovanni, Dante, André → Andrégo), złożone (Jean-Jacques, Jean-Luc), żeńskie na -a, na -e i nieodmienne (Ingrid, Carmen).
+- **Władcy i święci** (grupa Imiona): 129 nazw w 8 działach — liczebnik (Ludwik XIV → Ludwika XIV, czyt. Czternastego), przydomek przymiotnikowy (Karol Wielki → Karola Wielkiego), rzeczownikowy (Władysław Łokietek → Łokietka), nieodmienny, wyrażenie z przyimkiem (Tomasz z Akwinu), partykuła obca (Leonardo da Vinci, Joanna d’Arc), nazwa rodowa (Zygmunt III Waza), dwa imiona.
+- **Nazwiska azjatyckie** (77): chińskie, japońskie, koreańskie, wietnamskie, indyjskie — -a (Kurosawa → Kurosawy), -i (Murakami → Murakamiego), spółgłoska (Kim → Kima), dwuczłonowe (Mao Zedong), nazwiska kobiet.
+- **Nazwiska skandynawskie** (55) i **niderlandzkie** (66): -sen / -son (Andersen → o Andersenie), spółgłoska (Strindberg → o Strindbergu, Nobel → Nobla), van / de (van Gogh → van Gogha), nazwiska kobiet.
+
+Toponimia — nowa grupa **Nazwy geograficzne**:
+- **Miejscowości polskie** (133, 10 działów): -ów / -in (Kraków), dopełniacz -a i -u (Gdańska, Sopotu), zmiana tematu (Białystok → Białegostoku), żeńskie (Warszawa, Łódź), nijakie (Gniezno → w Gnieźnie), przymiotnikowe (Zakopane → w Zakopanem), tylko liczba mnoga (Kielce → Kielc), złożone (Bielsko-Biała, Nowy Sącz).
+- **Państwa i krainy** (156): tylko liczba mnoga (Węgry → na Węgrzech), -ia / -ja, nijakie (Podhale), nieodmienne (Peru, Chile), wieloczłonowe, wybór przyimka w / na.
+- **Miasta świata** (148): egzonimy (Mediolan, Kolonia, Ratyzbona), nazwy obce odmienne (Madryt → w Madrycie) i nieodmienne (Monachium, Chicago), wieloczłonowe (Nowy Jork → w Nowym Jorku), tylko liczba mnoga (Ateny), zmiana tematu (Lwów → we Lwowie).
+- **Rzeki, góry, wyspy** (122): Wisła, Bug, Ren, Tatry → w Tatrach, Morskie Oko, Hel → na Helu.
+- Zdania w ćwiczeniach z nazwami geograficznymi: „Szukam na mapie …”, „Widzę na mapie …”, „Zachwycam się …”, „Byliśmy w / na …” (przyimek z bazy); bez pytania o płeć; pytania pomocnicze „czego? co? czym?”.
+- Karta Odmień: miejscownik z przyimkiem, nazwy mieszkańców i przymiotnik (Kielce → w Kielcach, kielczanin, kielczanka, kielecki).
+- Nowe źródło: KSNG (Urzędowy wykaz polskich nazw geograficznych świata).
+
+Pozostałe:
+- Korekty banków GPT: nazwy mieszkańców miast małą literą (krakowianin), Węgry tylko „na”, Jacques: narzędnik główny Jacques’em; 36 pozycji „niepewnych” z regularnymi formami przeniesionych do ocenianych (lista w docs/AUDYT_NORMATYWNY_016.md).
+- Nagłówek na telefonie: cztery grupy w dwóch rzędach; skróty modułów od czterech pozycji w grupie.
+- Testy: regularność form nowych typów, E2E T30 (antroponimia) i T31 (nazwy geograficzne).
+
 ## 0.15.0 — 09.12.2026
 
 - **Imiona starożytne** (grupa Imiona, obok imion polskich): 154 postacie w 11 działach, z wołaczem — -es (Sokrates → o Sokratesie, Sokratesie!), -on (Platon, Kreon), -eus / -eusz (Zeus → Zeusie, Odyseusz → Odyseuszu), -usz (Owidiusz), -us (Brutus), inna spółgłoska (Homer → o Homerze, Herodot → o Herodocie), -y (Horacy → Horacego), męskie na -a (Seneka → o Senece), temat nieregularny (Apollo → Apollina / Apolla), żeńskie na -a (Antygona → o Antygonie, Antygono!), nieodmienne (Wenus, Erato). Zestawy: filozofowie, pisarze, władcy, bogowie, herosi, bohaterowie lektur.

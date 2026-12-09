@@ -656,16 +656,16 @@ def run_all(base, check_links):
             pg2.goto(base); pg2.wait_for_selector('#main .panel')
             pg2.click('.langswitch button[data-jl=en]')
             pg2.evaluate("() => start('dictionary')")
-            pg2.fill('#searchName', 'Pratchett'); pg2.press('#searchName', 'Enter')
+            pg2.fill('#searchName', 'Lovecraft'); pg2.press('#searchName', 'Enter')
             pg2.click('#goPropose')
-            assert pg2.input_value('#pLast') == 'Pratchett'
-            pg2.fill('#pFirst', 'Terry'); pg2.fill('#pWork', 'Mort')
+            assert pg2.input_value('#pLast') == 'Lovecraft'
+            pg2.fill('#pFirst', 'Howard'); pg2.fill('#pWork', 'Zew Cthulhu')
             pg2.click('#propForm button[type=submit]')
             pg2.wait_for_selector('#propMsg p')
             assert 'Dziękujemy' in pg2.inner_text('#propMsg'), pg2.inner_text('#propMsg')
             import json as _j
             d = _j.loads(sent[0])
-            assert d['lang'] == 'en' and d['kind'] == 'name' and d['first'] == 'Terry' and d['last'] == 'Pratchett' and d['work'] == 'Mort', d
+            assert d['lang'] == 'en' and d['kind'] == 'name' and d['first'] == 'Howard' and d['last'] == 'Lovecraft' and d['work'] == 'Zew Cthulhu', d
             pg2.evaluate("() => start('propose')")
             pg2.check('input[name=kind][value=title]')
             pg2.click('#propForm button[type=submit]')
@@ -758,7 +758,7 @@ def run_all(base, check_links):
             fresh(page, base, view=None)
             page.click('.modsw button[data-grp=imiona]'); page.wait_for_selector('#main .panel')
             assert page.evaluate("() => JL()") == 'im'
-            assert page.locator('.langswitch button').all_inner_texts() == ['Polskie', 'Starożytne'], page.locator('.langswitch button').all_inner_texts()
+            assert page.locator('.langswitch button').all_inner_texts() == ['Polskie', 'Starożytne', 'Obce', 'Władcy i święci'], page.locator('.langswitch button').all_inner_texts()
             n_rules = page.locator('.maprow').count()
             assert n_rules == 13, n_rules
             assert 'imion' in page.title(), page.title()
@@ -937,6 +937,62 @@ def run_all(base, check_links):
             n = page.evaluate("() => people.filter(p => p[1] === 'an').length")
             return 'AN %d imion; 11 działów; ciemny nagłówek; Antygona → o Antygonie, Antygono!; Zeus → Zeusie' % n
         t29()
+
+        @check('T30', 'Antroponimia 0.16: imiona obce, władcy i święci, nazwiska azjatyckie, skandynawskie, niderlandzkie')
+        def t30():
+            fresh(page, base, view=None)
+            out = []
+            for l, name, form, maps in (('io', 'Harry', 'Harry’ego', 10), ('wl', 'Ludwik XIV', 'Ludwiku XIV', 8),
+                                        ('as', 'Murakami', 'Murakamiego', 7), ('sk', 'Ibsen', 'Ibsenie', 5),
+                                        ('nl', 'van Gogh', 'van Goghu', 6)):
+                page.evaluate("l => setJL(l)", l)
+                go(page, 'progress')
+                assert page.locator('.maprow').count() == maps, (l, page.locator('.maprow').count())
+                go(page, 'dictionary')
+                page.fill('#searchName', name); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+                card = page.locator('#lookupCard').inner_text()
+                assert form in card, (l, card)
+                out.append('%s → %s' % (name, form))
+            page.evaluate("() => setJL('wl')")
+            page.click('#nav button[data-view=train]')
+            set_mode(page, 'write')
+            assert page.evaluate("() => queue[idx].p[1]") == 'wl'
+            answer(page, page.evaluate("() => solution(queue[idx])"))
+            assert '✓' in page.inner_text('#feedback'), page.inner_text('#feedback')
+            assert 'samą nazwę' in page.inner_text('#main') or 'samą nazwę' in page.inner_text('label[for=ans]')
+            return '; '.join(out) + '; trening „Władcy i święci” — samą nazwę'
+        t30()
+
+        @check('T31', 'Nazwy geograficzne: grupa, zdania bez osoby, przyimek w/na, mieszkańcy i przymiotnik w Odmień')
+        def t31():
+            fresh(page, base, view=None)
+            page.click('.modsw button[data-grp=geo]')
+            page.wait_for_selector('#main .panel')
+            assert page.evaluate("() => JL()") == 'tp'
+            assert page.locator('.langswitch button').all_inner_texts() == ['Miejscowości polskie', 'Państwa i krainy', 'Miasta świata', 'Rzeki, góry, wyspy'], page.locator('.langswitch button').all_inner_texts()
+            go(page, 'dictionary')
+            page.fill('#searchName', 'Kielce'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+            card = page.locator('#lookupCard').inner_text()
+            assert 'w Kielcach' in card and 'kielczanin' in card and 'kielecki' in card and 'mężczyzna' not in card, card
+            set_lang(page, 'pa')
+            go(page, 'dictionary')
+            page.fill('#searchName', 'Węgry'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+            assert 'na Węgrzech' in page.locator('#lookupCard').inner_text()
+            page.click('#nav button[data-view=train]')
+            set_mode(page, 'write')
+            ctx = page.evaluate("() => { const q = queue.find(q => q.p[0] === 'pa_wegry' && q.j === 4) || {p: people.find(p => p[0] === 'pa_wegry'), j: 4, c: cases[4]}; return ctx(q) }")
+            assert ctx == 'Byliśmy na', ctx
+            assert page.locator('button.sex').count() == 0
+            assert 'Rozmawiam z' not in page.inner_text('#main')
+            answer(page, page.evaluate("() => solution(queue[idx])"))
+            assert '✓' in page.inner_text('#feedback'), page.inner_text('#feedback')
+            set_lang(page, 'ms')
+            go(page, 'dictionary')
+            page.fill('#searchName', 'Monachium'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
+            assert 'w Monachium' in page.locator('#lookupCard').inner_text()
+            n = page.evaluate("() => people.filter(p => ['tp','pa','ms','ge'].includes(p[1])).length")
+            return '%d nazw geograficznych; Kielce → w Kielcach, kielczanin, kielecki; Węgry → na Węgrzech (zdanie „Byliśmy na …”); Monachium → w Monachium' % n
+        t31()
 
         browser.close()
 

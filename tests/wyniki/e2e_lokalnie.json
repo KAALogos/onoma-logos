@@ -3,7 +3,7 @@
   "id": "ENV",
   "test": "Przeglądarka",
   "wynik": "PASS",
-  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:62904/"
+  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:60642/"
  },
  {
   "id": "T01",
@@ -33,7 +33,7 @@
   "id": "T05/T06",
   "test": "Mechaniki zadań: odpowiedź poprawna i błędna (5 rodzajów + diagnoza)",
   "wynik": "PASS",
-  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugoa / Hugoego / Hugo / Hugo’a); diagnoza 10 zadań, wynik 5/10 zgodny"
+  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugo / Hugo’a / Hugoego / Hugoa); diagnoza 10 zadań, wynik 5/10 zgodny"
  },
  {
   "id": "T07",
@@ -45,13 +45,13 @@
   "id": "T08",
   "test": "Informacja zwrotna adekwatna do rodzaju błędu",
   "wynik": "PASS",
-  "szczegoly": "6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź; poprawianie błędu: 7173 zadań, błędna końcówka 1257 (18%), reszta błąd zapisu; Enter → Następne; Wstecz z podglądem; płeć na kliknięcie"
+  "szczegoly": "6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź; poprawianie błędu: 12752 zadań, błędna końcówka 2221 (17%), reszta błąd zapisu; Enter → Następne; Wstecz z podglądem; płeć na kliknięcie"
  },
  {
   "id": "T09",
   "test": "Zapisywanie postępu i powtórka błędów",
   "wynik": "PASS",
-  "szczegoly": "błąd duruy zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
+  "szczegoly": "błąd molier zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
  },
  {
   "id": "T10",
@@ -69,7 +69,7 @@
   "id": "T12",
   "test": "Odsyłacze do źródeł",
   "wynik": "PASS",
-  "szczegoly": "34 unikalnych adresów w atlasie i wykazie; brak pustych i niepublicznych; dostępność sieciowa niesprawdzana w tym uruchomieniu (--links)"
+  "szczegoly": "35 unikalnych adresów w atlasie i wykazie; brak pustych i niepublicznych; dostępność sieciowa niesprawdzana w tym uruchomieniu (--links)"
  },
  {
   "id": "T15",
@@ -99,7 +99,7 @@
   "id": "T19",
   "test": "Mapa kompetencji jako start, test działu (próg 4/5), odsyłacze FR↔EN, ustawienia zwijane na telefonie",
   "wynik": "PASS",
-  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od 378 px, pole odpowiedzi kończy się na 684 px"
+  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od 403 px, pole odpowiedzi kończy się na 708 px"
  },
  {
   "id": "T20",
@@ -135,7 +135,7 @@
   "id": "T25",
   "test": "Liczba mnoga: zadania lm. M. i lm. D. w nazwiskach polskich (wpisywanie i wybór), brak w innych modułach",
   "wynik": "PASS",
-  "szczegoly": "166 zadań l. mn.; Kowalscy przyjęte, Nowakowie w D. odrzucone; wybór: Nowakowie / Nowaków / Nowak / Nowaka"
+  "szczegoly": "166 zadań l. mn.; Kowalscy przyjęte, Nowakowie w D. odrzucone; wybór: Nowakowie / Nowaka / Nowaków / Nowak"
  },
  {
   "id": "T26",
@@ -160,5 +160,17 @@
   "test": "Imiona starożytne: grupa Imiona, przełącznik, mapa, odpowiedź, wołacz, Odmień",
   "wynik": "PASS",
   "szczegoly": "AN 154 imion; 11 działów; ciemny nagłówek; Antygona → o Antygonie, Antygono!; Zeus → Zeusie"
+ },
+ {
+  "id": "T30",
+  "test": "Antroponimia 0.16: imiona obce, władcy i święci, nazwiska azjatyckie, skandynawskie, niderlandzkie",
+  "wynik": "PASS",
+  "szczegoly": "Harry → Harry’ego; Ludwik XIV → Ludwiku XIV; Murakami → Murakamiego; Ibsen → Ibsenie; van Gogh → van Goghu; trening „Władcy i święci” — samą nazwę"
+ },
+ {
+  "id": "T31",
+  "test": "Nazwy geograficzne: grupa, zdania bez osoby, przyimek w/na, mieszkańcy i przymiotnik w Odmień",
+  "wynik": "PASS",
+  "szczegoly": "559 nazw geograficznych; Kielce → w Kielcach, kielczanin, kielecki; Węgry → na Węgrzech (zdanie „Byliśmy na …”); Monachium → w Monachium"
  }
 ]

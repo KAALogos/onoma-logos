@@ -46,6 +46,7 @@
 - **UL — Poradnia:** [Poradnia językowa UŁ — odmiana hiszpańskojęzycznych imion i nazwisk](https://www.poradnia-jezykowa.uni.lodz.pl/szczegoly/odmiana-hiszpanskojezycznych-imion-i-nazwisk)
 - **UAM — Fleksja:** [Wydawnictwo Naukowe UAM — artykuł o odmianie nazwisk hiszpańskich (pressto.amu.edu.pl)](https://pressto.amu.edu.pl/index.php/cl/issue/download/444/181#page=91)
 - **DS — Słownik:** [Dobry słownik — hasła i kompendium reguł](https://dobryslownik.pl/)
+- **KSNG — Norma:** [Komisja Standaryzacji Nazw Geograficznych poza Granicami RP, Urzędowe polskie nazwy geograficzne świata](https://www.gov.pl/web/ksng/urzedowy-wykaz-polskich-nazw-geograficznych-swiata2)
 - **IJPG — Gramatyka:** [IJP PAN, Gramatyka języka polskiego — fleksja](https://gramsem.ijppan.pl/hasla/fleksja/)
 - **WSJP — Słownik:** [Wielki słownik języka polskiego PAN](https://wsjp.pl/)
 

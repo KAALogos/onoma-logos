@@ -10,10 +10,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-from build_data import (CSV_PATH, HTML_PATH, generate, read_csv, read_html_consts,  # noqa: E402
+from build_data import (CSV_PATH, HTML_PATH, LANGS, generate, read_csv, read_html_consts,  # noqa: E402
                         render_lines, validate)
 
 A = '’'
+OTHER = tuple(l + '_' for l in LANGS if l != 'fr')  # przedrostki kluczy modułów innych niż francuski
 results = []
 
 
@@ -78,10 +79,10 @@ def _():
     import json
     h = lambda o: hashlib.sha256(json.dumps(o, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     fr_people = [p for p in people if p[1] == 'fr']
-    fr_meta = {k: v for k, v in meta.items() if not k.startswith(('en_', 'de_', 'pl_', 'im_', 'it_', 'es_', 'ru_', 'uk_', 'hu_', 'cs_', 'an_'))}
+    fr_meta = {k: v for k, v in meta.items() if not k.startswith(OTHER)}
     fr_pending = [p for p in pending if p.get('lang', 'fr') == 'fr']
-    fr_rules = {k: v for k, v in consts['rules'].items() if not k.startswith(('en_', 'de_', 'pl_', 'im_', 'it_', 'es_', 'ru_', 'uk_', 'hu_', 'cs_', 'an_'))}
-    fr_groups = {k: v for k, v in consts['groups'].items() if not k.startswith(('en_', 'de_', 'pl_', 'im_', 'it_', 'es_', 'ru_', 'uk_', 'hu_', 'cs_', 'an_'))}
+    fr_rules = {k: v for k, v in consts['rules'].items() if not k.startswith(OTHER)}
+    fr_groups = {k: v for k, v in consts['groups'].items() if not k.startswith(OTHER)}
     base = {'people': ('0caa7a2789379408979cd1d439e6f8bc91b1f5cf3deeb78691c42782f5e9ab25', fr_people),
             'meta': ('bf5a55c3a37b80b4e9e100709d1c9c0e1104e9b35bbf8e7877f3d42368304181', fr_meta),
             'pending': ('2b8a45797e23dcce12ce00f36d52f0f91572f067ca289c15739bb8cf720c07af', fr_pending),
@@ -157,6 +158,12 @@ def _():
         sil = lambda: [s + A + 'a', s + A + 'owi', s + A + 'a', s + A + 'em', None]
         kg = s[-1:].lower() in ('k', 'g')
         econ = lambda: [s + 'a', s + 'owi', s + 'a', s + ('iem' if kg else 'em'), None]
+        econ2 = lambda: [s + 'a', s + 'owi', s + 'a', (s[:-1] + 'kiem') if s.endswith('c') else s + ('iem' if kg else 'em'), None]
+        fa = lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None]
+        fixed = lambda: [s] * 5
+        fem = lambda: fa() if s.endswith('a') else fixed()
+        acc = lambda: [None, None, s, None, None]
+        plur = lambda: [None, None, s, f[3] if f[3].endswith('mi') else '?', f[4] if f[4].endswith('ch') else '?']
         exp = {'en_con': econ, 'en_ay': lambda: [s + 'a', s + 'owi', s + 'a', s + 'em', s + 'u'],
                'en_silent': sil, 'en_y': lambda: [s + A + 'ego', s + A + 'emu', s + A + 'ego', s + 'm', s + 'm'],
                'en_ie': lambda: [s + 'go', s + 'mu', s + 'go', s + 'm', s + 'm'],
@@ -237,7 +244,23 @@ def _():
                'im_f_ia': lambda: ([s[:-2] + 'i'] * 2 + [s[:-1] + 'ę', s[:-1] + 'ą', s[:-2] + 'i', None])
                                   if s.endswith('ja') and s[-3] in 'aeiouy' else
                                   [s[:-1] + 'i', s[:-1] + 'i', s[:-1] + 'ę', s[:-1] + 'ą', s[:-1] + 'i', s[:-1] + 'o'],
-               'im_f_dim': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None, None]}.get(t, lambda: [None] * 6)()
+               'im_f_dim': lambda: [None, None, s[:-1] + 'ę', s[:-1] + 'ą', None, None],
+               # 0.16.0: imiona obce, władcy, nazwiska azjatyckie, skandynawskie, niderlandzkie
+               'io_con': lambda: [None] * 5 if s == 'Ferenc' else econ2(), 'as_con': econ2, 'sk_con': lambda: [None] * 5 if s == 'Nobel' else econ2(),
+               'nl_con': lambda: [None] * 5 if s == 'Bruegel' else econ2(), 'sk_sen': econ2,
+               'io_mute': lambda: [s + A + 'a', s + A + 'owi', s + A + 'a', s + A + 'em', None, None],
+               'io_y': lambda: [s + 'go', s + 'mu', s + 'go', s + 'm', s + 'm', None] if s.endswith('ie') else
+                       [s + A + 'ego', s + A + 'emu', s + A + 'ego', s + 'm', s + 'm', None],
+               'as_i': lambda: [s + 'ego', s + 'emu', s + 'ego', s + 'm', s + 'm'],
+               'io_f_a': fa, 'as_a': fa, 'io_a_m': fa,
+               'io_f_fixed': fixed, 'sk_female': fem, 'nl_female': fem, 'as_female': fem,
+               'wl_liczebnik': lambda: [x if x.endswith(' ' + s.split()[-1]) else '?' for x in f[:5]],
+               # nazwy geograficzne: biernik = mianownik (rodzaj męski nieżywotny, nijaki, liczba mnoga)
+               'tp_ow': acc, 'tp_con_a': acc, 'tp_con_u': acc, 'tp_zmiana': acc, 'tp_o': acc,
+               'pa_m': acc, 'pa_n': acc, 'ge_m': acc, 'ms_con': acc, 'ms_temat': acc,
+               'tp_lm': plur, 'pa_lm': plur, 'ge_lm': plur, 'ms_lm': plur,
+               'tp_a': fa, 'pa_a': fa, 'ge_f_a': fa, 'ms_a': fa,
+               'pa_fixed': fixed, 'ms_fixed': fixed, 'ge_fixed': fixed}.get(t, lambda: [None] * 6)()
         for i, e in enumerate(exp):
             if e is not None and (i >= len(f) or f[i] != e):
                 bad.append('%s %s: %s ≠ %s' % (p[0], ['D', 'C', 'B', 'N', 'Ms', 'W'][i], f[i] if i < len(f) else '—', e))

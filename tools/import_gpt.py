@@ -41,8 +41,12 @@ def main(lang, names, rules_csv, codemap):
     for r in src:
         unsure = r['status_weryfikacji'] == 'niepewny'
         c = codes(r['podstawa'], codemap)
-        d = {'ID': r['ID'], 'osoba lub postać': r['osoba'], 'nazwisko / nazwa': r.get('nazwisko') or r['imie'],
-             'rodzaj': 'f' if r['rodzaj'] in ('k', 'f') else 'm', 'zestawy': r['zestawy'],
+        geo = 'nazwa' in r  # nazwy geograficzne: kolumny nazwa, opis, przyimek, mieszkańcy, przymiotnik
+        d = {'ID': r['ID'], 'osoba lub postać': r['nazwa'] + ', ' + r['opis'] if geo else r['osoba'],
+             'nazwisko / nazwa': r['nazwa'] if geo else r.get('nazwisko') or r['imie'],
+             'rodzaj': r['rodzaj'] if geo else 'f' if r['rodzaj'] in ('k', 'f') else 'm', 'zestawy': r['zestawy'],
+             'przyimek': r.get('przyimek', ''), 'mieszkaniec': r.get('mieszkaniec', ''),
+             'mieszkanka': r.get('mieszkanka', ''), 'przymiotnik': r.get('przymiotnik', ''),
              'typ fleksyjny': titles[r['typ']], 'D': r['D'], 'C': r['C'], 'B': r['B'], 'N': r['N'], 'Ms': r['Ms'],
              'źródło występowania': '', 'źródło fleksji': c, 'status': 'Sprawdzono: ' + r['uzasadnienie'],
              'wymowa': r.get('wymowa', ''), 'oceniane': 'nie' if unsure else 'tak',
