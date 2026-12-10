@@ -28,6 +28,21 @@ Jeden plik `index.html`, bez frameworków, serwera i zależności. Postęp uczni
 
 Rekord trafia do oceny automatycznej tylko z `oceniane=tak` i statusem `potwierdzony_zrodlem` albo `zgodny_z_regula`, z wypełnioną `podstawa_weryfikacji`. Korekta formy wymaga wpisu w kolumnie `korekta` z uzasadnieniem.
 
+## Parametry adresu
+
+Wspólne z Gramma Logos (odczytywane przy otwarciu strony, niezapisywane w przeglądarce; nieznane wartości są pomijane):
+
+| parametr | wartości | działanie |
+| --- | --- | --- |
+| `poziom` | `sp46`, `sp78`, `lo`, `pro` | ścieżka: `sp46` i `sp78` → szkoła podstawowa (5 zadań, wybór), `lo` → liceum (domyślnie), `pro` → dorosły |
+| `dzial` | klucz typu, np. `en_ay`, `tp_lm` | trening jednego typu odmiany; ustawia też moduł |
+| `temat` | klucz zestawu, np. `goriot`, `tp_miasta_wojewodzkie` | trening jednego zestawu |
+| `zadania` | 1–40 | liczba zadań w serii |
+| `widok` | `uczen` (domyślnie), `tablica` | tablica: duże litery, bez przełączników i ustawień |
+
+Przykład: `https://kaalogos.github.io/onoma-logos/?temat=tp_miasta_wojewodzkie&zadania=5&widok=tablica`.
+Widok wewnętrzny (Mapa, Ćwicz, test działu) zostaje w części po `#`.
+
 ## Testy
 
 ```

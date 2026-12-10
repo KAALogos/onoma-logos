@@ -1,5 +1,11 @@
 # Zmiany
 
+## 0.18.0 — 10.12.2026
+
+- Parametry adresu wspólne z Gramma Logos: `?poziom=sp46|sp78|lo|pro`, `?dzial=<typ>`, `?temat=<zestaw>`, `?zadania=<liczba>`, `?widok=uczen|tablica`. Nauczyciel może podać uczniom link do konkretnego działu albo zestawu z ustaloną liczbą zadań; poziom z adresu nie jest zapamiętywany. Opis i przykłady: README.
+- Widok tablicy: duże litery zadania, polecenia i przycisków, bez przełączników modułów i ustawień.
+- Test E2E T33.
+
 ## 0.17.0 — 10.12.2026
 
 Nazwy geograficzne:

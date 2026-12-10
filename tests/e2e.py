@@ -1031,6 +1031,34 @@ def run_all(base, check_links):
             return '%d zadań: w Kielcach (bez przyimka i z błędnym przyimkiem — komunikaty), Kielczanin i Węgier wielką literą (RJP 2026); na Mokotowie; w / na Wilanowie' % n
         t32()
 
+        @check('T33', 'Parametry adresu wspólne z Gramma Logos: ?poziom, ?dzial, ?temat, ?zadania, ?widok')
+        def t33():
+            def opened(q):
+                page.goto(base.rstrip('/') + '/?' + q)
+                page.wait_for_selector('#main .panel')
+                return page.evaluate("() => ({jl: JL(), view, level: level(), focus: focusType, lang: lang(), n: queue.length, types: [...new Set(queue.map(q => q.p[4]))], url: location.search + location.hash})")
+            fresh(page, base, view=None)
+            s = opened('dzial=en_ay')
+            assert s['jl'] == 'en' and s['view'] == 'train' and s['types'] == ['en_ay'] and s['level'] == 'lo', s
+            assert s['url'].startswith('?dzial=en_ay'), s
+            page.reload(); page.wait_for_selector('#main .panel')
+            assert page.evaluate("() => [view, focusType]") == ['train', 'en_ay']
+            s = opened('temat=tp_miasta_wojewodzkie&zadania=3')
+            assert s['jl'] == 'tp' and s['lang'] == 'tp_miasta_wojewodzkie' and s['n'] == 3, s
+            assert opened('poziom=sp78&dzial=en_ay')['level'] == 'sp' and opened('poziom=sp46')['level'] == 'sp'
+            assert opened('poziom=pro')['level'] == 'adult' and opened('poziom=lo')['level'] == 'lo'
+            s = opened('poziom=xyz&dzial=brak&temat=brak&zadania=abc')
+            assert s['level'] == 'lo' and s['view'] == 'progress' and s['focus'] is None, s
+            page.goto(base.rstrip('/') + '/?widok=tablica&dzial=en_ay')
+            page.wait_for_selector('#main .question')
+            size = page.evaluate("() => parseFloat(getComputedStyle(document.querySelector('#main .question')).fontSize)")
+            assert page.evaluate("() => document.documentElement.dataset.widok") == 'tablica' and size >= 34, size
+            assert not page.locator('.langswitch').is_visible() and not page.locator('#settings').is_visible()
+            page.goto(base); page.wait_for_selector('#main .panel')
+            assert page.evaluate("() => [level(), document.documentElement.dataset.widok || '']") == ['lo', '']
+            return 'dzial=en_ay → trening typu en_ay (parametr zostaje w adresie, odświeżenie nie gubi działu); temat + zadania=3 → 3 zadania; poziom sp46/sp78 → sp, pro → adult; złe wartości pominięte; tablica: zadanie %dpx, bez przełączników i ustawień; bez parametrów: lo' % size
+        t33()
+
         browser.close()
 
 

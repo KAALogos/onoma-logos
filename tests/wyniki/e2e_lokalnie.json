@@ -3,7 +3,7 @@
   "id": "ENV",
   "test": "Przeglądarka",
   "wynik": "PASS",
-  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:60657/"
+  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:57832/"
  },
  {
   "id": "T01",
@@ -33,7 +33,7 @@
   "id": "T05/T06",
   "test": "Mechaniki zadań: odpowiedź poprawna i błędna (5 rodzajów + diagnoza)",
   "wynik": "PASS",
-  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugo / Hugoego / Hugoa / Hugo’a); diagnoza 10 zadań, wynik 5/10 zgodny"
+  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugoa / Hugo’a / Hugo / Hugoego); diagnoza 10 zadań, wynik 5/10 zgodny"
  },
  {
   "id": "T07",
@@ -51,7 +51,7 @@
   "id": "T09",
   "test": "Zapisywanie postępu i powtórka błędów",
   "wynik": "PASS",
-  "szczegoly": "błąd bourdieu zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
+  "szczegoly": "błąd myriel zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
  },
  {
   "id": "T10",
@@ -99,7 +99,7 @@
   "id": "T19",
   "test": "Mapa kompetencji jako start, test działu (próg 4/5), odsyłacze FR↔EN, ustawienia zwijane na telefonie",
   "wynik": "PASS",
-  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od 403 px, pole odpowiedzi kończy się na 708 px"
+  "szczegoly": "start: mapa (13 działów FR, 8 EN); test działu 5/5 → zaliczony, 3/5 → do powtórki; zapis po przeładowaniu; odsyłacz FR↔EN; telefon: ustawienia zwinięte, zadanie od 403 px, pole odpowiedzi kończy się na 743 px"
  },
  {
   "id": "T20",
@@ -135,7 +135,7 @@
   "id": "T25",
   "test": "Liczba mnoga: zadania lm. M. i lm. D. w nazwiskach polskich (wpisywanie i wybór), brak w innych modułach",
   "wynik": "PASS",
-  "szczegoly": "166 zadań l. mn.; Kowalscy przyjęte, Nowakowie w D. odrzucone; wybór: Nowakowie / Nowaków / Nowaka / Nowak"
+  "szczegoly": "166 zadań l. mn.; Kowalscy przyjęte, Nowakowie w D. odrzucone; wybór: Nowaków / Nowaka / Nowak / Nowakowie"
  },
  {
   "id": "T26",
@@ -178,5 +178,11 @@
   "test": "Nazwy geograficzne: ćwiczenia gdzie?, mieszkaniec, mieszkanka, przymiotnik; przyimek i wielka litera",
   "wynik": "PASS",
   "szczegoly": "1663 zadań: w Kielcach (bez przyimka i z błędnym przyimkiem — komunikaty), Kielczanin i Węgier wielką literą (RJP 2026); na Mokotowie; w / na Wilanowie"
+ },
+ {
+  "id": "T33",
+  "test": "Parametry adresu wspólne z Gramma Logos: ?poziom, ?dzial, ?temat, ?zadania, ?widok",
+  "wynik": "PASS",
+  "szczegoly": "dzial=en_ay → trening typu en_ay (parametr zostaje w adresie, odświeżenie nie gubi działu); temat + zadania=3 → 3 zadania; poziom sp46/sp78 → sp, pro → adult; złe wartości pominięte; tablica: zadanie 60px, bez przełączników i ustawień; bez parametrów: lo"
  }
 ]
