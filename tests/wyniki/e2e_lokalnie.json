@@ -3,7 +3,7 @@
   "id": "ENV",
   "test": "Przeglądarka",
   "wynik": "PASS",
-  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:60642/"
+  "szczegoly": "chrome 159.0.8154.34; adres: http://127.0.0.1:60657/"
  },
  {
   "id": "T01",
@@ -33,7 +33,7 @@
   "id": "T05/T06",
   "test": "Mechaniki zadań: odpowiedź poprawna i błędna (5 rodzajów + diagnoza)",
   "wynik": "PASS",
-  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugo / Hugo’a / Hugoego / Hugoa); diagnoza 10 zadań, wynik 5/10 zgodny"
+  "szczegoly": "tryby: write, choice, edit, apost, classify (+ Hugo w wyborze: Hugo / Hugoego / Hugoa / Hugo’a); diagnoza 10 zadań, wynik 5/10 zgodny"
  },
  {
   "id": "T07",
@@ -45,13 +45,13 @@
   "id": "T08",
   "test": "Informacja zwrotna adekwatna do rodzaju błędu",
   "wynik": "PASS",
-  "szczegoly": "6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź; poprawianie błędu: 12752 zadań, błędna końcówka 2221 (17%), reszta błąd zapisu; Enter → Następne; Wstecz z podglądem; płeć na kliknięcie"
+  "szczegoly": "6 typów błędu w uzupełnianiu (w tym imię i nazwisko zamiast samego nazwiska) + decyzja o apostrofie + podpowiedź; poprawianie błędu: 13262 zadań, błędna końcówka 2319 (17%), reszta błąd zapisu; Enter → Następne; Wstecz z podglądem; płeć na kliknięcie"
  },
  {
   "id": "T09",
   "test": "Zapisywanie postępu i powtórka błędów",
   "wynik": "PASS",
-  "szczegoly": "błąd molier zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
+  "szczegoly": "błąd bourdieu zapisany w localStorage, przetrwał przeładowanie, wrócił w powtórce i zniknął po poprawie"
  },
  {
   "id": "T10",
@@ -135,7 +135,7 @@
   "id": "T25",
   "test": "Liczba mnoga: zadania lm. M. i lm. D. w nazwiskach polskich (wpisywanie i wybór), brak w innych modułach",
   "wynik": "PASS",
-  "szczegoly": "166 zadań l. mn.; Kowalscy przyjęte, Nowakowie w D. odrzucone; wybór: Nowakowie / Nowaka / Nowaków / Nowak"
+  "szczegoly": "166 zadań l. mn.; Kowalscy przyjęte, Nowakowie w D. odrzucone; wybór: Nowakowie / Nowaków / Nowaka / Nowak"
  },
  {
   "id": "T26",
@@ -171,6 +171,12 @@
   "id": "T31",
   "test": "Nazwy geograficzne: grupa, zdania bez osoby, przyimek w/na, mieszkańcy i przymiotnik w Odmień",
   "wynik": "PASS",
-  "szczegoly": "559 nazw geograficznych; Kielce → w Kielcach, kielczanin, kielecki; Węgry → na Węgrzech (zdanie „Byliśmy na …”); Monachium → w Monachium"
+  "szczegoly": "661 nazw geograficznych; Kielce → w Kielcach, Kielczanin, kielecki; Węgry → na Węgrzech (zdanie „Byliśmy na …”); Monachium → w Monachium"
+ },
+ {
+  "id": "T32",
+  "test": "Nazwy geograficzne: ćwiczenia gdzie?, mieszkaniec, mieszkanka, przymiotnik; przyimek i wielka litera",
+  "wynik": "PASS",
+  "szczegoly": "1663 zadań: w Kielcach (bez przyimka i z błędnym przyimkiem — komunikaty), Kielczanin i Węgier wielką literą (RJP 2026); na Mokotowie; w / na Wilanowie"
  }
 ]

@@ -1,5 +1,18 @@
 # Zmiany
 
+## 0.17.0 — 10.12.2026
+
+Nazwy geograficzne:
+- Nowe ćwiczenia we wszystkich modułach geograficznych: **Gdzie?** (przyimek w / we / na z miejscownikiem: Byliśmy w Kielcach, na Węgrzech), **Mieszkaniec**, **Mieszkanka** i **Przymiotnik** (To rodowity kielczanin; Ten zwyczaj jest typowo kielecki). Wpisywanie i wybór z listy; filtry w ustawieniach obok przypadków.
+- Ocena sprawdza przyimek (osobny komunikat, gdy go brak albo jest zły przy dobrej formie) i wielką literę: mieszkańcy miast, wsi i dzielnic małą, mieszkańcy państw, krain i wysp wielką; przymiotniki małą. Przy dwóch dopuszczalnych przyimkach (na Białorusi / w Białorusi) przyjmowane są oba.
+- **Dzielnice, ulice, obiekty** — nowy, piąty moduł grupy (131 nazw, 102 oceniane): dzielnice męskie, żeńskie, nijakie i w liczbie mnogiej (na Mokotowie, na Woli, na Bemowie, na Bałutach), ulice przymiotnikowe (na Piotrkowskiej), ulice i place w mianowniku (na Nowym Świecie, na Placu Zamkowym), nazwy z członem w dopełniaczu (na Kopcu Kościuszki, w Pałacu Kultury i Nauki), obiekty (na Wawelu) i nazwy nieodmienne (na Westerplatte). Dwa przyimki tam, gdzie poradnia UW dopuszcza oba (w / na Wilanowie, w / na Białołęce). Pisownia według zasad RJP od 1.01.2026 (Plac Zamkowy, Aleje Jerozolimskie).
+
+Korekta:
+- **Nazwy mieszkańców miast, wsi i dzielnic wielką literą** (Krakowianin, Kielczanin, Mokotowianin) — zgodnie z zasadami RJP obowiązującymi od 1.01.2026. W 0.16.0 nazwy mieszkańców miejscowości polskich i miast świata błędnie zamieniono na małą literę; poprawione 314 form.
+
+Pozostałe:
+- Testy: E2E T32 (ćwiczenia geograficzne); zmienna ONOMA_ONLY uruchamia wybrane testy.
+
 ## 0.16.0 — 09.12.2026
 
 Antroponimia (domknięcie):

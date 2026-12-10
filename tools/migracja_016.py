@@ -6,7 +6,8 @@ Banki GPT (data/import/*_GPT_2026-12-09.csv, polecenia na Dysku ONOMA LOGOS/<MOD
   tp miejscowości polskie, pa państwa i krainy, ms miasta świata, ge rzeki, góry, wyspy.
 Korekty banku GPT:
 - kody źródeł: UŁ → UL; PP (bez adresu w źródłach aplikacji) pominięte; rekord oceniany bez kodu → niepewny,
-- nazwy mieszkańców miast (tp, ms) małą literą (krakowianin; RJP: nazwy mieszkańców miast i wsi),
+- nazwy mieszkańców: wielka litera zgodnie z GPT (Krakowianin; RJP od 1.01.2026). Pierwotna zamiana na małą
+  literę w 0.16.0 była błędem — cofnięta w 0.17.0,
 - Węgry: przyimek tylko „na” (GPT podał też „we”); Jacques: N główne Jacques’em, wariant Jakiem,
 - PROMOTE: rekordy „niepewne”, których formy są regularne, a wątpliwość GPT dotyczyła tylko braku
   osobnego hasła, przyimka albo nazwy mieszkańca (lista poniżej) → zgodny_z_regula.
@@ -71,8 +72,8 @@ def prepare(name, lang):
             r['status_weryfikacji'] = 'niepewny'
             DEMOTED.append(nm)
         if lang in ('tp', 'ms'):
-            r['mieszkaniec'] = r['mieszkaniec'][:1].lower() + r['mieszkaniec'][1:]
-            r['mieszkanka'] = r['mieszkanka'][:1].lower() + r['mieszkanka'][1:]
+            r['mieszkaniec'] = r['mieszkaniec'][:1].upper() + r['mieszkaniec'][1:]
+            r['mieszkanka'] = r['mieszkanka'][:1].upper() + r['mieszkanka'][1:]
         if nm == 'Węgry':
             r['przyimek'] = 'na'
         if r['ID'] == 'io_jacques':  # GPT: N „Jakiem” jako forma główna; główna Jacques’em, Jakiem jako wariant

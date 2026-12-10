@@ -31,6 +31,9 @@ def record(code, name, ok, detail=''):
 def check(code, name):
     def deco(fn):
         def run(*a):
+            only = os.environ.get('ONOMA_ONLY')
+            if only and code not in only.split(','):
+                return
             try:
                 detail = fn(*a)
                 record(code, name, True, detail or '')
@@ -969,11 +972,11 @@ def run_all(base, check_links):
             page.click('.modsw button[data-grp=geo]')
             page.wait_for_selector('#main .panel')
             assert page.evaluate("() => JL()") == 'tp'
-            assert page.locator('.langswitch button').all_inner_texts() == ['Miejscowości polskie', 'Państwa i krainy', 'Miasta świata', 'Rzeki, góry, wyspy'], page.locator('.langswitch button').all_inner_texts()
+            assert page.locator('.langswitch button').all_inner_texts() == ['Miejscowości polskie', 'Państwa i krainy', 'Miasta świata', 'Rzeki, góry, wyspy', 'Dzielnice, ulice, obiekty'], page.locator('.langswitch button').all_inner_texts()
             go(page, 'dictionary')
             page.fill('#searchName', 'Kielce'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
             card = page.locator('#lookupCard').inner_text()
-            assert 'w Kielcach' in card and 'kielczanin' in card and 'kielecki' in card and 'mężczyzna' not in card, card
+            assert 'w Kielcach' in card and 'Kielczanin' in card and 'kielecki' in card and 'mężczyzna' not in card, card
             set_lang(page, 'pa')
             go(page, 'dictionary')
             page.fill('#searchName', 'Węgry'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
@@ -990,9 +993,43 @@ def run_all(base, check_links):
             go(page, 'dictionary')
             page.fill('#searchName', 'Monachium'); page.keyboard.press('Enter'); page.wait_for_timeout(300)
             assert 'w Monachium' in page.locator('#lookupCard').inner_text()
-            n = page.evaluate("() => people.filter(p => ['tp','pa','ms','ge'].includes(p[1])).length")
-            return '%d nazw geograficznych; Kielce → w Kielcach, kielczanin, kielecki; Węgry → na Węgrzech (zdanie „Byliśmy na …”); Monachium → w Monachium' % n
+            n = page.evaluate("() => people.filter(p => ['tp','pa','ms','ge','ob'].includes(p[1])).length")
+            return '%d nazw geograficznych; Kielce → w Kielcach, Kielczanin, kielecki; Węgry → na Węgrzech (zdanie „Byliśmy na …”); Monachium → w Monachium' % n
         t31()
+
+        @check('T32', 'Nazwy geograficzne: ćwiczenia gdzie?, mieszkaniec, mieszkanka, przymiotnik; przyimek i wielka litera')
+        def t32():
+            fresh(page, base, view=None)
+            page.click('.modsw button[data-grp=geo]')
+            page.wait_for_selector('#main .panel')
+            open_settings(page)
+            labels = page.locator('#caseFilters button').all_inner_texts()
+            assert any(t.startswith('Gdzie?') for t in labels) and any(t.startswith('Przymiotnik') for t in labels), labels
+            page.click('#nav button[data-view=train]')
+            page.evaluate("() => { const q = items().find(q => q.p[0] === 'tp_kielce' && q.j === 8); queue = [{...q, id: q.id + '|write', kind: 'write'}]; idx = 0; reset(); render(); }")
+            assert 'Byliśmy' in page.inner_text('#main .question')
+            answer(page, 'Kielcach')
+            assert 'przyimek' in page.inner_text('#feedback'), page.inner_text('#feedback')
+            page.fill('#ans', 'na Kielcach'); page.press('#ans', 'Enter')
+            assert 'Zmień przyimek' in page.inner_text('#feedback'), page.inner_text('#feedback')
+            page.fill('#ans', 'w Kielcach'); page.press('#ans', 'Enter')
+            assert '✓' in page.inner_text('#feedback'), page.inner_text('#feedback')
+            page.evaluate("() => { const q = items().find(q => q.p[0] === 'tp_kielce' && q.j === 9); queue = [{...q, id: q.id + '|write', kind: 'write'}]; idx = 0; reset(); render(); }")
+            answer(page, 'kielczanin')
+            assert 'wielką literą' in page.inner_text('#feedback'), page.inner_text('#feedback')
+            page.fill('#ans', 'Kielczanin'); page.press('#ans', 'Enter')
+            assert '✓' in page.inner_text('#feedback'), page.inner_text('#feedback')
+            set_lang(page, 'pa')
+            r = page.evaluate("() => { const q = items().find(q => q.p[0] === 'pa_wegry' && q.j === 9); return [q.correct, accept(q, 'węgier').ok, mistake(q, 'węgier')] }")
+            assert r[0] == 'Węgier' and r[1] is False and 'wielką literą' in r[2], r
+            set_lang(page, 'ob')
+            r = page.evaluate("() => { const g = items().find(q => q.p[0] === 'ob_mokotow' && q.j === 8), w = items().find(q => q.p[0] === 'ob_wilanow' && q.j === 8); return [g.correct, accept(w, 'w Wilanowie').ok, accept(w, 'na Wilanowie').ok] }")
+            assert r == ['na Mokotowie', True, True], r
+            n = page.evaluate("() => people.filter(p => ['tp','pa','ms','ge','ob'].includes(p[1])).flatMap(geoItems).length")
+            kinds = page.evaluate("() => { start('train'); return [...new Set(queue.filter(q => q.j >= 8).map(q => q.kind))] }")
+            assert all(k in ('write', 'choice') for k in kinds), kinds
+            return '%d zadań: w Kielcach (bez przyimka i z błędnym przyimkiem — komunikaty), Kielczanin i Węgier wielką literą (RJP 2026); na Mokotowie; w / na Wilanowie' % n
+        t32()
 
         browser.close()
 

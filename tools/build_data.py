@@ -60,8 +60,8 @@ def split_codes(value):
 
 
 LANGS = ('fr', 'en', 'de', 'pl', 'im', 'it', 'es', 'ru', 'uk', 'hu', 'cs', 'an', 'io', 'wl', 'as', 'sk', 'nl',
-         'tp', 'pa', 'ms', 'ge')
-GEO = ('tp', 'pa', 'ms', 'ge')  # nazwy geograficzne: bez płci, z przyimkiem, mieszkańcami i przymiotnikiem
+         'tp', 'pa', 'ms', 'ge', 'ob')
+GEO = ('tp', 'pa', 'ms', 'ge', 'ob')  # nazwy geograficzne: bez płci, z przyimkiem, mieszkańcami i przymiotnikiem
 
 
 def lang_of(key):
